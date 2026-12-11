@@ -25,7 +25,7 @@ export function useGetArtifact(artifactId: string) {
       const response = await keygen.artifacts.get({ id: artifactId })
 
       if (!response.data) {
-        throw new Error("Artifact not found")
+        throw new Error("未找到文物")
       }
 
       return response.data
@@ -46,7 +46,7 @@ export function useDownloadArtifact(artifactId: string) {
       const url = response.data.links.redirect
       if (!url) {
         throw new APIError({
-          title: "Request Error",
+          title: "请求错误",
           detail: "Artifact is not downloadable.",
           code: "CLIENT_ERROR",
         })

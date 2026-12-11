@@ -16,7 +16,7 @@ export function useGetWebhookEvent(webhookEventId: string) {
       const response = await keygen.webhookEvents.get({ id: webhookEventId })
 
       if (!response.data) {
-        throw new Error("Webhook event not found")
+        throw new Error("未找到 Webhook 事件")
       }
 
       return response.data

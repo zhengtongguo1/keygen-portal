@@ -22,7 +22,7 @@ export function OverriddenBadge({
 }): React.ReactElement {
   return (
     <Badge variant="secondary" className={cn("text-[10px]", className)}>
-      Overridden
+      被覆盖
     </Badge>
   )
 }
@@ -34,7 +34,7 @@ export function InheritedBadge({
 }): React.ReactElement {
   return (
     <Badge variant="disabled" className={cn("text-[10px]", className)}>
-      Inherited
+      继承的
     </Badge>
   )
 }

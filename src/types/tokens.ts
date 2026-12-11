@@ -62,23 +62,21 @@ export enum TokenBearerKind {
 
 export const TokenBearerKindLabels: Readonly<Record<TokenBearerKind, string>> =
   {
-    [TokenBearerKind.Admin]: "Admin",
-    [TokenBearerKind.User]: "User",
-    [TokenBearerKind.License]: "License",
-    [TokenBearerKind.Product]: "Product",
-    [TokenBearerKind.Environment]: "Environment",
+    [TokenBearerKind.Admin]: "管理员",
+    [TokenBearerKind.User]: "用户",
+    [TokenBearerKind.License]: "许可证",
+    [TokenBearerKind.Product]: "产品",
+    [TokenBearerKind.Environment]: "环境",
   }
 
 export const TokenBearerKindDescriptions: Readonly<
   Record<TokenBearerKind, string>
 > = {
-  [TokenBearerKind.Admin]:
-    "Authenticates as you, with your account permissions.",
-  [TokenBearerKind.User]: "Authenticates as one of your users.",
-  [TokenBearerKind.License]: "Authenticates as a license.",
-  [TokenBearerKind.Product]:
-    "Authenticates as a product, scoped to its resources.",
-  [TokenBearerKind.Environment]: "Authenticates as an environment.",
+  [TokenBearerKind.Admin]: "使用您的账户权限进行身份验证。",
+  [TokenBearerKind.User]: "作为您的用户之一进行身份验证。",
+  [TokenBearerKind.License]: "验证为许可证。",
+  [TokenBearerKind.Product]: "作为产品进行身份验证，范围仅限于其资源。",
+  [TokenBearerKind.Environment]: "作为环境进行身份验证。",
 }
 
 export const InternalTokenKinds: readonly TokenKind[] = [
@@ -92,58 +90,52 @@ export const InternalTokenKinds: readonly TokenKind[] = [
 ]
 
 export const TokenKindLabels: Readonly<Record<TokenKind, string>> = {
-  "admin-token": "Admin",
-  "user-token": "User",
-  "product-token": "Product",
-  "activation-token": "License",
-  "environment-token": "Environment",
-  "developer-token": "Developer",
-  "sales-token": "Sales",
-  "support-token": "Support",
+  "admin-token": "管理员",
+  "user-token": "用户",
+  "product-token": "产品",
+  "activation-token": "许可证",
+  "environment-token": "环境",
+  "developer-token": "开发者",
+  "sales-token": "销售",
+  "support-token": "支持",
   "read-only-token": "Read-only",
 }
 
 export const TokenKindDescriptions: Readonly<Record<TokenKind, string>> = {
-  "admin-token": "Authenticates as an admin, with full account access.",
-  "user-token": "Authenticates as one of your users.",
-  "product-token": "Authenticates as a product, scoped to its resources.",
-  "activation-token":
-    "A license activation token, authenticating as a license.",
-  "environment-token": "Authenticates as an environment.",
-  "developer-token":
-    "Authenticates as a developer, with management access except billing.",
-  "sales-token": "Authenticates as a sales agent.",
-  "support-token": "Authenticates as a support agent.",
-  "read-only-token": "Authenticates as a read-only user.",
+  "admin-token": "以管理员身份进行身份验证，具有完整的账户访问权限。",
+  "user-token": "作为您的用户之一进行身份验证。",
+  "product-token": "作为产品进行身份验证，范围仅限于其资源。",
+  "activation-token": "许可证激活令牌，作为许可证进行身份验证。",
+  "environment-token": "作为环境进行身份验证。",
+  "developer-token": "作为开发人员进行身份验证，具有除计费之外的管理访问权限。",
+  "sales-token": "经认证为销售代理。",
+  "support-token": "作为支持代理进行身份验证。",
+  "read-only-token": "以只读用户身份进行身份验证。",
 }
 
 export const TokenAttributeDescriptions: Readonly<
   Record<keyof Writable<TokenAttributes>, string>
 > = {
-  kind: "The kind of token, based on its bearer.",
-  token:
-    "The raw token of the token. This attribute is only available to read directly after token generation.",
-  name: "The name of the token, if any.",
-  expiry:
-    "The timestamp for when the token expires. Requests using an expired token will be rejected.",
-  permissions: "The permissions for the token.",
-  activations:
-    "The number of machine activations that have been performed by this token. This attribute is only applicable to license tokens.",
+  kind: "令牌的类型，基于其持有者。",
+  token: "令牌的原始令牌。该属性只能在令牌生成后直接读取。",
+  name: "令牌的名称（如果有）。",
+  expiry: "令牌过期时的时间戳。使用过期令牌的请求将被拒绝。",
+  permissions: "令牌的权限。",
+  activations: "此令牌已执行的设备激活次数。此属性仅适用于许可证令牌。",
   maxActivations:
-    "The maximum amount of machine activations this token may perform. This attribute is only applicable to license tokens.",
-  deactivations:
-    "The number of machine deactivations that have been performed by this token. This attribute is only applicable to license tokens.",
+    "该令牌可以执行的最大设备激活次数。此属性仅适用于许可证令牌。",
+  deactivations: "此令牌已执行的设备停用次数。此属性仅适用于许可证令牌。",
   maxDeactivations:
-    "The maximum amount of machine deactivations this token may perform. This attribute is only applicable to license tokens.",
+    "此令牌可以执行的最大设备停用次数。此属性仅适用于许可证令牌。",
 }
 
 export const TokenFormFieldDescriptions: Readonly<
   typeof TokenAttributeDescriptions & { bearer: string; bearerKind: string }
 > = {
   ...TokenAttributeDescriptions,
-  name: "A human-readable name for the token.",
-  bearer: "The specific resource this token belongs to and authenticates as.",
-  bearerKind: "The type of bearer this token authenticates as.",
+  name: "便于识别的令牌名称。",
+  bearer: "此令牌所属并作为其进行身份验证的特定资源。",
+  bearerKind: "此令牌验证的持有者类型。",
 }
 
 export enum TokenRole {
@@ -159,15 +151,15 @@ export enum TokenRole {
 }
 
 export const TokenRoleLabels: Readonly<Record<TokenRole, string>> = {
-  [TokenRole.Admin]: "Admin",
-  [TokenRole.User]: "User",
-  [TokenRole.Developer]: "Developer",
-  [TokenRole.SalesAgent]: "Sales",
-  [TokenRole.SupportAgent]: "Support",
-  [TokenRole.ReadOnly]: "Read-only",
-  [TokenRole.License]: "License",
-  [TokenRole.Product]: "Product",
-  [TokenRole.Environment]: "Environment",
+  [TokenRole.Admin]: "管理员",
+  [TokenRole.User]: "用户",
+  [TokenRole.Developer]: "开发者",
+  [TokenRole.SalesAgent]: "销售",
+  [TokenRole.SupportAgent]: "支持",
+  [TokenRole.ReadOnly]: "只读",
+  [TokenRole.License]: "许可证",
+  [TokenRole.Product]: "产品",
+  [TokenRole.Environment]: "环境",
 }
 
 export const SubjectTokenRoles: readonly TokenRole[] = [

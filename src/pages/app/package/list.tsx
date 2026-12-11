@@ -43,14 +43,14 @@ export default function PackagesList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Packages">
+      <PageHeader title="软件包">
         <Can permission="package.create">
           <Button
             size="sm"
             disabled={packagesLoading}
             onClick={() => setOpen(true)}
           >
-            New Package
+            新套餐
           </Button>
         </Can>
         <Packages.Form.Create open={open} onOpenChange={setOpen} />

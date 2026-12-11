@@ -22,7 +22,7 @@ export function useGetMachine(machineId: string) {
       const response = await keygen.machines.get({ id: machineId })
 
       if (!response.data) {
-        throw new Error("Machine not found")
+        throw new Error("未找到设备")
       }
 
       return response.data

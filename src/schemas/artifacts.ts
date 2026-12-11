@@ -6,7 +6,7 @@ import { CoercedNumberSchema } from "@/schemas/numbers"
 import { MetadataPairsSchema } from "@/schemas/metadata"
 
 const BaseShape = z.object({
-  filename: z.string().trim().min(1, "Filename is required"),
+  filename: z.string().trim().min(1, "文件名是必需的"),
   filetype: z.string().trim().nullable().optional(),
   filesize: CoercedNumberSchema.int().min(0).nullable().optional(),
   platform: z.string().trim().nullable().optional(),
@@ -17,7 +17,7 @@ const BaseShape = z.object({
 })
 
 const ReleaseShape = z.object({
-  releaseId: z.string().min(1, "Release is required"),
+  releaseId: z.string().min(1, "需要发布"),
 })
 
 const CreateShape = BaseShape.merge(ReleaseShape)

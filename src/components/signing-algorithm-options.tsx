@@ -16,7 +16,7 @@ export default function SigningAlgorithmOptions() {
           disabled={option.disabled}
         >
           {option.label}
-          {option.disabled && " (no key pair)"}
+          {option.disabled && " （无密钥对）"}
         </SelectItem>
       ))}
     </>

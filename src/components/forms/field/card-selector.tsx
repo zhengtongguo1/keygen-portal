@@ -27,12 +27,10 @@ export default function CardSelector({
           )}
           <Separator orientation="vertical" />
           <span className="font-owners-text text-xs font-normal tracking-wider text-content-subdued uppercase">
-            {multiselect ? "Select all that apply" : "Select one"}
+            {multiselect ? "选择所有适用的选项" : "选择一项"}
           </span>
         </div>
-        {optional && (
-          <span className="text-xs text-content-subdued">Optional</span>
-        )}
+        {optional && <span className="text-xs text-content-subdued">可选</span>}
       </div>
       {children}
     </div>

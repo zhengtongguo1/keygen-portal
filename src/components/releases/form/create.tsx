@@ -75,10 +75,10 @@ export default function CreateReleaseForm({
       const packageId = values.packageId
 
       await settleRelationships({
-        message: "Release created",
+        message: "发布已创建",
         steps: [
           entitlementIds.length > 0 && {
-            failure: "constraints could not be attached",
+            failure: "未能关联限制条件",
             run: () =>
               attachConstraints.mutateAsync({
                 releaseId: release.id,
@@ -86,7 +86,7 @@ export default function CreateReleaseForm({
               }),
           },
           packageId && {
-            failure: "the package could not be assigned",
+            failure: "未能分配软件包",
             run: () =>
               changePackage.mutateAsync({ releaseId: release.id, packageId }),
           },
@@ -110,40 +110,40 @@ export default function CreateReleaseForm({
             changePackage.isPending
           }
           description={
-            <BadgeGroup prefix="Creating a new" suffix="release">
+            <BadgeGroup prefix="正在新建" suffix="发布版本">
               {selectedChannel === ReleaseChannel.Stable ? (
                 <BadgeGroupItem>
                   <Package />
-                  Stable
+                  稳定
                 </BadgeGroupItem>
               ) : selectedChannel === ReleaseChannel.Rc ? (
                 <BadgeGroupItem>
                   <PackageOpen />
-                  Release Candidate
+                  发布候选版本
                 </BadgeGroupItem>
               ) : selectedChannel === ReleaseChannel.Beta ? (
                 <BadgeGroupItem>
                   <FlaskConical />
-                  Beta
+                  贝塔
                 </BadgeGroupItem>
               ) : selectedChannel === ReleaseChannel.Alpha ? (
                 <BadgeGroupItem>
                   <TestTube />
-                  Alpha
+                  阿尔法
                 </BadgeGroupItem>
               ) : (
                 <BadgeGroupItem>
                   <Binary />
-                  Dev
+                  开发者
                 </BadgeGroupItem>
               )}
             </BadgeGroup>
           }
-          errorMessage="Failed to create release"
+          errorMessage="创建发布失败"
           className="md:h-[52vh]!"
         >
-          <Forms.Section.Step crumb="Release channel" fields={["channel"]}>
-            <Forms.Field.CardSelector title="Release channel">
+          <Forms.Section.Step crumb="发布渠道" fields={["channel"]}>
+            <Forms.Field.CardSelector title="发布渠道">
               <Releases.Form.Fields schema="create" include={["channel"]} />
             </Forms.Field.CardSelector>
 
@@ -151,7 +151,7 @@ export default function CreateReleaseForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Release attributes"
+            crumb="发布版本属性"
             fields={["name", "productId", "version", "tag", "backdated"]}
           >
             <Forms.Field.Title>
@@ -164,7 +164,7 @@ export default function CreateReleaseForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Release attributes">
+            <Forms.Section.Card title="发布属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Releases.Form.Fields
@@ -192,10 +192,10 @@ export default function CreateReleaseForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Relationships"
+            crumb="关联资源"
             fields={["constraints.attach", "packageId"]}
           >
-            <Forms.Section.Card title="Relationships">
+            <Forms.Section.Card title="关联">
               <Releases.Form.Fields
                 schema="create"
                 include={["constraints.attach"]}
@@ -212,10 +212,10 @@ export default function CreateReleaseForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Additional configuration"
+            crumb="其他配置"
             fields={["description", "metadata"]}
           >
-            <Forms.Section.Card title="Release attributes">
+            <Forms.Section.Card title="发布属性">
               <Releases.Form.Fields
                 schema="create"
                 include={["description"]}

@@ -27,10 +27,9 @@ export type SessionListResponse = APIResponse<Session[]>
 export const SessionAttributeDescriptions: Readonly<
   Record<keyof Omit<SessionAttributes, "updated">, string>
 > = {
-  ip: "The IP address the session was created from.",
-  userAgent: "The user agent of the browser the session was created from.",
-  expiry:
-    "The timestamp for when the session expires. Requests using an expired session will be rejected.",
-  lastUsed: "The timestamp for when the session was last used.",
-  created: "The timestamp for when the session was created.",
+  ip: "创建会话的 IP 地址。",
+  userAgent: "创建会话的浏览器的用户代理。",
+  expiry: "会话过期时的时间戳。使用过期会话的请求将被拒绝。",
+  lastUsed: "上次使用会话的时间戳。",
+  created: "创建会话时的时间戳。",
 }

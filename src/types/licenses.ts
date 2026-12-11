@@ -116,42 +116,30 @@ export type LicenseValidation = {
 export const LicenseAttributeDescriptions: Readonly<
   Record<keyof Writable<LicenseAttributes>, string>
 > = {
-  name: "A human-readable name for the license.",
-  key: "The unique license key.",
-  expiry: "The time at which the license will expire.",
-  status:
-    "The license's overall status. This does not equal a license's validity.",
-  uses: "The number of times the license has been used.",
-  suspended:
-    "Whether the license is suspended. Suspended licenses always fail validation.",
+  name: "便于识别的许可证名称。",
+  key: "唯一的许可证密钥。",
+  expiry: "许可证到期的时间。",
+  status: "许可证的总体状态。这并不等于许可证的有效性。",
+  uses: "许可证已使用的次数。",
+  suspended: "许可证是否被暂停。暂停的许可证始终无法通过验证。",
   protected:
-    "A protected license disallows users the ability to activate and manage their license's machines client-side. All machine management must be done server-side by an admin when protected.",
-  maxMachines:
-    "The license's current machine count, along with the policy's maximum machine limit.",
-  maxCores:
-    "The license's current machine CPU core count, along with the policy's maximum core limit.",
-  maxMemory:
-    "The license's current machine memory, in bytes, along with the policy's maximum memory limit.",
-  maxDisk:
-    "The license's current machine disk, in bytes, along with the policy's maximum disk limit.",
-  maxProcesses:
-    "The license's current process count, along with the policy's maximum process limit.",
-  maxUsers:
-    "The license's current user count, along with the policy's maximum user limit.",
-  maxUses:
-    "The license's current usage count, along with the policy's maximum usage limit.",
-  version: "The license's last validated release version.",
-  requireHeartbeat: "Whether or not machines require heartbeat pings.",
-  requireCheckIn:
-    "Whether or not the license requires check-in at a predefined interval to continue to pass validation.",
-  lastValidated: "The time at which the license was last validated.",
-  lastCheckOut: "The time at which the license was last checked out.",
-  lastCheckIn: "The time at which the license was last checked-in.",
-  nextCheckIn:
-    "The time at which the license must be checked-in by to remain valid.",
-  permissions: "The permissions for the license.",
-  metadata:
-    "Store arbitrary key/value data on the license for book keeping purposes, entitlements, etc.",
+    "受保护的许可证不允许用户在客户端激活和管理其许可证的计算机。当受到保护时，所有设备管理都必须由管理员在服务器端完成。",
+  maxMachines: "许可证的当前设备数量，以及策略的最大设备限制。",
+  maxCores: "许可证的当前设备 CPU 核心数，以及策略的最大核心限制。",
+  maxMemory: "许可证的当前设备内存（以字节为单位）以及策略的最大内存限制。",
+  maxDisk: "许可证的当前设备磁盘（以字节为单位）以及策略的最大磁盘限制。",
+  maxProcesses: "许可证的当前进程数量，以及策略的最大进程限制。",
+  maxUsers: "许可证的当前用户数量以及策略的最大用户限制。",
+  maxUses: "许可证的当前使用数量以及策略的最大使用限制。",
+  version: "许可证的最后验证发行版本。",
+  requireHeartbeat: "设备是否需要心跳 ping。",
+  requireCheckIn: "许可证是否需要按预定义的时间间隔签入才能继续通过验证。",
+  lastValidated: "上次验证许可证的时间。",
+  lastCheckOut: "上次签出许可证的时间。",
+  lastCheckIn: "上次签入许可证的时间。",
+  nextCheckIn: "许可证必须签入才能保持有效的时间。",
+  permissions: "许可证的权限。",
+  metadata: "在许可证上存储任意键/值数据，用于记录用途、权利等。",
 } as const
 
 export const LicenseFormFieldDescriptions: Readonly<
@@ -163,64 +151,58 @@ export const LicenseFormFieldDescriptions: Readonly<
   }
 > = {
   ...LicenseAttributeDescriptions,
-  key: "The unique license key. Key will be auto-generated if left blank.",
-  expiry:
-    "The time at which the license will expire. When left blank, the expiration is calculated using the policy's duration.",
-  maxMachines: "Override the policy's max machines limit for this license.",
-  maxProcesses: "Override the policy's max processes limit for this license.",
-  maxUsers: "Override the policy's max users limit for this license.",
-  maxCores: "Override the policy's max cores limit for this license.",
-  maxMemory: "Override the policy's max memory limit for this license.",
-  maxDisk: "Override the policy's max disk limit for this license.",
-  maxUses: "Override the policy's max uses limit for this license.",
-  owner: "The user that owns the license.",
-  users: "The user(s) that the license is associated with.",
-  policy: "The policy to implement for this license.",
-  group: "The group the license belongs to.",
+  key: "唯一的许可证密钥。如果留空，密钥将自动生成。",
+  expiry: "许可证到期的时间。如果留空，则使用策略的持续时间来计算到期时间。",
+  maxMachines: "覆盖此许可证的策略最大设备限制。",
+  maxProcesses: "覆盖此许可证的策略最大进程限制。",
+  maxUsers: "覆盖此许可证的策略最大用户限制。",
+  maxCores: "覆盖此许可证的策略最大核心数限制。",
+  maxMemory: "覆盖此许可证的策略最大内存限制。",
+  maxDisk: "覆盖此许可证的策略最大磁盘限制。",
+  maxUses: "覆盖此许可证的策略最大使用限制。",
+  owner: "拥有许可证的用户。",
+  users: "与许可证关联的用户。",
+  policy: "为此许可证实施的策略。",
+  group: "许可证所属的组。",
 }
 
 export const LicenseCreateFormFieldDescriptions: typeof LicenseFormFieldDescriptions =
   {
     ...LicenseFormFieldDescriptions,
-    group:
-      "The group the license belongs to. By default, this is inherited from the license's owner, if present.",
+    group: "许可证所属的组。默认情况下，这是从许可证所有者（如果存在）继承的。",
   }
 
 export const LicenseEditFormFieldDescriptions: typeof LicenseFormFieldDescriptions =
   {
     ...LicenseFormFieldDescriptions,
     policy:
-      "Change a license's policy relationship. This will immediately be taken into effect for all future validations. The license's expiry may be changed, according to the new policy's transfer strategy.",
+      "更改许可证的策略关系。这将立即对所有未来的验证生效。根据新策略的转让策略，许可证的有效期可能会发生变化。",
   }
 
 export const LicenseDisabledFormFieldDescriptions: Readonly<
   Partial<Record<keyof LicenseAttributes, string>>
 > = {
-  maxMachines:
-    "Max machines cannot be overridden for licenses with a non-floating policy. Value must be 1.",
+  maxMachines: "对于具有非浮动策略的许可证，无法覆盖最大设备数。值必须为 1。",
 }
 
 export const LicenseStatusDescriptions: Readonly<
   Record<LicenseStatus, string>
 > = {
-  [LicenseStatus.Active]:
-    "License has been created, validated, checked out, or checked in within the last 90 days.",
-  [LicenseStatus.Inactive]: "License has had no activity in the past 90 days.",
-  [LicenseStatus.Expiring]: "License is expiring within the next 3 days.",
-  [LicenseStatus.Expired]: "License expiration date has passed.",
-  [LicenseStatus.Suspended]:
-    "License has been suspended and will always fail validation.",
-  [LicenseStatus.Banned]:
-    "License is associated with a user who has been banned.",
+  [LicenseStatus.Active]: "许可证已在过去 90 天内创建、验证、签出或签入。",
+  [LicenseStatus.Inactive]: "许可证在过去 90 天内没有任何活动。",
+  [LicenseStatus.Expiring]: "许可证将在未来 3 天内到期。",
+  [LicenseStatus.Expired]: "许可证到期日期已过。",
+  [LicenseStatus.Suspended]: "许可证已被暂停，并且始终无法通过验证。",
+  [LicenseStatus.Banned]: "许可证与已被禁止的用户相关联。",
 } as const
 
 export const LicenseStatusLabels: Readonly<Record<LicenseStatus, string>> = {
-  [LicenseStatus.Active]: "Active",
-  [LicenseStatus.Inactive]: "Inactive",
-  [LicenseStatus.Expiring]: "Expiring",
-  [LicenseStatus.Expired]: "Expired",
-  [LicenseStatus.Suspended]: "Suspended",
-  [LicenseStatus.Banned]: "Banned",
+  [LicenseStatus.Active]: "有效",
+  [LicenseStatus.Inactive]: "未启用",
+  [LicenseStatus.Expiring]: "即将到期",
+  [LicenseStatus.Expired]: "已到期",
+  [LicenseStatus.Suspended]: "已暂停",
+  [LicenseStatus.Banned]: "已封禁",
 } as const
 
 export const LicenseStatusVariants: Readonly<

@@ -55,7 +55,7 @@ import CursorTooltip from "@/components/cursor-tooltip"
 import Card from "./card"
 import EmptyChart from "./empty-chart"
 
-const DAY_LABELS = ["Mon", "", "Wed", "", "Fri", "", "Sun"]
+const DAY_LABELS = ["周一", "", "周三", "", "周五", "", "周日"]
 const CELL_WIDTH = 16
 const CELL_HEIGHT = 8
 const CELL_GAP = 2
@@ -110,7 +110,7 @@ export default function LicenseExpirationHeatmap({
     const count = cells.reduce((sum, cell) => sum + cell.count, 0)
     if (count > EXPORT_LIMIT) {
       toast({
-        message: `Exports are limited to ${EXPORT_LIMIT.toLocaleString()} licenses`,
+        message: `每次最多导出 ${EXPORT_LIMIT.toLocaleString()} 份许可证`,
         variant: "error",
       })
       return
@@ -224,7 +224,7 @@ export default function LicenseExpirationHeatmap({
 
   return (
     <Card
-      title="License expirations"
+      title="许可证到期"
       className="rounded-md md:w-full"
       action={
         <div className="flex items-center gap-3">
@@ -236,7 +236,7 @@ export default function LicenseExpirationHeatmap({
             search={{
               expires: { within: expirationWindow },
             }}
-            label="View all"
+            label="查看全部"
             className="[&_.group:hover_svg]:text-primary [&_button]:text-content-normal [&_button]:hover:text-content-loud [&_svg]:text-content-normal"
           />
           <DropdownMenu>
@@ -254,7 +254,7 @@ export default function LicenseExpirationHeatmap({
                 onClick={handleExport}
                 disabled={exportLicenses.isPending}
               >
-                Export as CSV
+                导出为 CSV
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -358,7 +358,7 @@ export default function LicenseExpirationHeatmap({
 
               {/* Temperature legend */}
               <div className="mt-2 flex items-center justify-end gap-1.5 text-[10px] text-content-subdued">
-                <span>Less</span>
+                <span>少</span>
                 {[0, 0.25, 0.5, 0.75, 1].map((temperature) => (
                   <div
                     key={temperature}
@@ -369,7 +369,7 @@ export default function LicenseExpirationHeatmap({
                     }}
                   />
                 ))}
-                <span>More</span>
+                <span>更多</span>
               </div>
             </div>
           </div>
@@ -393,18 +393,18 @@ export default function LicenseExpirationHeatmap({
         {hoveredEntry && (
           <>
             <p className="font-medium text-content-muted">
-              {format(parseISO(hoveredEntry.date), "MMM do, yyyy")}
+              {format(parseISO(hoveredEntry.date), "yyyy年M月d日")}
             </p>
             <p className="mt-0.5 text-content-subdued">
               {hoveredEntry.count}{" "}
-              {hoveredEntry.count === 1 ? "license" : "licenses"} expiring
+              {hoveredEntry.count === 1 ? "许可证" : "许可证"} 即将到期
             </p>
             <div className="my-2 h-px bg-accent" />
 
             {!isMobile && !expanded && (
               <div className="group flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm">
                 <span className="min-w-0 flex-1 truncate text-content-muted">
-                  Click to load licenses…
+                  单击加载许可证...
                 </span>
               </div>
             )}
@@ -441,7 +441,7 @@ export default function LicenseExpirationHeatmap({
 function EmptyHeatmap({ isMobile }: { isMobile: boolean }) {
   return (
     <EmptyChart
-      message="No heatmap data for this range."
+      message="没有该范围的热图数据。"
       className={isMobile ? "h-[218px]" : "h-28"}
     />
   )
@@ -572,7 +572,7 @@ function MobileHeatmapGrid({
           <ChevronLeft className="size-4" />
         </Button>
         <span className="text-sm font-medium text-content-muted">
-          {format(currentMonth, "MMMM yyyy")}
+          {format(currentMonth, "yyyy年M月")}
         </span>
         <Button
           variant="ghost"
@@ -662,7 +662,7 @@ function MobileHeatmapGrid({
 
       {/* Temperature legend */}
       <div className="mt-2 flex items-center justify-end gap-1.5 text-[10px] text-content-subdued">
-        <span>Less</span>
+        <span>少</span>
         {[0, 0.25, 0.5, 0.75, 1].map((temperature) => (
           <div
             key={temperature}
@@ -673,7 +673,7 @@ function MobileHeatmapGrid({
             }}
           />
         ))}
-        <span>More</span>
+        <span>更多</span>
       </div>
     </div>
   )
@@ -728,7 +728,7 @@ function HeatmapLicenseList({ date, count }: { date: string; count: number }) {
         >
           <span className="min-w-0 flex-1 truncate text-content-loud group-hover:text-accent-foreground group-focus-visible:text-accent-foreground">
             {license.attributes.name || (
-              <span className="text-content-disabled">{"(name not set)"}</span>
+              <span className="text-content-disabled">{"（未设置名称）"}</span>
             )}
           </span>
           <span className="ml-auto shrink-0 truncate font-mono text-xs text-muted-foreground group-hover:text-accent-foreground/70 group-focus-visible:text-accent-foreground/70">
@@ -743,11 +743,11 @@ function HeatmapLicenseList({ date, count }: { date: string; count: number }) {
           className="group flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-hidden transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground"
         >
           <span className="min-w-0 flex-1 truncate text-content-muted group-hover:text-accent-foreground group-focus-visible:text-accent-foreground">
-            +{additionalLicenseCount} more{" "}
-            {additionalLicenseCount === 1 ? "license" : "licenses"}
+            +{additionalLicenseCount} 更多{" "}
+            {additionalLicenseCount === 1 ? "许可证" : "许可证"}
           </span>
           <span className="ml-auto shrink-0 text-xs text-primary">
-            View all
+            查看全部
             <ChevronRight className="ml-1 inline size-3 align-[-2px] text-primary transition-all duration-200 group-hover:translate-x-0.5" />
           </span>
         </button>

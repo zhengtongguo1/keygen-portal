@@ -48,17 +48,17 @@ export default function InviteUserForm({
   const handleSubmit = async (values: Schemas.Users.InviteValues) => {
     await createUser.mutateAsync(values)
     await resetPassword.mutateAsync({ email: values.email })
-    toast({ message: "Invite sent", variant: "success" })
+    toast({ message: "邀请已发送", variant: "success" })
   }
 
   return (
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Inviting a teammate"
+          title="邀请团队成员"
           onSubmit={handleSubmit}
-          errorMessage="Failed to send invite"
-          submitLabel="Send Invite"
+          errorMessage="发送邀请失败"
+          submitLabel="发送邀请"
           isPending={createUser.isPending || resetPassword.isPending}
           className={cn(keygen.config.isCE ? "md:h-[70vh]!" : "md:h-[54vh]!")}
         >
@@ -91,13 +91,10 @@ export default function InviteUserForm({
 
               <Notice className="mt-4">
                 <Notice.Title>
-                  New teammates start with the same permissions you have.
+                  新团队成员开始时拥有与您相同的权限。
                 </Notice.Title>
                 <Notice.Description>
-                  We recommend narrowing these permissions to only what this
-                  teammate needs. Permissions required for Portal access are
-                  flagged, and removing them will lock the teammate out of
-                  Portal.
+                  我们建议将这些权限缩小到仅该团队成员需要的范围。门户访问所需的权限已被标记，删除它们会将团队成员锁定在门户之外。
                 </Notice.Description>
               </Notice>
             </>

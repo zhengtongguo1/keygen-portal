@@ -279,15 +279,15 @@ export const VALIDATION_METRICS = [
 
 export const EVENT_GROUPS = [
   {
-    title: "Releases",
+    title: "发布版本",
     events: ["artifact.downloaded", "release.upgraded"],
   },
   {
-    title: "Users",
+    title: "用户",
     events: ["user.created", "user.deleted"],
   },
   {
-    title: "Licenses",
+    title: "许可证",
     events: [
       "license.created",
       "license.expired",
@@ -300,7 +300,7 @@ export const EVENT_GROUPS = [
     ],
   },
   {
-    title: "Machines",
+    title: "设备",
     events: [
       "machine.created",
       "machine.deleted",
@@ -309,16 +309,16 @@ export const EVENT_GROUPS = [
     ],
   },
   {
-    title: "Processes",
+    title: "进程",
     events: ["process.created", "process.deleted", "process.heartbeat.*"],
   },
 ] as const
 
 export const LEADERBOARDS = [
-  { metric: "ips", title: "Top IPs" },
-  { metric: "urls", title: "Top URLs" },
-  { metric: "licenses", title: "Top licenses" },
-  { metric: "user-agents", title: "Top user agents" },
+  { metric: "ips", title: "热门 IP" },
+  { metric: "urls", title: "热门网址" },
+  { metric: "licenses", title: "顶级许可证" },
+  { metric: "user-agents", title: "顶级用户代理" },
 ] as const
 
 export type HeatmapRangeDays = 30 | 60 | 90 | 365
@@ -333,28 +333,28 @@ export const HEATMAP_RANGE_OPTIONS: Array<{
   value: HeatmapRangeDays
   label: string
 }> = [
-  { value: 30, label: "Next 30 days" },
-  { value: 60, label: "Next 60 days" },
-  { value: 90, label: "Next 90 days" },
-  { value: 365, label: "Next 1 year" },
+  { value: 30, label: "未来 30 天" },
+  { value: 60, label: "未来 60 天" },
+  { value: 90, label: "接下来 90 天" },
+  { value: 365, label: "未来1年" },
 ] as const
 
 export const SPARK_RANGE_OPTIONS: Array<{
   value: SparkRangeDays
   label: string
 }> = [
-  { value: 30, label: "Last 30 days" },
-  { value: 60, label: "Last 60 days" },
-  { value: 90, label: "Last 90 days" },
+  { value: 30, label: "过去 30 天" },
+  { value: 60, label: "过去 60 天" },
+  { value: 90, label: "过去 90 天" },
 ] as const
 
 export const LEADERBOARD_RANGE_OPTIONS: Array<{
   value: LeaderboardRangeDays
   label: string
 }> = [
-  { value: 30, label: "Last 30 days" },
-  { value: 60, label: "Last 60 days" },
-  { value: 90, label: "Last 90 days" },
+  { value: 30, label: "过去 30 天" },
+  { value: 60, label: "过去 60 天" },
+  { value: 90, label: "过去 90 天" },
 ] as const
 
 export function formatCount(value?: number | null) {
@@ -525,7 +525,7 @@ export function buildExpirationHeatmap(
     const monthKey = weekDate.getFullYear() * 12 + weekDate.getMonth()
     if (!seenMonths.has(monthKey)) {
       seenMonths.add(monthKey)
-      monthLabels.push({ label: format(weekDate, "MMM"), weekIndex: week })
+      monthLabels.push({ label: format(weekDate, "M月"), weekIndex: week })
     }
   }
 

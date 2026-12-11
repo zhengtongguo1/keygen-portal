@@ -77,15 +77,15 @@ export interface ResourceConfig<T extends SearchOption = SearchOption> {
 
 export const licensesConfig: ResourceConfig<License> = {
   getLabel: getLicenseLabel,
-  placeholder: "Select a license...",
-  searchPlaceholder: "Search by ID or name...",
+  placeholder: "选择许可证...",
+  searchPlaceholder: "按 ID 或姓名搜索...",
   emptyMessage: (
     <span className="flex items-center gap-2">
-      No licenses found.
+      未找到许可证。
       <GoToButton
         path="/$accountId/app/licenses"
         params={{ accountId: keygen.config.id }}
-        label="View licenses"
+        label="查看许可证"
       />
     </span>
   ),
@@ -97,15 +97,15 @@ export const licensesConfig: ResourceConfig<License> = {
 
 export const groupsConfig: ResourceConfig<Group> = {
   getLabel: getGroupLabel,
-  placeholder: "Select a group...",
-  searchPlaceholder: "Search by ID or name...",
+  placeholder: "选择一个组...",
+  searchPlaceholder: "按 ID 或姓名搜索...",
   emptyMessage: (
     <span className="flex items-center gap-2">
-      No groups found.
+      没有找到任何组。
       <GoToButton
         path="/$accountId/app/groups"
         params={{ accountId: keygen.config.id }}
-        label="View groups"
+        label="查看群组"
       />
     </span>
   ),
@@ -117,15 +117,15 @@ export const groupsConfig: ResourceConfig<Group> = {
 
 export const usersConfig: ResourceConfig<User> = {
   getLabel: getUserLabel,
-  placeholder: "Select an owner...",
+  placeholder: "选择所有者...",
   searchPlaceholder: "Search by ID, email, or name...",
   emptyMessage: (
     <span className="flex items-center gap-2">
-      No users found.
+      没有找到用户。
       <GoToButton
         path="/$accountId/app/users"
         params={{ accountId: keygen.config.id }}
-        label="View users"
+        label="查看用户"
       />
     </span>
   ),
@@ -143,15 +143,15 @@ export const usersConfig: ResourceConfig<User> = {
 
 export const machinesConfig: ResourceConfig<Machine> = {
   getLabel: getMachineLabel,
-  placeholder: "Select a machine...",
+  placeholder: "选择设备...",
   searchPlaceholder: "Search by ID, name, or fingerprint...",
   emptyMessage: (
     <span className="flex items-center gap-2">
-      No machines found.
+      没有找到设备。
       <GoToButton
         path="/$accountId/app/machines"
         params={{ accountId: keygen.config.id }}
-        label="View machines"
+        label="查看设备"
       />
     </span>
   ),
@@ -163,15 +163,15 @@ export const machinesConfig: ResourceConfig<Machine> = {
 
 export const entitlementsConfig: ResourceConfig<Entitlement> = {
   getLabel: getNamedLabel,
-  placeholder: "Select an entitlement...",
+  placeholder: "选择一项权利...",
   searchPlaceholder: "Search by ID, name, or code...",
   emptyMessage: (
     <span className="flex items-center gap-2">
-      No entitlements found.
+      未找到任何权利。
       <GoToButton
         path="/$accountId/app/entitlements"
         params={{ accountId: keygen.config.id }}
-        label="View entitlements"
+        label="查看权利"
       />
     </span>
   ),
@@ -183,15 +183,15 @@ export const entitlementsConfig: ResourceConfig<Entitlement> = {
 
 export const productsConfig: ResourceConfig<Product> = {
   getLabel: getNamedLabel,
-  placeholder: "Select a product...",
-  searchPlaceholder: "Search by ID or name...",
+  placeholder: "选择产品...",
+  searchPlaceholder: "按 ID 或姓名搜索...",
   emptyMessage: (
     <span className="flex items-center gap-2">
-      No products found.
+      没有找到产品。
       <GoToButton
         path="/$accountId/app/products"
         params={{ accountId: keygen.config.id }}
-        label="View products"
+        label="查看产品"
       />
     </span>
   ),
@@ -203,15 +203,15 @@ export const productsConfig: ResourceConfig<Product> = {
 
 export const policiesConfig: ResourceConfig<Policy> = {
   getLabel: getNamedLabel,
-  placeholder: "Select a policy...",
-  searchPlaceholder: "Search by ID or name...",
+  placeholder: "选择策略...",
+  searchPlaceholder: "按 ID 或姓名搜索...",
   emptyMessage: (
     <span className="flex items-center gap-2">
-      No policies found.
+      没有找到策略。
       <GoToButton
         path="/$accountId/app/policies"
         params={{ accountId: keygen.config.id }}
-        label="View policies"
+        label="查看策略"
       />
     </span>
   ),
@@ -223,15 +223,15 @@ export const policiesConfig: ResourceConfig<Policy> = {
 
 export const packagesConfig: ResourceConfig<Package> = {
   getLabel: getPackageLabel,
-  placeholder: "Select a package...",
-  searchPlaceholder: "Search by ID or name...",
+  placeholder: "选择一个包...",
+  searchPlaceholder: "按 ID 或姓名搜索...",
   emptyMessage: (
     <span className="flex items-center gap-2">
-      No packages found.
+      没有找到包裹。
       <GoToButton
         path="/$accountId/app/packages"
         params={{ accountId: keygen.config.id }}
-        label="View packages"
+        label="查看套餐"
       />
     </span>
   ),
@@ -254,15 +254,15 @@ export const releasesConfig: ResourceConfig<Release> = {
       </span>
     )
   },
-  placeholder: "Select a release...",
-  searchPlaceholder: "Search by ID or name...",
+  placeholder: "选择一个版本...",
+  searchPlaceholder: "按 ID 或姓名搜索...",
   emptyMessage: (
     <span className="flex items-center gap-2">
-      No releases found.
+      未找到任何版本。
       <GoToButton
         path="/$accountId/app/releases"
         params={{ accountId: keygen.config.id }}
-        label="View releases"
+        label="查看版本"
       />
     </span>
   ),
@@ -274,9 +274,9 @@ export const releasesConfig: ResourceConfig<Release> = {
 
 export const platformsConfig: ResourceConfig<Platform> = {
   getLabel: getNamedLabel,
-  placeholder: "Select a platform...",
-  searchPlaceholder: "Search by ID or name...",
-  emptyMessage: <span>No platforms found.</span>,
+  placeholder: "选择平台...",
+  searchPlaceholder: "按 ID 或姓名搜索...",
+  emptyMessage: <span>没有找到平台。</span>,
   searchQuery: (term) => ({
     query: { id: term, name: term },
     op: "OR",
@@ -285,9 +285,9 @@ export const platformsConfig: ResourceConfig<Platform> = {
 
 export const archesConfig: ResourceConfig<Arch> = {
   getLabel: getNamedLabel,
-  placeholder: "Select an arch...",
-  searchPlaceholder: "Search by ID or name...",
-  emptyMessage: <span>No arches found.</span>,
+  placeholder: "选择拱门...",
+  searchPlaceholder: "按 ID 或姓名搜索...",
+  emptyMessage: <span>没有发现拱门。</span>,
   searchQuery: (term) => ({
     query: { id: term, name: term },
     op: "OR",
@@ -296,9 +296,9 @@ export const archesConfig: ResourceConfig<Arch> = {
 
 export const requestLogsConfig: ResourceConfig<Arch> = {
   getLabel: getDefaultLabel,
-  placeholder: "Select a request...",
-  searchPlaceholder: "Search by ID...",
-  emptyMessage: <span>No requests found.</span>,
+  placeholder: "选择一个请求...",
+  searchPlaceholder: "按 ID 搜索...",
+  emptyMessage: <span>未找到任何请求。</span>,
   searchQuery: (term) => ({
     query: { id: term },
     op: "OR",

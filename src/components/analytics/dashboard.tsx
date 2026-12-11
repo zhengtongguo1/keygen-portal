@@ -57,7 +57,7 @@ function UpgradeButton() {
   return (
     <Button size="sm" asChild>
       <a href={PRICING_URL} target="_blank" rel="noreferrer">
-        View pricing
+        查看定价
       </a>
     </Button>
   )
@@ -68,8 +68,8 @@ function AnalyticsPermissionLockedOverlay() {
     <LockedOverlay
       className="min-h-[720px]"
       icon={<Lock className="size-4" />}
-      title="Analytics permission required"
-      description="Ask an account admin for analytics read access to view this dashboard."
+      title="需要分析权限"
+      description="向账户管理员请求分析读取权限以查看此仪表板。"
     >
       <Skeletons.AnalyticsCharts.Dashboard static />
     </LockedOverlay>
@@ -77,12 +77,10 @@ function AnalyticsPermissionLockedOverlay() {
 }
 
 function AnalyticsUpgrade({ upgradeRequired }: { upgradeRequired: boolean }) {
-  const title = upgradeRequired
-    ? "Analytics is a paid offering"
-    : "Analytics is an EE offering"
+  const title = upgradeRequired ? "分析是一项付费服务" : "分析是 EE 产品"
   const description = upgradeRequired
-    ? "View historical analytics across your account. Upgrade to a paid tier to unlock deeper insights."
-    : "View historical analytics across your account. Upgrade to Keygen EE to unlock deeper insights."
+    ? "查看整个账户的历史分析。升级到付费级别以解锁更深入的见解。"
+    : "查看整个账户的历史分析。升级到 Keygen EE 以解锁更深入的见解。"
 
   return (
     <LockedOverlay
@@ -115,24 +113,24 @@ function RequestUsageSummary({
     <>
       <span className="flex items-center justify-end gap-1 text-xs leading-snug font-normal text-content-subdued">
         <span className="text-right">
-          You've made{" "}
+          今日已发送{" "}
           <span className="font-semibold text-content-muted">
             {formattedCount}
           </span>{" "}
-          API requests today
+          次 API 请求
           {hasLimit && (
             <>
-              ,{" "}
-              <span className="font-semibold text-content-muted">
-                {formattedPercent}
-              </span>{" "}
-              of your daily limit of{" "}
+              ，占每日限额（
               <span className="font-semibold text-content-muted">
                 {formattedLimit}
               </span>
+              次）的
+              <span className="font-semibold text-content-muted">
+                {formattedPercent}
+              </span>
             </>
           )}
-          .
+          。
         </span>
         <Tooltip>
           <TooltipTrigger asChild>
@@ -143,15 +141,14 @@ function RequestUsageSummary({
             align="end"
             className="max-w-64 bg-background-4 text-pretty text-content-muted"
           >
-            These stats are not account-wide but per-environment. You're
-            currently viewing activity for the{" "}
+            当前显示
             {environmentName != null ? (
               <span className="font-semibold">{environmentName}</span>
             ) : (
-              "global"
-            )}{" "}
-            environment.
-            {hasLimit && " Your limit applies to all environments combined."}
+              "全局"
+            )}
+            环境的统数量据。
+            {hasLimit && "每日限额由所有环境共用。"}
           </TooltipContent>
         </Tooltip>
       </span>
@@ -229,24 +226,24 @@ function AnalyticsContent({
           range={gaugeRange}
           enabled
           sparkEnabled={canUseGaugeSparks}
-          tooltip="An Active Licensed User (ALU) is a user licensed to use your product, identified through a license or user object, with activity in the last 90 days."
+          tooltip="活跃许可用户 (ALU) 是指获得使用您产品的许可的用户，通过许可证或用户对象进行识别，并在过去 90 天内进行过活动。"
         />
         <GaugeCard
-          title="Users"
+          title="用户"
           metric="users"
           range={gaugeRange}
           enabled
           sparkEnabled={canUseGaugeSparks}
         />
         <GaugeCard
-          title="Licenses"
+          title="许可证"
           metric="licenses"
           range={gaugeRange}
           enabled
           sparkEnabled={canUseGaugeSparks}
         />
         <GaugeCard
-          title="Machines"
+          title="设备"
           metric="machines"
           range={gaugeRange}
           enabled
@@ -256,7 +253,7 @@ function AnalyticsContent({
 
       <section ref={heatmapVisibility.ref} className="space-y-3">
         <SectionHeader
-          title="Heatmaps"
+          title="热图"
           icon={Grid3X3}
           rangeDays={heatmapRangeDays}
           options={HEATMAP_RANGE_OPTIONS}
@@ -276,7 +273,7 @@ function AnalyticsContent({
         <div className="space-y-6">
           <section ref={activityVisibility.ref} className="space-y-3">
             <SectionHeader
-              title="Activity"
+              title="活动"
               icon={Activity}
               rangeDays={activityRangeDays}
               options={SPARK_RANGE_OPTIONS}
@@ -285,7 +282,7 @@ function AnalyticsContent({
             {canUseActivity ? (
               <div className="grid gap-4 xl:grid-cols-2">
                 <ActivityChart
-                  title="Requests"
+                  title="请求"
                   data={requests}
                   expectedMetrics={REQUEST_METRICS}
                   range={activityRange}
@@ -301,7 +298,7 @@ function AnalyticsContent({
                   actionClassName="row-span-1 max-w-[min(30rem,58vw)] self-center"
                 />
                 <ActivityChart
-                  title="Validations"
+                  title="验证"
                   data={validations}
                   expectedMetrics={VALIDATION_METRICS}
                   range={activityRange}
@@ -315,7 +312,7 @@ function AnalyticsContent({
 
           <section ref={eventVisibility.ref} className="space-y-3">
             <SectionHeader
-              title="Events"
+              title="事件"
               icon={Activity}
               rangeDays={eventRangeDays}
               options={SPARK_RANGE_OPTIONS}
@@ -330,7 +327,7 @@ function AnalyticsContent({
 
           <section ref={leaderboardVisibility.ref} className="space-y-3">
             <SectionHeader
-              title="Leaderboards"
+              title="排行榜"
               icon={BarChart3}
               rangeDays={leaderboardRangeDays}
               options={LEADERBOARD_RANGE_OPTIONS}

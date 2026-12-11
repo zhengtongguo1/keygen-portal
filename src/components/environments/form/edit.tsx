@@ -44,7 +44,7 @@ export default function EditEnvironmentForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Environments.UpdateValues) => {
       await updateEnvironment.mutateAsync(pickDirtyValues(form, values))
-      toast({ message: "Environment updated", variant: "success" })
+      toast({ message: "环境已更新", variant: "success" })
     },
     [form, updateEnvironment],
   )
@@ -57,13 +57,13 @@ export default function EditEnvironmentForm({
         disableOverlay
       >
         <Forms.Layout.Sheet
-          title="Editing an existing environment"
+          title="编辑现有环境"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update environment"
+          errorMessage="更新环境失败"
           isPending={updateEnvironment.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Environments.Form.Fields
                 schema="edit"

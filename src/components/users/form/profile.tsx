@@ -42,7 +42,7 @@ export default function EditProfileForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Users.UpdateValues) => {
       await updateUser.mutateAsync(pickDirtyValues(form, values))
-      toast({ message: "Profile updated", variant: "success" })
+      toast({ message: "个人资料已更新", variant: "success" })
     },
     [form, updateUser],
   )
@@ -53,9 +53,9 @@ export default function EditProfileForm({
         <Forms.Layout.Sheet
           title={title}
           onSubmit={handleSubmit}
-          errorMessage="Failed to update profile"
+          errorMessage="更新个人资料失败"
           isPending={updateUser.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
           onClose={onClose}
           inline
         >

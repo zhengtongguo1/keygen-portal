@@ -31,24 +31,24 @@ export default function SecurityPage() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Security" />
+      <PageHeader title="安全" />
 
       <ScrollArea className="min-h-0 flex-1 overflow-y-auto">
         <div className="flex flex-col px-4 py-4 md:px-10 md:py-8">
           <div className="grid w-full max-w-5xl grid-cols-1 gap-x-16 gap-y-8 md:grid-cols-[1fr_2fr]">
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Password
+                密码
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
-                Change your password.
+                更改您的密码。
               </p>
             </div>
             <div className="h-fit overflow-hidden rounded border border-accent bg-background shadow-sm dark:border-none dark:bg-background-1">
               <Motion.Resize layoutKey={editingPassword ? "edit" : "view"}>
                 {editingPassword ? (
                   <Users.Form.Password
-                    title="Changing password"
+                    title="更改密码"
                     onClose={() => setEditingPassword(false)}
                   />
                 ) : (
@@ -59,7 +59,7 @@ export default function SecurityPage() {
                       onClick={() => setEditingPassword(true)}
                       className="border-none bg-background-4 dark:bg-background-2"
                     >
-                      Change Password
+                      更改密码
                     </Button>
                   </div>
                 )}
@@ -71,7 +71,7 @@ export default function SecurityPage() {
                 Two-Factor
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
-                Manage two-factor authentication.
+                管理双重身份验证。
               </p>
             </div>
             <div className="overflow-hidden rounded border border-accent bg-background shadow-sm dark:border-none dark:bg-background-1">
@@ -103,7 +103,7 @@ export default function SecurityPage() {
                           }
                           className="border-none bg-background-4 dark:bg-background-2"
                         >
-                          Deactivate
+                          停用
                         </Button>
                       ) : (
                         <Button
@@ -114,17 +114,17 @@ export default function SecurityPage() {
                           }
                           className="border-none bg-background-4 dark:bg-background-2"
                         >
-                          Enable
+                          启用
                         </Button>
                       )}
                     </div>
                     <div className="flex flex-col gap-4 p-4">
                       <p className="mr-auto text-sm text-content-muted">
-                        Your two-factor authentication is currently{" "}
+                        您当前的双重身份验证是{" "}
                         {isEnabled ? (
                           <>
                             <Badge variant="success" className="ml-0.5">
-                              Enabled
+                              已启用
                             </Badge>
                             .
                           </>
@@ -142,7 +142,7 @@ export default function SecurityPage() {
               <>
                 <div className="flex flex-col space-y-2">
                   <h2 className="font-owners-wide text-lg text-content-loud">
-                    Sessions
+                    会议
                   </h2>
                   <p className="font-owners-text text-sm text-content-muted">
                     Review and revoke where you&apos;re signed in.

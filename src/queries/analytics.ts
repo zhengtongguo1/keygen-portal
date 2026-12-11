@@ -267,7 +267,7 @@ export function useExportExpiringLicenses() {
     onSuccess: ({ licenses, partial }, { filename }) => {
       if (!licenses.length) {
         toast({
-          message: "No licenses expiring in this range",
+          message: "在此范围内没有过期的许可证",
           variant: "warning",
         })
         return
@@ -277,7 +277,7 @@ export function useExportExpiringLicenses() {
 
       if (partial) {
         toast({
-          message: `Export did not fully complete because it exceeded the total number of licenses allowed in an export (${EXPORT_LIMIT.toLocaleString()}).`,
+          message: `导出未完全完成，因为它超出了导出中允许的许可证总数 (${EXPORT_LIMIT.toLocaleString()})。`,
           variant: "warning",
           options: { duration: 10000 },
         })
@@ -285,12 +285,12 @@ export function useExportExpiringLicenses() {
       }
 
       toast({
-        message: `Exported ${licenses.length} ${licenses.length === 1 ? "license" : "licenses"}`,
+        message: `出口 ${licenses.length} ${licenses.length === 1 ? "license" : "licenses"}`,
         variant: "success",
       })
     },
     onError: () => {
-      toast({ message: "Failed to export licenses", variant: "error" })
+      toast({ message: "导出许可证失败", variant: "error" })
     },
   })
 }

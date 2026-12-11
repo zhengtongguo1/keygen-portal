@@ -40,29 +40,27 @@ export default function DevelopersPage() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Developers" />
+      <PageHeader title="开发者" />
 
       <ScrollArea className="min-h-0 flex-1 overflow-y-auto">
         <div className="flex flex-col px-4 py-4 md:px-10 md:py-8">
           <div className="grid w-full max-w-5xl grid-cols-1 gap-x-16 gap-y-8 md:grid-cols-[1fr_2fr]">
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Internal Access Tokens
+                内部访问令牌
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
-                Tokens for authenticating your own integrations with the Keygen
-                API.
+                用于验证您自己与 Keygen API 集成的令牌。
               </p>
             </div>
             <Tokens.View.Internal />
 
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Developer Settings
+                开发者设置
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
-                Configure API version, signature algorithm and account
-                protection.
+                配置API版本、签名算法和账户保护。
               </p>
             </div>
             <div className="overflow-hidden rounded border border-accent bg-background shadow-sm dark:border-none dark:bg-background-1">
@@ -75,7 +73,7 @@ export default function DevelopersPage() {
                 <Motion.Resize layoutKey={editingSettings ? "edit" : "view"}>
                   {editingSettings ? (
                     <Account.Form.Developer
-                      title="Editing developer settings"
+                      title="编辑开发者设置"
                       onClose={() => setEditingSettings(false)}
                     />
                   ) : (
@@ -88,13 +86,13 @@ export default function DevelopersPage() {
                             onClick={() => setEditingSettings(true)}
                             className="border-none bg-background-4 dark:bg-background-2"
                           >
-                            Edit Settings
+                            编辑设置
                           </Button>
                         </div>
                       </Can>
                       <div className="flex flex-col gap-4 p-4">
                         <Attribute.Field
-                          label="API version"
+                          label="API版本"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -105,7 +103,7 @@ export default function DevelopersPage() {
                           }
                         />
                         <Attribute.Field
-                          label="Signature algorithm"
+                          label="签名算法"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -122,7 +120,7 @@ export default function DevelopersPage() {
                           }
                         />
                         <Attribute.Field
-                          label="Protected"
+                          label="受保护"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -138,33 +136,26 @@ export default function DevelopersPage() {
                 </Motion.Resize>
               ) : (
                 <span className="text-sm text-content-subdued">
-                  Cannot access developer settings. This could be due to
-                  insufficient permissions or an issue with your account. Please
-                  contact your administrator for assistance.
+                  无法访问开发者设置。这可能是由于权限不足或您的账户存在问题。请联系您的管理员寻求帮助。
                 </span>
               )}
             </div>
 
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Public Keys
+                公钥
               </h2>
               <div className="flex flex-col space-y-2 text-sm text-content-muted">
                 <p>
-                  You can use your public keys to verify certain license files,
-                  license keys, webhooks and API response signatures. Please
-                  note that formatting must be exact, newlines and all,
-                  especially for PEM encoded keys.
+                  您可以使用公钥来验证某些许可证文件、许可证密钥、Webhook 和 API
+                  响应签名。请注意，格式必须准确，包括换行符等，尤其是对于 PEM
+                  编码的密钥。
                 </p>
                 <p>
-                  Key pairs for newer algorithms, such as post-quantum
-                  ML-DSA-87, are opt-in and must be generated before the
-                  algorithm can be used.
+                  较新算法（例如后量子
+                  ML-DSA-87）的密钥对是可选的，并且必须在使用算法之前生成。
                 </p>
-                <p>
-                  Use the copy-to-clipboard buttons to ensure the entire public
-                  key is copied correctly.
-                </p>
+                <p>使用复制到剪贴板按钮可确保正确复制整个公钥。</p>
               </div>
             </div>
             <div className="overflow-hidden rounded border border-accent bg-background shadow-sm dark:border-none dark:bg-background-1">
@@ -204,9 +195,7 @@ function PublicKeys() {
   if (!publicKeys) {
     return (
       <span className="text-sm text-content-subdued">
-        Cannot access public keys. This could be due to insufficient permissions
-        or an issue with your account. Please contact your administrator for
-        assistance.
+        无法访问公钥。这可能是由于权限不足或您的账户存在问题。请联系您的管理员寻求帮助。
       </span>
     )
   }
@@ -268,11 +257,11 @@ function PublicKeyField({
           options={
             isHex
               ? [
-                  { value: "decoded", label: "Hexadecimal" },
+                  { value: "decoded", label: "十六进制" },
                   { value: "base64", label: "Base64 DER" },
                 ]
               : [
-                  { value: "base64", label: "Base64 PEM" },
+                  { value: "base64", label: "Base64质子交换膜" },
                   { value: "decoded", label: "PEM" },
                 ]
           }
@@ -299,10 +288,10 @@ function GeneratePublicKeyField({
   const handleGenerate = useCallback(() => {
     createPublicKey.mutate(algorithm, {
       onSuccess: () => {
-        toast({ message: "Key pair generated", variant: "success" })
+        toast({ message: "生成密钥对", variant: "success" })
       },
       onError: () => {
-        toast({ message: "Failed to generate key pair", variant: "error" })
+        toast({ message: "生成密钥对失败", variant: "error" })
       },
     })
   }, [algorithm, createPublicKey])
@@ -317,8 +306,7 @@ function GeneratePublicKeyField({
       />
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="text-sm text-content-subdued">
-          A key pair hasn't been generated for this algorithm yet. Once
-          generated, a key pair cannot be replaced or removed.
+          尚未为此算法生成密钥对。密钥对一旦生成就无法替换或删除。
         </p>
         <Can permission="account.update">
           <Button
@@ -328,7 +316,7 @@ function GeneratePublicKeyField({
             disabled={createPublicKey.isPending}
             className="border-none bg-background-4 dark:bg-background-2"
           >
-            {createPublicKey.isPending ? "Generating..." : "Generate Key Pair"}
+            {createPublicKey.isPending ? "Generating..." : "生成密钥对"}
           </Button>
         </Can>
       </div>

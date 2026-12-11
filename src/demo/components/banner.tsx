@@ -73,10 +73,10 @@ export default function DemoBanner() {
       await Promise.all([queryClient.invalidateQueries(), router.invalidate()])
 
       fathom.track("data reset")
-      toast({ message: "Demo records reset", variant: "success" })
+      toast({ message: "演示数据已重置", variant: "success" })
     } catch (error) {
       console.error(error)
-      toast({ message: "Demo reset failed", variant: "error" })
+      toast({ message: "重置演示数据失败", variant: "error" })
     } finally {
       setWorking(false)
     }
@@ -91,10 +91,10 @@ export default function DemoBanner() {
     >
       <p className="text-center text-xs font-semibold">
         {isMobile
-          ? "You are exploring a demo."
+          ? "您正在体验演示。"
           : message === "cta"
-            ? "Enjoying the demo? Keygen is free to start."
-            : "You are exploring a demo. Ready to start using Keygen?"}
+            ? "可以免费开始使用 Keygen。"
+            : "您正在体验演示。准备好使用 Keygen 了吗？"}
       </p>
       <a
         href={PRICING_URL}
@@ -103,7 +103,7 @@ export default function DemoBanner() {
         onClick={() => fathom.track(`cta clicked (${message})`)}
         className="group flex items-center gap-1 text-xs font-semibold underline underline-offset-2"
       >
-        Create an account
+        创建账户
         <ChevronRight className="size-3 transition-transform group-hover:translate-x-2" />
       </a>
       <DropdownMenu>
@@ -111,6 +111,7 @@ export default function DemoBanner() {
           <Button
             variant="ghost"
             size="icon"
+            aria-label="演示菜单"
             className="absolute right-2 size-6 text-white hover:bg-black/10 hover:text-white dark:text-background dark:hover:text-background"
           >
             <EllipsisVertical className="size-3.5" />
@@ -119,7 +120,7 @@ export default function DemoBanner() {
         <DropdownMenuContent align="end" className="w-56">
           <DropdownMenuItem onSelect={reset} disabled={working}>
             <RotateCcw />
-            Reset demo data
+            重置演示数据
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

@@ -14,7 +14,7 @@ import ClipboardButton from "@/components/clipboard-button"
 const column = createTableColumnHelper<EventLog>()
 
 function relationshipIdCell(id?: string) {
-  if (!id) return <Tables.EmptyCell label="None" />
+  if (!id) return <Tables.EmptyCell label="无" />
 
   return <ClipboardButton value={id} maxLength={8} />
 }
@@ -24,11 +24,11 @@ export function useEventLogTableColumns() {
     () => [
       column.attr("created", {
         sortingFn: "datetime",
-        header: "Timestamp",
+        header: "时间戳",
         cell: (info) => <TimestampCell value={info.getValue()} display="raw" />,
       }),
       column.attr("event", {
-        header: "Event",
+        header: "活动",
         cell: (info) => {
           const event = info.getValue()
 
@@ -41,19 +41,19 @@ export function useEventLogTableColumns() {
       }),
       column.rel("resource", {
         sortingFn: "alphanumeric",
-        header: "Resource",
+        header: "资源",
         cell: (info) => relationshipIdCell(info.getValue()?.data?.id),
       }),
       column.rel("whodunnit", {
         sortingFn: "alphanumeric",
-        header: "Whodunnit",
+        header: "侦探小说",
         cell: (info) => (
           <Tables.PolymorphicBearerCell linkage={info.getValue()?.data} />
         ),
       }),
       column.rel("request", {
         sortingFn: "alphanumeric",
-        header: "Request",
+        header: "请求",
         cell: (info) => relationshipIdCell(info.getValue()?.data?.id),
       }),
     ],

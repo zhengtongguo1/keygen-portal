@@ -253,7 +253,7 @@ function IdInputSegment({
             className="flex-1 rounded-sm text-sm"
             onClick={handleCancel}
           >
-            Cancel
+            取消
           </Button>
           <Button
             type="button"
@@ -262,7 +262,7 @@ function IdInputSegment({
             onClick={handleApply}
             disabled={!draft.trim()}
           >
-            Apply
+            申请
           </Button>
         </div>
       </PopoverContent>

@@ -46,10 +46,9 @@ export type ComponentListResponse = APIResponse<Component[]>
 export const ComponentAttributeDescriptions: Readonly<
   Record<keyof Writable<ComponentAttributes>, string>
 > = {
-  fingerprint: "The unique fingerprint of the component.",
-  name: "A human-readable name for the component.",
-  metadata:
-    "Store arbitrary key/value data on the component for book keeping purposes, entitlements, etc.",
+  fingerprint: "组件的唯一指纹。",
+  name: "便于识别的组件名称。",
+  metadata: "在组件上存储任意键/值数据，用于记录用途、权利等。",
 } as const
 
 export const ComponentFormFieldDescriptions: Readonly<
@@ -57,8 +56,8 @@ export const ComponentFormFieldDescriptions: Readonly<
 > = {
   ...ComponentAttributeDescriptions,
   fingerprint:
-    "The unique fingerprint of the component, e.g. a motherboard serial number. This can be an arbitrary string, but must be unique within the scope of the machine it belongs to or according to the policy's component uniqueness strategy.",
-  machine: "The machine that the component is for.",
+    "组件的独特指纹，例如主板序列号。这可以是任意字符串，但在其所属的计算机范围内或根据策略的组件唯一性策略必须是唯一的。",
+  machine: "该组件适用的设备。",
 }
 
 export const ComponentCreateFormFieldDescriptions: typeof ComponentFormFieldDescriptions =

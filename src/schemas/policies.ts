@@ -40,7 +40,7 @@ type AnySchema<TInput, TOutput = TInput> = z.ZodType<
 >
 
 export const BaseShape = z.object({
-  name: z.string().trim().min(1, "Policy name is required"),
+  name: z.string().trim().min(1, "策略名称为必填项"),
   duration: z.coerce
     .number()
     .int()
@@ -191,7 +191,7 @@ export const BaseRules = <TInput, TOutput extends BaseValues>(
         values.duration == null || values.expirationStrategy != null,
       {
         path: ["expirationStrategy"],
-        message: "Required when duration is set",
+        message: "设置持续时间时需要",
       },
     )
     .refine(
@@ -199,7 +199,7 @@ export const BaseRules = <TInput, TOutput extends BaseValues>(
         values.duration == null || values.expirationBasis != null,
       {
         path: ["expirationBasis"],
-        message: "Required when duration is set",
+        message: "设置持续时间时需要",
       },
     )
     .refine(
@@ -209,7 +209,7 @@ export const BaseRules = <TInput, TOutput extends BaseValues>(
         values.renewalBasis != null,
       {
         path: ["renewalBasis"],
-        message: "Required when duration is set",
+        message: "设置持续时间时需要",
       },
     )
     .refine(
@@ -217,7 +217,7 @@ export const BaseRules = <TInput, TOutput extends BaseValues>(
         values.duration == null || values.renewalStrategy != null,
       {
         path: ["renewalStrategy"],
-        message: "Required when duration is set",
+        message: "设置持续时间时需要",
       },
     )
     .refine(
@@ -225,7 +225,7 @@ export const BaseRules = <TInput, TOutput extends BaseValues>(
         values.duration == null || values.transferStrategy != null,
       {
         path: ["transferStrategy"],
-        message: "Required when duration is set",
+        message: "设置持续时间时需要",
       },
     )
     .refine(
@@ -236,7 +236,7 @@ export const BaseRules = <TInput, TOutput extends BaseValues>(
         ) || values.machineUniquenessStrategy != null,
       {
         path: ["machineUniquenessStrategy"],
-        message: "Required when fingerprint scope or max machines is set",
+        message: "设置指纹范围或最大设备数时需要",
       },
     )
     .refine(
@@ -247,7 +247,7 @@ export const BaseRules = <TInput, TOutput extends BaseValues>(
         ) || values.machineMatchingStrategy != null,
       {
         path: ["machineMatchingStrategy"],
-        message: "Required when fingerprint scope or max machines is set",
+        message: "设置指纹范围或最大设备数时需要",
       },
     )
     .refine(
@@ -258,7 +258,7 @@ export const BaseRules = <TInput, TOutput extends BaseValues>(
         ) || values.componentUniquenessStrategy != null,
       {
         path: ["componentUniquenessStrategy"],
-        message: "Required when fingerprint scope or max machines is set",
+        message: "设置指纹范围或最大设备数时需要",
       },
     )
     .refine(
@@ -269,7 +269,7 @@ export const BaseRules = <TInput, TOutput extends BaseValues>(
         ) || values.componentMatchingStrategy != null,
       {
         path: ["componentMatchingStrategy"],
-        message: "Required when fingerprint scope or max machines is set",
+        message: "设置指纹范围或最大设备数时需要",
       },
     )
     .refine(
@@ -280,7 +280,7 @@ export const BaseRules = <TInput, TOutput extends BaseValues>(
         ) || values.overageStrategy != null,
       {
         path: ["overageStrategy"],
-        message: "Required when fingerprint scope or max machines is set",
+        message: "设置指纹范围或最大设备数时需要",
       },
     )
     .refine(
@@ -289,7 +289,7 @@ export const BaseRules = <TInput, TOutput extends BaseValues>(
         (values.heartbeatDuration != null && values.heartbeatDuration >= 60),
       {
         path: ["heartbeatDuration"],
-        message: "Must be at least 60 seconds",
+        message: "必须至少 60 秒",
       },
     )
     .refine(
@@ -325,7 +325,7 @@ export const BaseRules = <TInput, TOutput extends BaseValues>(
           values.checkInIntervalCount <= 365),
       {
         path: ["checkInIntervalCount"],
-        message: "Must be a number between 1 and 365",
+        message: "必须是 1 到 365 之间的数字",
       },
     ) as AnySchema<TInput, TOutput>
 
@@ -333,7 +333,7 @@ export const ProductShape = z.object({
   product: z.object({
     id: z
       .string({ required_error: "Product is required" })
-      .min(1, "Product is required."),
+      .min(1, "需要产品。"),
   }),
 })
 
@@ -351,14 +351,14 @@ export const SchemeRules = <TInput, TOutput extends SchemeValues>(
       (values: SchemeValues) => values.scheme == null || !values.usePool,
       {
         path: ["scheme"],
-        message: "Cannot be used with a pooled policy",
+        message: "不能与共用策略一起使用",
       },
     )
     .refine(
       (values: SchemeValues) => values.scheme == null || !values.usePool,
       {
         path: ["usePool"],
-        message: "Cannot be used with a scheme",
+        message: "不能与方案一起使用",
       },
     ) as AnySchema<TInput, TOutput>
 
@@ -421,16 +421,16 @@ export const TimedRules = <TInput, TOutput extends BaseValues>(
       (values: BaseValues) => values.duration != null && values.duration > 0,
       {
         path: ["duration"],
-        message: "Cannot be empty for Timed policies",
+        message: "对于定时策略不能为空",
       },
     )
     .refine((values: BaseValues) => values.expirationStrategy != null, {
       path: ["expirationStrategy"],
-      message: "Required for Timed policies",
+      message: "定时策略所需",
     })
     .refine((values: BaseValues) => values.expirationBasis != null, {
       path: ["expirationBasis"],
-      message: "Required for Timed policies",
+      message: "定时策略所需",
     })
     .refine(
       (values: BaseValues) =>
@@ -438,16 +438,16 @@ export const TimedRules = <TInput, TOutput extends BaseValues>(
         values.renewalBasis != null,
       {
         path: ["renewalBasis"],
-        message: "Required for Timed policies",
+        message: "定时策略所需",
       },
     )
     .refine((values: BaseValues) => values.renewalStrategy != null, {
       path: ["renewalStrategy"],
-      message: "Required for Timed policies",
+      message: "定时策略所需",
     })
     .refine((values: BaseValues) => values.transferStrategy != null, {
       path: ["transferStrategy"],
-      message: "Required for Timed policies",
+      message: "定时策略所需",
     }) as AnySchema<TInput, TOutput>
 
 export const PerpetualShape = z.object({
@@ -459,7 +459,7 @@ export const PerpetualRules = <TInput, TOutput extends BaseValues>(
 ): AnySchema<TInput, TOutput> =>
   schema.refine((values: BaseValues) => values.duration == null, {
     path: ["duration"],
-    message: "Must be null for Perpetual policies",
+    message: "对于永久策略必须为空",
   }) as AnySchema<TInput, TOutput>
 
 export const PerpetualFallbackShape = z.object({
@@ -486,7 +486,7 @@ export const NodeLockedRules = <TInput, TOutput extends BaseValues>(
         values.maxMachines === 1,
       {
         path: ["maxMachines"],
-        message: "Non-floating must be 1 or unlimited",
+        message: "非浮动必须为 1 或无限制",
       },
     )
     .refine(
@@ -496,7 +496,7 @@ export const NodeLockedRules = <TInput, TOutput extends BaseValues>(
         values.maxMachines > 0,
       {
         path: ["maxMachines"],
-        message: "Must be greater than 0 when floating",
+        message: "浮动时必须大于0",
       },
     )
     .refine(
@@ -507,7 +507,7 @@ export const NodeLockedRules = <TInput, TOutput extends BaseValues>(
         ) || values.machineUniquenessStrategy != null,
       {
         path: ["machineUniquenessStrategy"],
-        message: "Required for Node-locked policies",
+        message: "节点锁定策略所需",
       },
     )
     .refine(
@@ -518,7 +518,7 @@ export const NodeLockedRules = <TInput, TOutput extends BaseValues>(
         ) || values.machineMatchingStrategy != null,
       {
         path: ["machineMatchingStrategy"],
-        message: "Required for Node-locked policies",
+        message: "节点锁定策略所需",
       },
     )
     .refine(
@@ -529,7 +529,7 @@ export const NodeLockedRules = <TInput, TOutput extends BaseValues>(
         ) || values.componentUniquenessStrategy != null,
       {
         path: ["componentUniquenessStrategy"],
-        message: "Required for Node-locked policies",
+        message: "节点锁定策略所需",
       },
     )
     .refine(
@@ -540,7 +540,7 @@ export const NodeLockedRules = <TInput, TOutput extends BaseValues>(
         ) || values.componentMatchingStrategy != null,
       {
         path: ["componentMatchingStrategy"],
-        message: "Required for Node-locked policies",
+        message: "节点锁定策略所需",
       },
     )
     .refine(
@@ -551,7 +551,7 @@ export const NodeLockedRules = <TInput, TOutput extends BaseValues>(
         ) || values.overageStrategy != null,
       {
         path: ["overageStrategy"],
-        message: "Required for Node-locked policies",
+        message: "节点锁定策略所需",
       },
     ) as AnySchema<TInput, TOutput>
 
@@ -576,11 +576,11 @@ export const ProcessBasedRules = <TInput, TOutput extends BaseValues>(
   schema
     .refine((values: BaseValues) => values.machineLeasingStrategy != null, {
       path: ["machineLeasingStrategy"],
-      message: "Required for Process-based policies",
+      message: "基于流程的策略所需",
     })
     .refine((values: BaseValues) => values.processLeasingStrategy != null, {
       path: ["processLeasingStrategy"],
-      message: "Required for Process-based policies",
+      message: "基于流程的策略所需",
     }) as AnySchema<TInput, TOutput>
 
 export const LeaseBasedShape = z.object({
@@ -611,29 +611,29 @@ export const LeaseBasedRules = <TInput, TOutput extends BaseValues>(
   schema
     .refine((values: BaseValues) => values.requireHeartbeat === true, {
       path: ["requireHeartbeat"],
-      message: "Required for Lease-based policies",
+      message: "基于租赁的策略需要",
     })
     .refine(
       (values: BaseValues) =>
         values.heartbeatDuration != null && values.heartbeatDuration >= 60,
       {
         path: ["heartbeatDuration"],
-        message: "Must be at least 60 seconds",
+        message: "必须至少 60 秒",
       },
     )
     .refine((values: BaseValues) => values.heartbeatBasis != null, {
       path: ["heartbeatBasis"],
-      message: "Required for Lease-based policies",
+      message: "基于租赁的策略需要",
     })
     .refine((values: BaseValues) => values.heartbeatCullStrategy != null, {
       path: ["heartbeatCullStrategy"],
-      message: "Required for Lease-based policies",
+      message: "基于租赁的策略需要",
     })
     .refine(
       (values: BaseValues) => values.heartbeatResurrectionStrategy != null,
       {
         path: ["heartbeatResurrectionStrategy"],
-        message: "Required for Lease-based policies",
+        message: "基于租赁的策略需要",
       },
     ) as AnySchema<TInput, TOutput>
 

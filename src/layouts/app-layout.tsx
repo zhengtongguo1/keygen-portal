@@ -88,7 +88,7 @@ function AppLayoutContent() {
       {isMobile && open && (
         <button
           type="button"
-          aria-label="Close sidebar"
+          aria-label="关闭侧边栏"
           onClick={() => setOpen(false)}
           className="absolute inset-0 z-40 cursor-default"
         />

@@ -15,7 +15,7 @@ export function useGetChannel(channelId: string) {
       const response = await keygen.channels.get({ id: channelId })
 
       if (!response.data) {
-        throw new Error("Channel not found")
+        throw new Error("找不到频道")
       }
 
       return response.data

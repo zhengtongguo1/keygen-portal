@@ -16,8 +16,8 @@ export const BaseSchema = BaseRules(BaseShape)
 
 const UpdateShape = z
   .object({
-    name: z.string().trim().min(1, "Name is required"),
-    slug: z.string().trim().min(1, "Slug is required"),
+    name: z.string().trim().min(1, "名称为必填项"),
+    slug: z.string().trim().min(1, "需要标识"),
   })
   .partial()
 
@@ -29,7 +29,7 @@ export const UpdateSchema = UpdateRules(UpdateShape)
 
 const DeveloperShape = z
   .object({
-    apiVersion: z.string().trim().min(1, "API Version is required"),
+    apiVersion: z.string().trim().min(1, "API版本为必填项"),
     signatureAlgorithm: z.nativeEnum(SigningAlgorithm),
     protected: z.boolean(),
   })

@@ -25,17 +25,17 @@ export default function DocumentationLink({
         className,
       )}
     >
-      {message || `To learn more about ${page || "Keygen"}, see the `}
+      {message || "详情请参阅"}
       <Button asChild variant="link" size="link">
         <a
           href={`https://keygen.sh/docs/api/${page && `${page}/`}${page && section && `#${section}/`}`}
           target="_blank"
           rel="noreferrer"
         >
-          {children || "documentation"}
+          {children || "文档"}
         </a>
       </Button>
-      {!message && " for more information."}
+      {!message && "。"}
     </p>
   )
 }

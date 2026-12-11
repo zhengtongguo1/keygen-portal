@@ -40,7 +40,7 @@ export function useActiveEnvironment(): EnvironmentContextValue {
 
         await invalidateScopedQueries(queryClient)
       } catch (error) {
-        toast({ message: "Unauthorized", variant: "error" })
+        toast({ message: "未经授权", variant: "error" })
 
         throw error
       }
@@ -58,8 +58,8 @@ export function useActiveEnvironment(): EnvironmentContextValue {
 
       if (environment == null) {
         toast({
-          message: "Environment unavailable",
-          description: "Switched to the global environment.",
+          message: "环境不可用",
+          description: "切换到全局环境。",
           variant: "error",
         })
 

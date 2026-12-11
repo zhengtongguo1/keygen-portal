@@ -43,14 +43,14 @@ export default function LicensesList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Licenses">
+      <PageHeader title="许可证">
         <Can permission="license.create">
           <Button
             size="sm"
             disabled={licensesLoading}
             onClick={() => setOpen(true)}
           >
-            New License
+            新建许可证
           </Button>
         </Can>
       </PageHeader>

@@ -13,12 +13,10 @@ export default function SSOError() {
     <ErrorShell>
       <div className="flex flex-col">
         <div className="w-full border-b border-accent p-4">
-          <h1 className="font-owners-wide text-xl">Single sign-on error</h1>
+          <h1 className="font-owners-wide text-xl">单点登录错误</h1>
         </div>
         <div className="flex flex-col gap-2 p-4">
-          <p className="text-content-muted">
-            An error occurred during sign-in.
-          </p>
+          <p className="text-content-muted">登录期间发生错误。</p>
           {code && (
             <p className="text-xs text-content-subdued">
               Error: <Badge>{code}</Badge>
@@ -26,16 +24,14 @@ export default function SSOError() {
           )}
           {keygen.config.supportEmail && (
             <p className="text-xs text-content-subdued">
-              If this error is unexpected, and the problem persists, please{" "}
+              如果此错误是意外的，并且问题仍然存在，请{" "}
               <a
                 href={`mailto:${keygen.config.supportEmail}`}
                 className="text-secondary underline transition-colors duration-200 hover:text-content-loud"
               >
-                reach out
+                伸出手
               </a>
-              {keygen.config.isCloud
-                ? " to connect with a Keygen engineer."
-                : " for support."}
+              {keygen.config.isCloud ? " 联系 Keygen 工程师。" : " 获取支持。"}
             </p>
           )}
         </div>
@@ -45,7 +41,7 @@ export default function SSOError() {
               to="/$accountId/auth/login"
               params={{ accountId: keygen.config.id }}
             >
-              Back to login
+              返回登录
             </Link>
           </Button>
         </div>

@@ -33,7 +33,7 @@ export function useGetReauthenticationMethod(email: string) {
       const { errors } = await keygen.reauthenticate({ email })
 
       if (!errors?.length) {
-        throw new Error("Service is unavailable.")
+        throw new Error("服务不可用。")
       }
 
       const error = errors[0] as APIError & {

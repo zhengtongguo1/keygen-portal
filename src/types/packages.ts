@@ -53,12 +53,10 @@ export type PackageFilters = {
 export const PackageAttributeDescriptions: Readonly<
   Record<keyof Writable<PackageAttributes>, string>
 > = {
-  name: "A human-readable name for the package.",
-  key: "The machine-readable key of the package.",
-  engine:
-    "The package distribution engine. One of: pypi, tauri, rubygems, npm, oci, or raw.",
-  metadata:
-    "This can be used to store arbitrary key-value data for the package, e.g. for book keeping or display purposes.",
+  name: "便于识别的包名称。",
+  key: "包的设备可读密钥。",
+  engine: "包分发引擎。其中之一：pypi、tauri、rubygems、npm、oci 或 raw。",
+  metadata: "这可用于存储包的任意键值数据，例如用于簿记或展示目的。",
 } as const
 
 export const PackageFormFieldDescriptions: Readonly<
@@ -67,8 +65,8 @@ export const PackageFormFieldDescriptions: Readonly<
   }
 > = {
   ...PackageAttributeDescriptions,
-  key: "The machine-readable key of the package. This must be unique per-product.",
-  product: "The product this package belongs to.",
+  key: "包的设备可读密钥。每个产品必须是唯一的。",
+  product: "该包所属的产品。",
 }
 
 export const PackageCreateFormFieldDescriptions: typeof PackageFormFieldDescriptions =
@@ -84,25 +82,23 @@ export const PackageEditFormFieldDescriptions: typeof PackageFormFieldDescriptio
 export const PackageEngineDescriptions: Readonly<
   Record<PackageEngine, string>
 > = {
-  [PackageEngine.PyPI]:
-    "Python packages that can be built and installed via our PyPI package API.",
+  [PackageEngine.PyPI]: "可以通过我们的 PyPI 包 API 构建和安装的 Python 包。",
   [PackageEngine.Tauri]:
-    "Desktop applications built with Tauri, compatible with Tauri's native auto-updater via our Tauri distribution API.",
+    "使用 Tauri 构建的桌面应用程序，通过我们的 Tauri 分发 API 与 Tauri 的本机自动更新程序兼容。",
   [PackageEngine.RubyGems]:
-    "Ruby packages that can be built and installed via our RubyGems API.",
-  [PackageEngine.Npm]:
-    "JavaScript packages that can be built and installed via our npm package API.",
+    "可以通过我们的 RubyGems API 构建和安装的 Ruby 包。",
+  [PackageEngine.Npm]: "可以通过我们的 npm 包 API 构建和安装的 JavaScript 包。",
   [PackageEngine.OCI]:
-    "Container images that can be built and installed via OCI-compatible tooling such as Docker CLI using our OCI registry.",
+    "可以使用我们的 OCI 注册表通过 OCI 兼容工具（例如 Docker CLI）构建和安装容器映像。",
   [PackageEngine.Raw]:
-    "Other types of artifacts, such as binaries, tarballs, text files, scripts, etc., which can be downloaded via our distribution API.",
+    "其他类型的构件，例如二进制文件、tarball、文本文件、脚本等，可以通过我们的分发 API 下载。",
 } as const
 
 export const PackageEngineLabels: Readonly<Record<PackageEngine, string>> = {
   [PackageEngine.PyPI]: "PyPI",
-  [PackageEngine.Tauri]: "Tauri",
+  [PackageEngine.Tauri]: "金牛座",
   [PackageEngine.RubyGems]: "RubyGems",
   [PackageEngine.Npm]: "npm",
   [PackageEngine.OCI]: "OCI",
-  [PackageEngine.Raw]: "Other",
+  [PackageEngine.Raw]: "其他",
 } as const

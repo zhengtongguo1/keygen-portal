@@ -39,14 +39,14 @@ export default function GroupsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Groups">
+      <PageHeader title="分组">
         <Can permission="group.create">
           <Button
             size="sm"
             disabled={groupsLoading}
             onClick={() => setOpen(true)}
           >
-            New Group
+            新集团
           </Button>
         </Can>
         <Groups.Form.Create open={open} onOpenChange={setOpen} />

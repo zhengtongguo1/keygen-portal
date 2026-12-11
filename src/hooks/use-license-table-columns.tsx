@@ -24,10 +24,10 @@ export function useLicenseTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("name", {
-        header: "Name",
+        header: "名称",
       }),
       column.attr("key", {
-        header: "Key",
+        header: "密钥",
         cell: (info) => (
           <ClipboardButton
             value={info.getValue()}
@@ -37,7 +37,7 @@ export function useLicenseTableColumns() {
         ),
       }),
       column.attr("status", {
-        header: "Status",
+        header: "状态",
         cell: (info) => {
           const status = info.getValue()
           return (
@@ -49,31 +49,31 @@ export function useLicenseTableColumns() {
       }),
       column.rel("policy", {
         sortingFn: "alphanumeric",
-        header: "Policy",
+        header: "策略",
         cell: (info) => <Tables.PolicyCell id={info.getValue()?.data?.id} />,
       }),
       column.rel("product", {
         sortingFn: "alphanumeric",
-        header: "Product",
+        header: "产品",
         cell: (info) => <Tables.ProductCell id={info.getValue()?.data?.id} />,
       }),
       column.rel("owner", {
         sortingFn: "alphanumeric",
-        header: "Owner",
+        header: "所有者",
         cell: (info) => <Tables.UserCell id={info.getValue()?.data?.id} />,
       }),
       column.attr("expiry", {
         sortingFn: "datetime",
-        header: "Expiry",
+        header: "到期时间",
         cell: (info) => {
           const value = info.getValue()
-          if (!value) return <Tables.EmptyCell label="Never" />
+          if (!value) return <Tables.EmptyCell label="从未" />
           return <TimestampCell value={value} />
         },
       }),
       column.attr("created", {
         sortingFn: "datetime",
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
     ],

@@ -25,27 +25,23 @@ export default function NotFound() {
 
   return (
     <ErrorShell>
-      <DocumentTitle title="Page not found" />
+      <DocumentTitle title="找不到页面" />
       <div className="flex flex-col">
         <div className="w-full border-b border-accent p-4">
-          <h1 className="font-owners-wide text-xl">Error 404</h1>
+          <h1 className="font-owners-wide text-xl">错误404</h1>
         </div>
         <div className="flex flex-col gap-2 p-4">
-          <p className="text-content-muted">
-            The page or resource you were looking for could not be found.
-          </p>
+          <p className="text-content-muted">找不到您要查找的页面或资源。</p>
           {keygen.config.supportEmail && (
             <p className="text-xs text-content-subdued">
-              If this error is unexpected, and the problem persists, please{" "}
+              如果此错误是意外的，并且问题仍然存在，请{" "}
               <a
                 href={`mailto:${keygen.config.supportEmail}`}
                 className="text-secondary underline transition-colors duration-200 hover:text-content-loud"
               >
-                reach out
+                伸出手
               </a>
-              {keygen.config.isCloud
-                ? " to connect with a Keygen engineer."
-                : " for support."}
+              {keygen.config.isCloud ? " 联系 Keygen 工程师。" : " 获取支持。"}
             </p>
           )}
         </div>
@@ -56,12 +52,12 @@ export default function NotFound() {
                 to="/$accountId/app/dashboard"
                 params={{ accountId: dashboardAccountId }}
               >
-                Go to dashboard
+                转到仪表板
               </Link>
             </Button>
           ) : (
             <Button asChild size="lg" className="w-full md:w-48">
-              <Link to="/">Go home</Link>
+              <Link to="/">回家吧</Link>
             </Button>
           )}
         </div>

@@ -149,7 +149,7 @@ export default function CreatePolicyForm({
         values: values.entitlements,
       })
       if (!createdEntitlementIds) {
-        throw new Error("Failed to create entitlement(s)")
+        throw new Error("无法创建权利")
       }
 
       const policy = await createPolicy.mutateAsync({
@@ -158,10 +158,10 @@ export default function CreatePolicyForm({
       })
 
       await settleRelationships({
-        message: "Policy created",
+        message: "策略已创建",
         steps: [
           createdEntitlementIds.length > 0 && {
-            failure: "entitlements could not be attached",
+            failure: "未能关联授权项",
             run: () =>
               attachEntitlements.mutateAsync({
                 policyId: policy.id,
@@ -236,7 +236,7 @@ export default function CreatePolicyForm({
             createEntitlement.isPending ||
             attachEntitlements.isPending
           }
-          errorMessage="Failed to create policy"
+          errorMessage="创建策略失败"
         />
       )}
 
@@ -255,7 +255,7 @@ export default function CreatePolicyForm({
             createEntitlement.isPending ||
             attachEntitlements.isPending
           }
-          errorMessage="Failed to create policy"
+          errorMessage="创建策略失败"
         />
       )}
     </Forms.Provider>
@@ -364,17 +364,17 @@ function TemplatesSelectionForm({
       >
         <Forms.Section.Header>
           <Forms.Section.Title className="text-base">
-            New policy
+            新策略
           </Forms.Section.Title>
           <Forms.Section.Description className="text-sm">
-            Select all parameters that apply to the policy
+            选择适用于该策略的所有参数
           </Forms.Section.Description>
         </Forms.Section.Header>
 
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <ScrollArea className="h-[calc(100vh-15rem)] md:w-3xl">
             <div className="space-y-8">
-              <Forms.Field.CardSelector title="Timing">
+              <Forms.Field.CardSelector title="时机">
                 <FormField
                   control={form.control}
                   name="timing"
@@ -395,7 +395,7 @@ function TemplatesSelectionForm({
                 />
               </Forms.Field.CardSelector>
 
-              <Forms.Field.CardSelector title="Access" multiselect>
+              <Forms.Field.CardSelector title="访问控制" multiselect>
                 <FormField
                   control={form.control}
                   name="access"
@@ -413,7 +413,7 @@ function TemplatesSelectionForm({
                 />
               </Forms.Field.CardSelector>
 
-              <Forms.Field.CardSelector title="Metered" multiselect>
+              <Forms.Field.CardSelector title="计量" multiselect>
                 <FormField
                   control={form.control}
                   name="metered"
@@ -447,14 +447,14 @@ function TemplatesSelectionForm({
                         onCheckedChange={(value) => field.onChange(!!value)}
                       />
                     </FormControl>
-                    <Label htmlFor="offline">Offline</Label>
+                    <Label htmlFor="offline">离线</Label>
                     {isMobile ? (
                       <Popover>
                         <PopoverTrigger onClick={(e) => e.stopPropagation()}>
                           <Info className="size-5 text-content-subdued" />
                         </PopoverTrigger>
                         <PopoverContent className="ml-2 max-w-64 bg-background-4 text-content-muted">
-                          Enable offline license validation
+                          启用离线许可证验证
                         </PopoverContent>
                       </Popover>
                     ) : (
@@ -463,7 +463,7 @@ function TemplatesSelectionForm({
                           <Info className="size-4 text-content-subdued" />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-64 bg-background-4 text-content-muted">
-                          Enable offline license validation
+                          启用离线许可证验证
                         </TooltipContent>
                       </Tooltip>
                     )}
@@ -483,16 +483,14 @@ function TemplatesSelectionForm({
                         onCheckedChange={(value) => field.onChange(!!value)}
                       />
                     </FormControl>
-                    <Label htmlFor="advanced">
-                      Include advanced configuration
-                    </Label>
+                    <Label htmlFor="advanced">包括高级配置</Label>
                     {isMobile ? (
                       <Popover>
                         <PopoverTrigger onClick={(e) => e.stopPropagation()}>
                           <Info className="size-5 text-content-subdued" />
                         </PopoverTrigger>
                         <PopoverContent className="ml-2 max-w-64 bg-background-4 text-content-muted">
-                          Include additional configuration options
+                          包括附加配置选项
                         </PopoverContent>
                       </Popover>
                     ) : (
@@ -501,7 +499,7 @@ function TemplatesSelectionForm({
                           <Info className="size-4 text-content-subdued" />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-64 bg-background-4 text-content-muted">
-                          Include additional configuration options
+                          包括附加配置选项
                         </TooltipContent>
                       </Tooltip>
                     )}
@@ -517,10 +515,10 @@ function TemplatesSelectionForm({
                 onClick={onStartScratch}
                 className="max-w-48 flex-1 basis-1/2"
               >
-                Start from scratch
+                从头开始
               </Button>
               <Button type="submit" className="max-w-48 flex-1 basis-1/2">
-                Continue
+                继续
               </Button>
             </div>
           </div>
@@ -568,17 +566,17 @@ function TemplatesForm({
           isPending={isPending}
           errorMessage={errorMessage}
           description={
-            <BadgeGroup prefix="Creating a new" suffix="policy" mobileMax={1}>
+            <BadgeGroup prefix="正在新建" suffix="策略" mobileMax={1}>
               {selection.timing === TimingTemplates.Perpetual && (
                 <BadgeGroupItem>
                   <InfinityIcon />
-                  Perpetual
+                  永久的
                 </BadgeGroupItem>
               )}
               {selection.timing === TimingTemplates.Timed && (
                 <BadgeGroupItem>
                   <Clock />
-                  Timed
+                  定时
                 </BadgeGroupItem>
               )}
               {selection.timing === TimingTemplates.PerpetualFallback && (
@@ -626,10 +624,7 @@ function TemplatesForm({
             </BadgeGroup>
           }
         >
-          <Forms.Section.Step
-            crumb="General attributes"
-            fields={["name", "product.id"]}
-          >
+          <Forms.Section.Step crumb="常规属性" fields={["name", "product.id"]}>
             <Forms.Field.Title>
               <Policies.Form.Fields
                 schema="create"
@@ -640,7 +635,7 @@ function TemplatesForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="General attributes">
+            <Forms.Section.Card title="一般属性">
               <Policies.Form.Fields
                 schema="create"
                 include={["product"]}
@@ -668,7 +663,7 @@ function TemplatesForm({
                 "transferStrategy",
               ]}
             >
-              <Forms.Section.Card title="Timing">
+              <Forms.Section.Card title="时机">
                 <Policies.Form.Fields schema="create" include={["duration"]} />
                 <Forms.Section.Toggled>
                   <Forms.Section.Columns>
@@ -700,7 +695,7 @@ function TemplatesForm({
             selection.metered.includes(MeteredTemplates.ProcessBased) ||
             selection.metered.includes(MeteredTemplates.LeaseBased)) && (
             <Forms.Section.Step
-              crumb="Node-locked configuration"
+              crumb="设备绑定配置"
               fields={[
                 "maxMachines",
                 "maxCores",
@@ -715,7 +710,7 @@ function TemplatesForm({
                 "machineLeasingStrategy",
               ]}
             >
-              <Forms.Section.Card title="Machine configuration">
+              <Forms.Section.Card title="设备配置">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Policies.Form.Fields
@@ -761,11 +756,8 @@ function TemplatesForm({
           )}
 
           {selection.access.includes(AccessTemplates.UserLocked) && (
-            <Forms.Section.Step
-              crumb="User-locked configuration"
-              fields={["maxUsers"]}
-            >
-              <Forms.Section.Card title="User limits">
+            <Forms.Section.Step crumb="用户绑定配置" fields={["maxUsers"]}>
+              <Forms.Section.Card title="用户限制">
                 <Policies.Form.Fields schema="create" include={["maxUsers"]} />
               </Forms.Section.Card>
 
@@ -775,14 +767,14 @@ function TemplatesForm({
 
           {selection.metered.includes(MeteredTemplates.ProcessBased) && (
             <Forms.Section.Step
-              crumb="Process-based configuration"
+              crumb="进程许可配置"
               fields={[
                 "maxProcesses",
                 "machineLeasingStrategy",
                 "processLeasingStrategy",
               ]}
             >
-              <Forms.Section.Card title="Process-based configuration">
+              <Forms.Section.Card title="基于流程的配置">
                 <Policies.Form.Fields
                   schema="create"
                   include={["maxProcesses"]}
@@ -811,7 +803,7 @@ function TemplatesForm({
 
           {selection.metered.includes(MeteredTemplates.LeaseBased) && (
             <Forms.Section.Step
-              crumb="Lease-based configuration"
+              crumb="租借许可配置"
               fields={[
                 "heartbeatDuration",
                 "heartbeatBasis",
@@ -819,7 +811,7 @@ function TemplatesForm({
                 "heartbeatResurrectionStrategy",
               ]}
             >
-              <Forms.Section.Card title="Lease-based configuration">
+              <Forms.Section.Card title="基于租赁的配置">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Policies.Form.Fields
@@ -845,10 +837,10 @@ function TemplatesForm({
 
           {selection.metered.includes(MeteredTemplates.FeatureBased) && (
             <Forms.Section.Step
-              crumb="Feature-based configuration"
+              crumb="功能授权配置"
               fields={["entitlements.attach", "entitlements.create"]}
             >
-              <Forms.Section.Card title="Entitlements">
+              <Forms.Section.Card title="授权项">
                 <Policies.Form.Fields
                   schema="create"
                   include={["entitlements.attach", "entitlements.create"]}
@@ -860,11 +852,8 @@ function TemplatesForm({
           )}
 
           {selection.metered.includes(MeteredTemplates.UsageBased) && (
-            <Forms.Section.Step
-              crumb="Usage-based configuration"
-              fields={["maxUses"]}
-            >
-              <Forms.Section.Card title="Usage limits">
+            <Forms.Section.Step crumb="按用量许可配置" fields={["maxUses"]}>
+              <Forms.Section.Card title="使用限制">
                 <Policies.Form.Fields schema="create" include={["maxUses"]} />
               </Forms.Section.Card>
 
@@ -874,7 +863,7 @@ function TemplatesForm({
 
           {selection.advanced && (
             <Forms.Section.Step
-              crumb="Advanced configuration"
+              crumb="高级配置"
               fields={[
                 "strict",
                 "floating",
@@ -886,7 +875,7 @@ function TemplatesForm({
                 "metadata",
               ]}
             >
-              <Forms.Section.Card title="Advanced configuration">
+              <Forms.Section.Card title="高级配置">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Policies.Form.Fields
@@ -910,7 +899,7 @@ function TemplatesForm({
 
               {selection.offline && (
                 <CollapsibleCard
-                  title="Offline configuration"
+                  title="离线配置"
                   defaultOpen={false}
                   containerClass="m-4 w-auto"
                 >
@@ -921,15 +910,10 @@ function TemplatesForm({
                     />
                     <Notice variant="warning">
                       <Notice.Title>
-                        Setting a cryptographic scheme on this policy will
-                        cryptographically sign its license keys.
+                        在此策略上设置加密方案将以加密方式签署其许可证密钥。
                       </Notice.Title>
                       <Notice.Description>
-                        This will make the data embedded in each key immutable.
-                        For most use cases, checking out a license file is
-                        recommended instead. License files do not require a
-                        cryptographic scheme. Avoid combining signed keys with
-                        license files.
+                        这将使嵌入在每个密钥中的数据不可变。对于大多数用例，建议检查许可证文件。许可证文件不需要加密方案。避免将签名密钥与许可证文件结合起来。
                       </Notice.Description>
                     </Notice>
                   </div>
@@ -978,14 +962,14 @@ function ScratchForm({
       >
         <Forms.Layout.Wizard
           variant="sidebar"
-          title="Creating a new policy"
+          title="创建新策略"
           onSubmit={onSubmit}
           onBack={onBack}
           isPending={isPending}
           errorMessage={errorMessage}
         >
           <Forms.Section.Step
-            crumb="General attributes"
+            crumb="常规属性"
             fields={[
               "name",
               "product.id",
@@ -1010,7 +994,7 @@ function ScratchForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Timed attributes"
+            crumb="期限属性"
             fields={[
               "duration",
               "transferStrategy",
@@ -1039,7 +1023,7 @@ function ScratchForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Node-locked attributes"
+            crumb="设备绑定属性"
             fields={[
               "requireHeartbeat",
               "heartbeatDuration",
@@ -1124,7 +1108,7 @@ function ScratchForm({
               <Separator className="my-8" />
 
               <CollapsibleCard
-                title="Offline configuration"
+                title="离线配置"
                 defaultOpen={false}
                 containerClass="w-full"
               >
@@ -1135,14 +1119,10 @@ function ScratchForm({
                 />
                 <Notice variant="warning">
                   <Notice.Title>
-                    Setting a cryptographic scheme on this policy will
-                    cryptographically sign its license keys.
+                    在此策略上设置加密方案将以加密方式签署其许可证密钥。
                   </Notice.Title>
                   <Notice.Description>
-                    This will make the data embedded in each key immutable. For
-                    most use cases, checking out a license file is recommended
-                    instead. License files do not require a cryptographic
-                    scheme. Avoid combining signed keys with license files.
+                    这将使嵌入在每个密钥中的数据不可变。对于大多数用例，建议检查许可证文件。许可证文件不需要加密方案。避免将签名密钥与许可证文件结合起来。
                   </Notice.Description>
                 </Notice>
               </CollapsibleCard>

@@ -77,7 +77,7 @@ export const MetadataPairSchema = MetadataPairShape.superRefine((pair, ctx) => {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
       path: ["key"],
-      message: "Key is required",
+      message: "需要键名",
     })
   }
 
@@ -91,7 +91,7 @@ export const MetadataPairSchema = MetadataPairShape.superRefine((pair, ctx) => {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["value"],
-          message: "Value is required",
+          message: "值为必填项",
         })
 
         return
@@ -106,7 +106,7 @@ export const MetadataPairSchema = MetadataPairShape.superRefine((pair, ctx) => {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["value"],
-          message: "Must be a valid integer",
+          message: "必须是有效整数",
         })
       }
 
@@ -117,7 +117,7 @@ export const MetadataPairSchema = MetadataPairShape.superRefine((pair, ctx) => {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["value"],
-          message: "Value is required",
+          message: "值为必填项",
         })
 
         return
@@ -128,7 +128,7 @@ export const MetadataPairSchema = MetadataPairShape.superRefine((pair, ctx) => {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["value"],
-          message: "Must be a valid float",
+          message: "必须是有效的浮点数",
         })
       }
 
@@ -139,7 +139,7 @@ export const MetadataPairSchema = MetadataPairShape.superRefine((pair, ctx) => {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["value"],
-          message: "Value is required",
+          message: "值为必填项",
         })
 
         return
@@ -150,7 +150,7 @@ export const MetadataPairSchema = MetadataPairShape.superRefine((pair, ctx) => {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["value"],
-          message: "Must be valid JSON",
+          message: "必须有效 JSON",
         })
 
         return
@@ -160,7 +160,7 @@ export const MetadataPairSchema = MetadataPairShape.superRefine((pair, ctx) => {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["value"],
-          message: "Must be a JSON object or array",
+          message: "必须是 JSON 对象或数组",
         })
       }
 
@@ -186,7 +186,7 @@ export const MetadataPairsSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: [],
-        message: `Row ${label}: ${message}`,
+        message: `行 ${label}：${message}`,
       })
 
       // only surface the first offending issue

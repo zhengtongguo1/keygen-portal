@@ -46,7 +46,7 @@ export default function EditComponentForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Components.UpdateValues) => {
       await updateComponent.mutateAsync(pickDirtyValues(form, values))
-      toast({ message: "Component updated", variant: "success" })
+      toast({ message: "组件已更新", variant: "success" })
     },
     [form, updateComponent],
   )
@@ -55,13 +55,13 @@ export default function EditComponentForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing component"
+          title="编辑现有组件"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update component"
+          errorMessage="更新组件失败"
           isPending={updateComponent.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Components.Form.Fields
                 schema="edit"

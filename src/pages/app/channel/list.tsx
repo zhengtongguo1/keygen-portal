@@ -27,7 +27,7 @@ export default function ChannelsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Channels" />
+      <PageHeader title="渠道" />
 
       <DataTable<Channel>
         data={channels}

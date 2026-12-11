@@ -107,7 +107,7 @@ function EmailField({ autoFocus }: FieldProps) {
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Email address"
+            label="电子邮箱地址"
             tooltip={AuthFormFieldDescriptions.email}
             variant="stacking"
           >
@@ -117,7 +117,7 @@ function EmailField({ autoFocus }: FieldProps) {
                 type="email"
                 autoComplete="username"
                 autoFocus={autoFocus}
-                placeholder="Enter email..."
+                placeholder="输入电子邮件..."
               />
             </FormControl>
           </Forms.Field.Header>
@@ -142,7 +142,7 @@ function PasswordField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label={isNew ? "New password" : "Password"}
+            label={isNew ? "新密码" : "密码"}
             tooltip={
               isNew
                 ? AuthFormFieldDescriptions.newPassword
@@ -157,7 +157,7 @@ function PasswordField({
                 toggle={true}
                 autoComplete={isNew ? "new-password" : "current-password"}
                 autoFocus={autoFocus}
-                placeholder="Enter password..."
+                placeholder="输入密码..."
               />
             </FormControl>
           </Forms.Field.Header>
@@ -178,7 +178,7 @@ function ConfirmPasswordField({ autoFocus }: FieldProps) {
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Confirm password"
+            label="确认密码"
             tooltip={AuthFormFieldDescriptions.confirmPassword}
             variant="stacking"
           >
@@ -189,7 +189,7 @@ function ConfirmPasswordField({ autoFocus }: FieldProps) {
                 toggle={true}
                 autoComplete="new-password"
                 autoFocus={autoFocus}
-                placeholder="Confirm password..."
+                placeholder="确认密码..."
               />
             </FormControl>
           </Forms.Field.Header>
@@ -229,7 +229,7 @@ function SlugField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label={isCreate ? "Account slug" : "Account"}
+            label={isCreate ? "账户流" : "账户"}
             tooltip={
               isCreate
                 ? AuthFormFieldDescriptions.newSlug
@@ -252,8 +252,8 @@ function SlugField({
                 value={field.value}
                 onChange={field.onChange}
                 options={options}
-                emptyMessage="No recent accounts"
-                placeholder="Enter account ID or slug..."
+                emptyMessage="没有最近的账户"
+                placeholder="输入账户 ID 或 slug..."
                 invalid={Boolean(fieldState.error)}
                 autoFocus={autoFocus}
               />
@@ -276,7 +276,7 @@ function EnvironmentField({ autoFocus }: FieldProps) {
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Environment"
+            label="环境"
             tooltip={AuthFormFieldDescriptions.environment}
             variant="stacking"
           >
@@ -286,7 +286,7 @@ function EnvironmentField({ autoFocus }: FieldProps) {
                 autoComplete="off"
                 spellCheck={false}
                 autoFocus={autoFocus}
-                placeholder="Leave empty for global"
+                placeholder="全局留空"
               />
             </FormControl>
           </Forms.Field.Header>
@@ -309,7 +309,7 @@ function RememberField() {
           <FormControl>
             <Checkbox checked={field.value} onCheckedChange={field.onChange} />
           </FormControl>
-          <FormLabel>Remember me on this device</FormLabel>
+          <FormLabel>在此设备上记住我</FormLabel>
         </FormItem>
       )}
     />
@@ -345,7 +345,7 @@ function OtpField({
                 autoCorrect="off"
                 spellCheck={false}
                 autoFocus
-                placeholder="Enter backup code..."
+                placeholder="输入备份代码..."
                 className="font-mono"
               />
             ) : (

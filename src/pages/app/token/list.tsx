@@ -40,14 +40,14 @@ export default function TokensList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Tokens">
+      <PageHeader title="令牌">
         <Can permission="token.generate">
           <Button
             size="sm"
             disabled={isLoading}
             onClick={() => setCreateOpen(true)}
           >
-            New Token
+            新代币
           </Button>
         </Can>
       </PageHeader>

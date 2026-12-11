@@ -11,6 +11,7 @@ import {
 } from "./filter-segment"
 import { parseISODuration } from "@/lib/temporal"
 import { formatDuration } from "date-fns"
+import { zhCN } from "date-fns/locale/zh-CN"
 
 export type DurationOption = {
   label: string
@@ -46,7 +47,9 @@ export default function DurationFilter({
   const ops = options.map((o) => ({ label: o.label, value: o.op }))
   const selected = options.find((o) => o.op === currentOp) ?? options[0]
 
-  const displayValue = formatDuration(parseISODuration(currentValue))
+  const displayValue = formatDuration(parseISODuration(currentValue), {
+    locale: zhCN,
+  })
 
   function handleOpChange(op: string) {
     filter.handleChange({ [op]: currentValue })

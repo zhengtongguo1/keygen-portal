@@ -18,7 +18,7 @@ export function useGetEventLog(eventLogId: string) {
       const response = await keygen.eventLogs.get({ id: eventLogId })
 
       if (!response.data) {
-        throw new Error("Event log not found")
+        throw new Error("未找到事件日志")
       }
 
       return response.data

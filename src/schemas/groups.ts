@@ -7,7 +7,7 @@ import { NumberSchema } from "@/schemas/numbers"
 import { MetadataPairsSchema } from "@/schemas/metadata"
 
 const BaseShape = z.object({
-  name: z.string().trim().min(1, "Name is required"),
+  name: z.string().trim().min(1, "名称为必填项"),
   maxUsers: NumberSchema.int().positive().nullable().optional(),
   maxLicenses: NumberSchema.int().positive().nullable().optional(),
   maxMachines: NumberSchema.int().positive().nullable().optional(),

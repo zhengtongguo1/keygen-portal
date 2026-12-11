@@ -62,10 +62,10 @@ export default function ActiveSessions() {
       {
         onSuccess: () => {
           setRevoking(null)
-          toast({ message: "Session revoked", variant: "success" })
+          toast({ message: "会话已撤销", variant: "success" })
         },
         onError: () => {
-          toast({ message: "Failed to revoke session", variant: "error" })
+          toast({ message: "撤销会话失败", variant: "error" })
         },
       },
     )
@@ -80,11 +80,11 @@ export default function ActiveSessions() {
         </div>
       ) : isError ? (
         <span className="block p-4 text-sm text-content-subdued">
-          Cannot access sessions. Please try again later.
+          无法访问会话。请稍后重试。
         </span>
       ) : sessions.length === 0 ? (
         <span className="block p-4 text-sm text-content-subdued">
-          No active sessions.
+          没有活动会话。
         </span>
       ) : (
         <div className="flex flex-col">
@@ -111,9 +111,9 @@ export default function ActiveSessions() {
 
       <ConfirmationModal
         open={!!revoking}
-        title="Revoke session"
+        title="撤销会话"
         description={REVOKE_SESSION_DESCRIPTION}
-        label="Revoke"
+        label="撤销"
         variant="destructive"
         disabled={revokeSession.isPending || logout.isPending}
         onClose={() => setRevoking(null)}
@@ -122,8 +122,7 @@ export default function ActiveSessions() {
         {revoking && isCurrentSession(revoking.id) && (
           <Notice variant="warning">
             <Notice.Description>
-              You&apos;re currently signed in with this session. Revoking it
-              will sign you out.
+              您当前已登录此会话。撤销它将使您退出。
             </Notice.Description>
           </Notice>
         )}
@@ -156,18 +155,18 @@ function SessionRow({ session, onRevoke }: SessionRowProps) {
             </span>
             {isCurrentSession(session.id) && (
               <Badge variant="success" className="px-1 text-xs">
-                Current
+                当前
               </Badge>
             )}
           </div>
           <span className="text-xs text-content-subdued">
             {lastUsed ? (
               <>
-                Last used <Timestamp value={lastUsed} />
+                上次使用 <Timestamp value={lastUsed} />
               </>
             ) : (
               <>
-                Created <Timestamp value={created} />
+                创建时间 <Timestamp value={created} />
               </>
             )}
           </span>
@@ -209,7 +208,7 @@ function SessionRow({ session, onRevoke }: SessionRowProps) {
             }
           />
           <Attribute.Field
-            label="User agent"
+            label="用户代理"
             variant={userAgent ? "stacking" : "none"}
             tooltip={SessionAttributeDescriptions.userAgent}
             value={
@@ -221,19 +220,19 @@ function SessionRow({ session, onRevoke }: SessionRowProps) {
             }
           />
           <Attribute.Field
-            label="Last used"
+            label="上次使用"
             variant="none"
             value={
               <Attribute.Value
                 type="date"
                 value={lastUsed}
-                emptyLabel="Never"
+                emptyLabel="从未"
                 tooltip={SessionAttributeDescriptions.lastUsed}
               />
             }
           />
           <Attribute.Field
-            label="Expiry"
+            label="到期时间"
             variant="none"
             value={
               <Attribute.Value
@@ -244,7 +243,7 @@ function SessionRow({ session, onRevoke }: SessionRowProps) {
             }
           />
           <Attribute.Field
-            label="Created"
+            label="创建时间"
             variant="none"
             value={
               <Attribute.Value
@@ -261,7 +260,7 @@ function SessionRow({ session, onRevoke }: SessionRowProps) {
               size="sm"
               onClick={() => onRevoke(session)}
             >
-              Revoke
+              撤销
             </Button>
           </div>
         </div>

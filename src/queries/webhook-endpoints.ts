@@ -21,7 +21,7 @@ export function useGetWebhookEndpoint(webhookEndpointId: string) {
       })
 
       if (!response.data) {
-        throw new Error("Webhook endpoint not found")
+        throw new Error("未找到 Webhook 端点")
       }
 
       return response.data

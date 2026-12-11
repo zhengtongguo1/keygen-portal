@@ -55,10 +55,10 @@ export default function CreateUserForm({
       const groupId = values.groupId
 
       await settleRelationships({
-        message: "User created",
+        message: "用户已创建",
         steps: [
           groupId && {
-            failure: "the group could not be assigned",
+            failure: "未能分配分组",
             run: () => changeGroup.mutateAsync({ userId: user.id, groupId }),
           },
         ],
@@ -75,13 +75,10 @@ export default function CreateUserForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createUser.isPending}
-          description="Creating a new user"
-          errorMessage="Failed to create user"
+          description="创建新用户"
+          errorMessage="创建用户失败"
         >
-          <Forms.Section.Step
-            crumb="Account attributes"
-            fields={["email", "password"]}
-          >
+          <Forms.Section.Step crumb="账户属性" fields={["email", "password"]}>
             <Forms.Field.Title>
               <Users.Form.Fields
                 schema="create"
@@ -92,7 +89,7 @@ export default function CreateUserForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Account attributes">
+            <Forms.Section.Card title="账户属性">
               <Users.Form.Fields
                 schema="create"
                 include={["password"]}
@@ -104,10 +101,10 @@ export default function CreateUserForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Profile attributes"
+            crumb="个人资料"
             fields={["firstName", "lastName", "role"]}
           >
-            <Forms.Section.Card title="Profile attributes">
+            <Forms.Section.Card title="配置文件属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Users.Form.Fields
@@ -129,8 +126,8 @@ export default function CreateUserForm({
             <DocumentationLink page="users" />
           </Forms.Section.Step>
 
-          <Forms.Section.Step crumb="User permissions" fields={["permissions"]}>
-            <Forms.Section.Card title="User permissions">
+          <Forms.Section.Step crumb="用户权限" fields={["permissions"]}>
+            <Forms.Section.Card title="用户权限">
               {keygen.config.isCE ? (
                 <Permissions.Upgrade />
               ) : (
@@ -145,11 +142,8 @@ export default function CreateUserForm({
             <DocumentationLink page="users" />
           </Forms.Section.Step>
 
-          <Forms.Section.Step
-            crumb="Additional configuration"
-            fields={["groupId", "metadata"]}
-          >
-            <Forms.Section.Card title="Additional configuration">
+          <Forms.Section.Step crumb="其他配置" fields={["groupId", "metadata"]}>
+            <Forms.Section.Card title="附加配置">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Users.Form.Fields

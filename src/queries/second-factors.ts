@@ -30,7 +30,7 @@ export function useGetCurrentUserSecondFactor() {
       const meResponse = await keygen.profiles.me()
 
       if (!meResponse.data) {
-        throw new Error("Current user not found")
+        throw new Error("未找到当前用户")
       }
 
       const response = await keygen.users.secondFactors.list({
@@ -54,7 +54,7 @@ export function useCreateSecondFactor() {
       const meResponse = await keygen.profiles.me()
 
       if (!meResponse.data) {
-        throw new Error("Current user not found")
+        throw new Error("未找到当前用户")
       }
 
       const response = await keygen.users.secondFactors.create({
@@ -84,7 +84,7 @@ export function useEnableSecondFactor() {
       const meResponse = await keygen.profiles.me()
 
       if (!meResponse.data) {
-        throw new Error("Current user not found")
+        throw new Error("未找到当前用户")
       }
 
       const response = await keygen.users.secondFactors.update({
@@ -116,7 +116,7 @@ export function useDisableSecondFactor() {
       const meResponse = await keygen.profiles.me()
 
       if (!meResponse.data) {
-        throw new Error("Current user not found")
+        throw new Error("未找到当前用户")
       }
 
       const response = await keygen.users.secondFactors.update({
@@ -153,7 +153,7 @@ export function useDeleteSecondFactor() {
       const meResponse = await keygen.profiles.me()
 
       if (!meResponse.data) {
-        throw new Error("Current user not found")
+        throw new Error("未找到当前用户")
       }
 
       const response = await keygen.users.secondFactors.remove({

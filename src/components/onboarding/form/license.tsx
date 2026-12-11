@@ -43,7 +43,7 @@ export default function LicenseOnboardingForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Licenses.CreateValues) => {
       await createLicense.mutateAsync(values)
-      toast({ message: "License created", variant: "success" })
+      toast({ message: "已创建许可证", variant: "success" })
       fathom.track("onboarding: license completed")
     },
     [createLicense],
@@ -55,24 +55,20 @@ export default function LicenseOnboardingForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createLicense.isPending}
-          description="Creating a new license"
-          errorMessage="Failed to create license"
-          submitLabel="Create license"
+          description="创建新许可证"
+          errorMessage="创建许可证失败"
+          submitLabel="创建许可证"
           className="md:h-[54vh]!"
         >
           <Forms.Section.Step
-            crumb="License attributes"
+            crumb="许可证属性"
             fields={["policyId", "name", "key"]}
           >
             <div className="flex flex-col">
               <Notice className="m-4 mb-2 max-w-3xl">
-                <Notice.Title>
-                  Licenses grant access to your product
-                </Notice.Title>
+                <Notice.Title>许可证授予对您的产品的访问权限</Notice.Title>
                 <Notice.Description>
-                  Each license resource will implement a policy, which will
-                  define the "rules" which that license must follow to remain
-                  valid.
+                  每个许可证资源将实施一项策略，该策略将定义该许可证必须遵循才能保持有效的“规则”。
                 </Notice.Description>
               </Notice>
 
@@ -86,7 +82,7 @@ export default function LicenseOnboardingForm({
                 />
               </Forms.Field.Title>
 
-              <Forms.Section.Card title="License attributes">
+              <Forms.Section.Card title="许可证属性">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Licenses.Form.Fields
@@ -96,8 +92,7 @@ export default function LicenseOnboardingForm({
                     />
                     <Notice className="max-w-3xl">
                       <Notice.Description>
-                        This should be the policy you created in the previous
-                        step.
+                        这应该是您在上一步中创建的策略。
                       </Notice.Description>
                     </Notice>
                   </Forms.Section.Column>
@@ -109,8 +104,7 @@ export default function LicenseOnboardingForm({
                     />
                     <Notice className="max-w-3xl">
                       <Notice.Description>
-                        When creating a new license, you have the option to
-                        manually specify a license key.
+                        创建新许可证时，您可以选择手动指定许可证密钥。
                       </Notice.Description>
                     </Notice>
                   </Forms.Section.Column>

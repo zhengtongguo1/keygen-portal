@@ -84,7 +84,7 @@ export default function EditMachineForm({
       }
 
       await updateMachine.mutateAsync(changes)
-      toast({ message: "Machine updated", variant: "success" })
+      toast({ message: "设备更新", variant: "success" })
     },
     [form, machine, updateMachine, changeGroup, changeOwner],
   )
@@ -93,18 +93,18 @@ export default function EditMachineForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing machine"
+          title="编辑现有设备"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update machine"
+          errorMessage="更新设备失败"
           isPending={
             updateMachine.isPending ||
             changeGroup.isPending ||
             changeOwner.isPending
           }
-          submitLabel="Update"
+          submitLabel="更新"
           className="md:h-[76vh]!"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Machines.Form.Fields
                 schema="edit"
@@ -131,7 +131,7 @@ export default function EditMachineForm({
 
           <Separator className="my-8" />
 
-          <Forms.Section.Columns title="Relationships">
+          <Forms.Section.Columns title="关联">
             <Forms.Section.Column>
               <Machines.Form.Fields
                 schema="edit"

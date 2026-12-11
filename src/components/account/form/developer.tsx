@@ -36,7 +36,7 @@ export default function DeveloperForm({ title, onClose }: DeveloperFormProps) {
   const handleSubmit = useCallback(
     async (values: Schemas.Account.DeveloperValues) => {
       await updateAccount.mutateAsync(pickDirtyValues(form, values))
-      toast({ message: "Developer settings updated", variant: "success" })
+      toast({ message: "开发者设置已更新", variant: "success" })
     },
     [form, updateAccount],
   )
@@ -47,9 +47,9 @@ export default function DeveloperForm({ title, onClose }: DeveloperFormProps) {
         <Forms.Layout.Sheet
           title={title}
           onSubmit={handleSubmit}
-          errorMessage="Failed to update developer settings"
+          errorMessage="无法更新开发者设置"
           isPending={updateAccount.isPending}
-          submitLabel="Save"
+          submitLabel="保存"
           onClose={onClose}
           inline
         >

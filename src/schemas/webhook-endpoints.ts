@@ -10,12 +10,10 @@ const BaseShape = z.object({
   url: z
     .string({ required_error: "URL is required" })
     .trim()
-    .min(1, "URL is required")
-    .url("Must be a valid URL")
+    .min(1, "网址为必填项")
+    .url("必须是有效的 URL")
     .startsWith("https://", "URL must use the HTTPS protocol"),
-  subscriptions: z
-    .array(z.string())
-    .min(1, "Select at least one event subscription"),
+  subscriptions: z.array(z.string()).min(1, "至少选择一项事件订阅"),
   signatureAlgorithm: z
     .nativeEnum(SigningAlgorithm)
     .default(SigningAlgorithm.Ed25519),

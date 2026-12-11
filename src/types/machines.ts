@@ -79,27 +79,24 @@ export type MachineListResponse = APIResponse<Machine[]>
 export const MachineAttributeDescriptions: Readonly<
   Record<keyof Writable<MachineAttributes>, string>
 > = {
-  fingerprint: "The unique fingerprint of the machine.",
-  name: "A human-readable name for the machine.",
-  ip: "The IP of the machine.",
-  hostname: "The hostname of the machine.",
-  platform: "The platform of the machine.",
-  cores: "The number of CPU cores for the machine.",
-  memory: "The amount of memory, in bytes, for the machine.",
-  disk: "The amount of disk, in bytes, for the machine.",
+  fingerprint: "设备独有的指纹。",
+  name: "设备的人类可读名称。",
+  ip: "设备的IP。",
+  hostname: "设备的主机名。",
+  platform: "设备的平台。",
+  cores: "设备的 CPU 核心数。",
+  memory: "设备的内存量（以字节为单位）。",
+  disk: "计算机的磁盘量（以字节为单位）。",
   requireHeartbeat:
-    "Whether or not the machine requires heartbeat pings, i.e. the policy requires heartbeats, or the machine has an active heartbeat monitor.",
-  heartbeatStatus: "The status of the machine's heartbeat.",
+    "设备是否需要心跳 ping，即策略需要心跳，或者设备是否有活动的心跳监视器。",
+  heartbeatStatus: "设备的心跳状态。",
   heartbeatDuration:
-    "The duration in seconds for the machine's heartbeat window. Inherited from the license's policy.",
-  lastHeartbeat: "The time at which the machine last sent a heartbeat ping.",
-  nextHeartbeat:
-    "The time at which the machine must send a heartbeat ping by to remain active.",
-  lastCheckOut: "The time at which the machine was last checked-out.",
-  maxProcesses:
-    "The maximum number of processes the machine can have associated with it. Inherited from its license.",
-  metadata:
-    "Store arbitrary key/value data on the machine for book keeping purposes, entitlements, etc.",
+    "设备心跳窗口的持续时间（以秒为单位）。继承自许可证的策略。",
+  lastHeartbeat: "设备最后一次发送心跳 ping 的时间。",
+  nextHeartbeat: "设备必须发送心跳 ping 才能保持活动状态的时间。",
+  lastCheckOut: "设备上次签出的时间。",
+  maxProcesses: "设备可以与之关联的最大进程数。继承其许可证。",
+  metadata: "在设备上存储任意键/值数据，用于记录用途、权利等。",
 } as const
 
 export const MachineFormFieldDescriptions: Readonly<
@@ -110,11 +107,10 @@ export const MachineFormFieldDescriptions: Readonly<
   }
 > = {
   ...MachineAttributeDescriptions,
-  fingerprint:
-    "This can be an arbitrary string, but must be unique within the scope of the license it belongs to.",
-  license: "The license that the machine is for.",
-  group: "The group the machine belongs to.",
-  owner: "The user that owns the machine.",
+  fingerprint: "这可以是任意字符串，但在其所属的许可证范围内必须是唯一的。",
+  license: "设备所使用的许可证。",
+  group: "设备所属的组。",
+  owner: "拥有设备的用户。",
 }
 
 export const MachineCreateFormFieldDescriptions: typeof MachineFormFieldDescriptions =

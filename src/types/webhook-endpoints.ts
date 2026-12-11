@@ -40,10 +40,10 @@ export type WebhookEndpointListResponse = APIResponse<WebhookEndpoint[]>
 export const WebhookEndpointAttributeDescriptions: Readonly<
   Record<keyof Writable<WebhookEndpointAttributes>, string>
 > = {
-  url: "The URL that webhook events are delivered to.",
-  signatureAlgorithm: "The signature algorithm for the webhook endpoint.",
-  subscriptions: "The event types the webhook endpoint subscribes to.",
-  apiVersion: "The API version that webhook event payloads are formatted for.",
+  url: "webhook 事件传递到的 URL。",
+  signatureAlgorithm: "webhook端点的签名算法。",
+  subscriptions: "webhook端点订阅的事件类型。",
+  apiVersion: "webhook 事件负载格式化的 API 版本。",
 } as const
 
 export const WebhookEndpointFormFieldDescriptions: Readonly<
@@ -52,8 +52,8 @@ export const WebhookEndpointFormFieldDescriptions: Readonly<
   }
 > = {
   ...WebhookEndpointAttributeDescriptions,
-  url: "The url that events are dispatched to. Must use the https protocol. Must have a valid SSL certificate. You may include a username and password in the URL, e.g. https://user:pass@example.com/webhooks.",
-  product: "Optionally scope this endpoint to a single product.",
+  url: "事件被分派到的 url。必须使用https协议。必须拥有有效的 SSL 证书。您可以在 URL 中包含用户名和密码，例如  https：//user:pass@example.com /webhooks。",
+  product: "可以选择将此端点范围限定为单个产品。",
 }
 
 export const WebhookEndpointCreateFormFieldDescriptions: typeof WebhookEndpointFormFieldDescriptions =

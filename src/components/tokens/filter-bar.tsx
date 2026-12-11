@@ -29,15 +29,15 @@ export default function TokenFilterBar({
   const bearerTypes = useMemo(
     () =>
       [
-        { value: TokenBearerType.User, label: "User", resource: "users" },
+        { value: TokenBearerType.User, label: "用户", resource: "users" },
         {
           value: TokenBearerType.License,
-          label: "License",
+          label: "许可证",
           resource: "licenses",
         },
         {
           value: TokenBearerType.Product,
-          label: "Product",
+          label: "产品",
           resource: "products",
         },
         // environment tokens are only visible inside their own environment, so
@@ -47,7 +47,7 @@ export default function TokenFilterBar({
           ? [
               {
                 value: TokenBearerType.Environment,
-                label: "Environment",
+                label: "环境",
                 fixed: environmentId,
               },
             ]
@@ -105,7 +105,7 @@ export default function TokenFilterBar({
         }
       />
       <Filters.ArrayFilter
-        label="Role"
+        label="角色"
         icon={Shield}
         options={roleOptions}
         value={allRolesSelected ? undefined : roles}

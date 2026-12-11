@@ -38,34 +38,30 @@ export type BillingResponse = APIResponse<Billing>
 export const BillingAttributeDescriptions: Readonly<
   Record<keyof Writable<BillingAttributes>, string>
 > = {
-  state: "The current state of the subscription.",
-  subscriptionStatus:
-    "The upstream subscription status reported by the billing provider.",
-  subscriptionPeriodStart:
-    "The start of the current subscription billing period.",
-  subscriptionPeriodEnd: "The end of the current subscription billing period.",
-  cardExpiry: "The expiration date of the card on file.",
-  cardBrand: "The brand of the card on file.",
-  cardLast4: "The last four digits of the card on file.",
+  state: "订阅的当前状态。",
+  subscriptionStatus: "计费提供商报告的上游订阅状态。",
+  subscriptionPeriodStart: "当前订阅计费周期的开始时间。",
+  subscriptionPeriodEnd: "当前订阅计费周期结束。",
+  cardExpiry: "存档卡的到期日期。",
+  cardBrand: "存档卡的品牌。",
+  cardLast4: "存档卡的最后四位数字。",
 } as const
 
 export const BillingStateLabels: Readonly<Record<BillingState, string>> = {
-  [BillingState.Pending]: "Pending",
-  [BillingState.Trialing]: "Trialing",
-  [BillingState.Subscribed]: "Subscribed",
-  [BillingState.Paused]: "Paused",
-  [BillingState.Canceling]: "Canceling",
-  [BillingState.Canceled]: "Canceled",
+  [BillingState.Pending]: "待处理",
+  [BillingState.Trialing]: "试用",
+  [BillingState.Subscribed]: "已订阅",
+  [BillingState.Paused]: "已暂停",
+  [BillingState.Canceling]: "取消",
+  [BillingState.Canceled]: "取消",
 } as const
 
 export const BillingStateDescriptions: Readonly<Record<BillingState, string>> =
   {
-    [BillingState.Pending]: "Subscription is pending and awaiting activation.",
-    [BillingState.Trialing]: "Subscription is in a free trial.",
-    [BillingState.Subscribed]: "Subscription is currently active.",
-    [BillingState.Paused]:
-      "Subscription is paused and will not renew until resumed.",
-    [BillingState.Canceling]:
-      "Subscription has been cancelled and will end at the close of the current billing period.",
-    [BillingState.Canceled]: "No subscription is currently active.",
+    [BillingState.Pending]: "订阅正在等待激活。",
+    [BillingState.Trialing]: "订阅可免费试用。",
+    [BillingState.Subscribed]: "订阅当前处于活动状态。",
+    [BillingState.Paused]: "订阅已暂停，在恢复之前不会续订。",
+    [BillingState.Canceling]: "订阅已取消，并将在当前计费周期结束时结束。",
+    [BillingState.Canceled]: "目前没有活跃的订阅。",
   } as const

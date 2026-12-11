@@ -20,7 +20,7 @@ export function useGetPackage(packageId: string) {
       const response = await keygen.packages.get({ id: packageId })
 
       if (!response.data) {
-        throw new Error("Package not found")
+        throw new Error("找不到包")
       }
 
       return response.data

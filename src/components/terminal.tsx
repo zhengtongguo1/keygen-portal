@@ -71,7 +71,7 @@ interface TerminalProps {
 }
 
 export default function Terminal({
-  title = "bash",
+  title = "巴什",
   placeholder,
   onCommand,
   className,
@@ -216,7 +216,7 @@ export default function Terminal({
             )}
 
             {running ? (
-              <Motion.Terminal text="*keygen music intensifies*" active />
+              <Motion.Terminal text="*Keygen 音乐渐强*" active />
             ) : (
               <div className="flex items-start">
                 <span className="mr-2 text-primary select-none">$</span>

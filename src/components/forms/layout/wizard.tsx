@@ -85,9 +85,9 @@ export default function FormsContentWizard<
   onBack,
   autoClose = true,
   errorMessage,
-  submitLabel = "Submit",
-  backLabel = "Back",
-  cancelLabel = "Cancel",
+  submitLabel = "提交",
+  backLabel = "返回",
+  cancelLabel = "取消",
   isPending = false,
   children,
   className,
@@ -151,7 +151,7 @@ export default function FormsContentWizard<
           toastMessage: errorMessage ?? "",
         })
 
-        throw new Error(`Validation error: ${errorMessage ?? "invalid"}`)
+        throw new Error(`验证错误：${errorMessage ?? "invalid"}`)
       },
     )()
   })
@@ -268,8 +268,8 @@ function DefaultContent({
   next,
   back,
   goToIndex,
-  submitLabel = "Submit",
-  backLabel = "Back",
+  submitLabel = "提交",
+  backLabel = "返回",
   isPending = false,
   className,
 }: DefaultContentProps) {
@@ -353,7 +353,7 @@ function DefaultContent({
           ) : isLast ? (
             submitLabel
           ) : (
-            "Next step"
+            "下一步"
           )}
         </Button>
       </div>
@@ -392,9 +392,9 @@ function SidebarContent({
   next,
   back,
   onCancel,
-  submitLabel = "Submit",
-  cancelLabel = "Cancel",
-  backLabel = "Back",
+  submitLabel = "提交",
+  cancelLabel = "取消",
+  backLabel = "返回",
   isPending = false,
   className,
 }: SidebarContentProps) {
@@ -435,7 +435,7 @@ function SidebarContent({
               ) : isLast ? (
                 submitLabel
               ) : (
-                "Next step"
+                "下一步"
               )}
             </Button>
           </div>
@@ -498,7 +498,7 @@ function SidebarContent({
               ) : isLast ? (
                 submitLabel
               ) : (
-                "Next step"
+                "下一步"
               )}
             </Button>
           </div>

@@ -100,7 +100,7 @@ export default function EntitlementDetails() {
     deleteEntitlement.mutate(undefined, {
       onSuccess: async () => {
         toast({
-          message: "Entitlement deleted",
+          message: "权利已删除",
           variant: "success",
         })
         await back()
@@ -110,9 +110,7 @@ export default function EntitlementDetails() {
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle
-        title={`Entitlement: ${entitlement?.attributes.name || id}`}
-      />
+      <DocumentTitle title={`权利：${entitlement?.attributes.name || id}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">
@@ -122,7 +120,7 @@ export default function EntitlementDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Entitlements
+                  授权项
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -156,7 +154,7 @@ export default function EntitlementDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Edit
+                    编辑
                   </DropdownMenuItem>
                   <Separator />
                 </Can>
@@ -168,7 +166,7 @@ export default function EntitlementDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Delete
+                    删除
                   </DropdownMenuItem>
                 </Can>
               </DropdownMenuContent>
@@ -181,7 +179,7 @@ export default function EntitlementDetails() {
                   disabled={entitlementLoading}
                   onClick={() => toggleOpen("edit", true)}
                 >
-                  Edit
+                  编辑
                 </Button>
               </Can>
               <Can permission="entitlement.delete">
@@ -190,7 +188,7 @@ export default function EntitlementDetails() {
                   disabled={entitlementLoading}
                   onClick={() => toggleOpen("delete", true)}
                 >
-                  Delete
+                  删除
                 </Button>
               </Can>
             </div>
@@ -218,10 +216,10 @@ export default function EntitlementDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Attributes">
+                <CollapsibleCard title="属性">
                   <Attribute.Field
                     variant="none"
-                    label="Code"
+                    label="代码"
                     value={
                       <Attribute.Value
                         type="raw"
@@ -232,22 +230,22 @@ export default function EntitlementDetails() {
                   />
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={entitlement.relationships.environment?.data}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                         />
                       }
                     />
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Metadata" contentClass="p-0">
+                <CollapsibleCard title="元数据" contentClass="p-0">
                   <Metadata resource={entitlement} />
                 </CollapsibleCard>
 
@@ -258,7 +256,7 @@ export default function EntitlementDetails() {
                     className="w-full text-content-muted"
                   >
                     <Logs className="mt-0.5 size-4 text-content-normal" />
-                    View All Attributes
+                    查看所有属性
                   </Button>
                 )}
               </div>
@@ -288,8 +286,8 @@ export default function EntitlementDetails() {
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
                 options={[
-                  { value: "overview", label: "Overview", icon: Menu },
-                  { value: "events", label: "Events", icon: GitFork },
+                  { value: "overview", label: "概述", icon: Menu },
+                  { value: "events", label: "事件", icon: GitFork },
                 ]}
               />
             </SidebarHeader>
@@ -297,16 +295,16 @@ export default function EntitlementDetails() {
               <TabsContent value="overview">
                 {entitlement ? (
                   <>
-                    <Property.Section title="Properties" className="p-4">
+                    <Property.Section title="属性" className="p-4">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建于"
                         type="date"
                         value={entitlement.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新于"
                         type="date"
                         value={entitlement.attributes.updated}
                       />
@@ -339,7 +337,7 @@ export default function EntitlementDetails() {
                 className="w-full text-content-muted"
               >
                 <Logs className="mt-0.5 size-4 text-content-normal" />
-                View All Attributes
+                查看所有属性
               </Button>
             </SidebarFooter>
           </Sidebar>
@@ -352,15 +350,15 @@ export default function EntitlementDetails() {
       />
 
       <ConfirmationModal
-        title={`Delete ${entitlement?.attributes.name}`}
-        description="Are you sure you want to delete this entitlement?"
+        title={`删除 ${entitlement?.attributes.name}`}
+        description="您确定要删除此权利吗？"
         open={open.delete}
         disabled={entitlementLoading}
         onClose={() => toggleOpen("delete", false)}
         onConfirm={handleDeleteEntitlement}
-        label="Delete"
+        label="删除"
         variant="destructive"
-        confirmText={entitlement?.attributes.name || "delete entitlement"}
+        confirmText={entitlement?.attributes.name || "删除权利"}
       />
 
       {entitlement && (

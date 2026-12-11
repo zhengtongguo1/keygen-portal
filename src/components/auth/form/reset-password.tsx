@@ -74,7 +74,7 @@ export default function ResetPasswordForm() {
       })
 
       toast({
-        message: "Your password has been reset. Please sign in.",
+        message: "您的密码已重置。请登录。",
         variant: "success",
       })
 
@@ -95,16 +95,16 @@ export default function ResetPasswordForm() {
       } else if (pointer.toLowerCase().includes("password")) {
         form.setError("password", {
           type: "manual",
-          message: apiError?.detail || "Please choose a different password.",
+          message: apiError?.detail || "请选择不同的密码。",
         })
       } else if (apiError?.code === AuthErrorCode.EnvironmentInvalid) {
-        toast({ message: "Environment not found.", variant: "error" })
+        toast({ message: "未找到环境。", variant: "error" })
       } else if (apiError?.code === AuthErrorCode.EnvironmentNotSupported) {
-        toast({ message: "Environments are unavailable.", variant: "error" })
+        toast({ message: "环境不可用。", variant: "error" })
       } else {
         console.error(error)
         toast({
-          message: "Something went wrong. Please try again.",
+          message: "出了点问题。请再试一次。",
           variant: "error",
         })
       }
@@ -126,14 +126,14 @@ export default function ResetPasswordForm() {
             className="my-3 space-y-7"
           >
             <Forms.Section.Header variant="auth" className="mb-1">
-              Set a new password
+              设置新密码
             </Forms.Section.Header>
 
             {(!keygen.config.hasFixedAccount || !keygen.config.isCE) && (
               <div className="space-x-1 text-sm text-content-subdued select-none">
                 {!keygen.config.hasFixedAccount && (
                   <>
-                    Resetting password for{" "}
+                    重置密码{" "}
                     <span className="inline-flex items-center rounded-sm bg-content-subdued/30 px-1 py-0.5 font-mono text-content-muted">
                       {accountLabel}
                     </span>
@@ -144,7 +144,7 @@ export default function ResetPasswordForm() {
                     <TooltipTrigger asChild>
                       <button
                         type="button"
-                        aria-label="Switch environment"
+                        aria-label="切换环境"
                         onClick={() => setEnvironmentOpen(true)}
                         className={cn(
                           "inline-flex h-6 cursor-pointer items-center rounded-sm px-1.5 py-0.5 align-bottom",
@@ -170,11 +170,10 @@ export default function ResetPasswordForm() {
                       {env ? (
                         <span className="font-mono">{truncate(env)}</span>
                       ) : (
-                        "Global"
+                        "全局"
                       )}
                       <br />
-                      <strong>Not the right environment?</strong> Switch to a
-                      different one.
+                      <strong>环境不对？</strong> 切换其他选项。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -195,7 +194,7 @@ export default function ResetPasswordForm() {
               {isSubmitting ? (
                 <Loading.Dots className="bg-background" />
               ) : (
-                "Reset password"
+                "重置密码"
               )}
             </Button>
           </form>

@@ -56,7 +56,7 @@ export default function CreateArtifactForm({
     async (values: Schemas.Artifacts.CreateValues) => {
       const artifact = await createArtifact.mutateAsync(values)
 
-      toast({ message: "Artifact created", variant: "success" })
+      toast({ message: "神器已创建", variant: "success" })
 
       const redirect = artifact.links?.redirect
       if (redirect) {
@@ -84,12 +84,12 @@ export default function CreateArtifactForm({
             onBack={() => onOpenChange(false)}
             onSubmit={handleSubmit}
             isPending={createArtifact.isPending}
-            description="Creating a new artifact"
-            errorMessage="Failed to create artifact"
+            description="创建一个新的构件"
+            errorMessage="创建构件失败"
             className="md:h-[52vh]!"
           >
             <Forms.Section.Step
-              crumb="Artifact attributes"
+              crumb="构件属性"
               fields={["filename", "releaseId", "filetype", "filesize"]}
             >
               <Forms.Field.Title>
@@ -102,7 +102,7 @@ export default function CreateArtifactForm({
                 />
               </Forms.Field.Title>
 
-              <Forms.Section.Card title="Artifact attributes">
+              <Forms.Section.Card title="神器属性">
                 <Artifacts.Form.Fields
                   schema="create"
                   include={["releaseId"]}
@@ -130,10 +130,10 @@ export default function CreateArtifactForm({
             </Forms.Section.Step>
 
             <Forms.Section.Step
-              crumb="Additional configuration"
+              crumb="其他配置"
               fields={["platform", "arch", "signature", "checksum", "metadata"]}
             >
-              <Forms.Section.Card title="Additional configuration">
+              <Forms.Section.Card title="附加配置">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Artifacts.Form.Fields

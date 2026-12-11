@@ -37,8 +37,8 @@ export default function FormsContentSheet<T extends FieldValues = FieldValues>({
   onSubmit,
   onClose,
   errorMessage,
-  submitLabel = "Submit",
-  cancelLabel = "Cancel",
+  submitLabel = "提交",
+  cancelLabel = "取消",
   showCancel,
   isPending = false,
   size = "default",
@@ -73,7 +73,7 @@ export default function FormsContentSheet<T extends FieldValues = FieldValues>({
     })()
 
     if (!valid) {
-      throw new Error("Validation error")
+      throw new Error("验证错误")
     }
   })
 

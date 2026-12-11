@@ -101,7 +101,7 @@ export default function RequestLogList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Request Logs" />
+      <PageHeader title="请求日志" />
 
       {content}
     </section>

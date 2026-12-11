@@ -59,15 +59,15 @@ export default function CreateMachineForm({
       const { ownerId, groupId } = values
 
       await settleRelationships({
-        message: "Machine activated",
+        message: "设备启动",
         steps: [
           ownerId && {
-            failure: "the owner could not be assigned",
+            failure: "未能分配所有者",
             run: () =>
               changeOwner.mutateAsync({ machineId: machine.id, ownerId }),
           },
           groupId && {
-            failure: "the group could not be assigned",
+            failure: "未能分配分组",
             run: () =>
               changeGroup.mutateAsync({ machineId: machine.id, groupId }),
           },
@@ -89,12 +89,12 @@ export default function CreateMachineForm({
             changeGroup.isPending ||
             changeOwner.isPending
           }
-          submitLabel="Activate"
-          description="Activating a new machine"
-          errorMessage="Failed to activate machine"
+          submitLabel="激活"
+          description="激活新设备"
+          errorMessage="设备启动失败"
         >
           <Forms.Section.Step
-            crumb="General attributes"
+            crumb="常规属性"
             fields={["name", "fingerprint", "licenseId"]}
           >
             <Forms.Field.Title>
@@ -107,7 +107,7 @@ export default function CreateMachineForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="General attributes">
+            <Forms.Section.Card title="一般属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Machines.Form.Fields
@@ -130,10 +130,10 @@ export default function CreateMachineForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Hardware attributes"
+            crumb="硬件属性"
             fields={["ip", "hostname", "platform", "cores", "memory", "disk"]}
           >
-            <Forms.Section.Card title="Hardware attributes">
+            <Forms.Section.Card title="硬件属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Machines.Form.Fields
@@ -156,10 +156,10 @@ export default function CreateMachineForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Additional configuration"
+            crumb="其他配置"
             fields={["groupId", "ownerId", "metadata"]}
           >
-            <Forms.Section.Card title="Additional configuration">
+            <Forms.Section.Card title="附加配置">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Machines.Form.Fields

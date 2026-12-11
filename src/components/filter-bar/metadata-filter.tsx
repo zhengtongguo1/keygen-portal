@@ -274,7 +274,7 @@ function MetadataInputSegment({
                 <Input
                   id={`metadata-key-${id}`}
                   fieldSize="sm"
-                  placeholder="Key"
+                  placeholder="键名"
                   value={k}
                   onChange={(e) => handleRowChange(id, "key", e.target.value)}
                   onKeyDown={(e) => {
@@ -284,7 +284,7 @@ function MetadataInputSegment({
                 <Input
                   id={`metadata-value-${id}`}
                   fieldSize="sm"
-                  placeholder="Value"
+                  placeholder="价值"
                   value={v}
                   onChange={(e) => handleRowChange(id, "value", e.target.value)}
                   onKeyDown={(e) => {
@@ -311,7 +311,7 @@ function MetadataInputSegment({
                   : "cursor-not-allowed text-content-disabled",
               )}
             >
-              + Add Key/Value Pair
+              + 添加键/值对
             </button>
           </div>
           <div className="flex items-center gap-2 border-t p-2">
@@ -322,7 +322,7 @@ function MetadataInputSegment({
               className="flex-1 rounded-sm text-sm"
               onClick={handleCancel}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="button"
@@ -331,7 +331,7 @@ function MetadataInputSegment({
               onClick={handleSubmit}
               disabled={!canSubmit}
             >
-              Apply
+              申请
             </Button>
           </div>
         </div>

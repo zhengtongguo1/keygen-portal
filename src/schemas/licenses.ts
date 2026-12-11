@@ -33,7 +33,7 @@ const BaseShape = z.object({
   metadata: MetadataPairsSchema.optional(),
   groupId: z.string().nullable().optional(),
   ownerId: z.string().nullable().optional(),
-  policyId: z.string().min(1, "Policy is required"),
+  policyId: z.string().min(1, "需要策略"),
   entitlements: z
     .object({
       attach: z.array(z.string()).default([]),
@@ -54,7 +54,7 @@ const BaseShape = z.object({
       create: z
         .array(
           z.object({
-            email: z.string().trim().email("Email is invalid"),
+            email: z.string().trim().email("电子邮箱地址无效"),
             firstName: z.string().trim().nullable().optional(),
             lastName: z.string().trim().nullable().optional(),
           }),
@@ -70,10 +70,7 @@ const KeyShape = z.object({
     .trim()
     .optional()
     .transform((value) => (value === "" ? null : value))
-    .refine(
-      (value) => !value || value.length >= 8,
-      "Key must be at least 8 characters",
-    ),
+    .refine((value) => !value || value.length >= 8, "密钥必须至少为 8 个字符"),
 })
 
 const CreateShape = BaseShape.merge(KeyShape)
@@ -119,7 +116,7 @@ const CheckOutRules = <S extends typeof CheckOutShape>(schema: S) =>
     (data) =>
       data.ttlMode !== TtlMode.Expiry || data.ttl === null || data.ttl >= 0,
     {
-      message: "License has expired, so its expiry cannot be matched",
+      message: "许可证已过期，因此无法匹配其过期时间",
       path: ["ttlMode"],
     },
   )

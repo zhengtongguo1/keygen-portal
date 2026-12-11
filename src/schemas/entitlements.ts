@@ -7,8 +7,8 @@ import { MetadataPairsSchema } from "@/schemas/metadata"
 import * as Forms from "@/schemas"
 
 const BaseShape = z.object({
-  name: z.string().trim().min(1, "Entitlement name is required"),
-  code: z.string().trim().min(1, "Entitlement code is required"),
+  name: z.string().trim().min(1, "授权项名称为必填项"),
+  code: z.string().trim().min(1, "需要授权码"),
   metadata: MetadataPairsSchema.optional(),
 })
 

@@ -67,24 +67,20 @@ export type GroupOwnerListResponse = APIResponse<GroupOwner[]>
 export const GroupAttributeDescriptions: Readonly<
   Record<keyof Writable<GroupAttributes>, string>
 > = {
-  name: "A human-readable name for the group.",
-  maxUsers: "The maximum number of users that can be in the group.",
-  maxLicenses: "The maximum number of licenses that can be in the group.",
-  maxMachines: "The maximum number of machines that can be in the group.",
-  metadata:
-    "Store arbitrary key/value data on the group for book keeping purposes, supplemental group data, etc.",
+  name: "便于识别的组名称。",
+  maxUsers: "组中可以容纳的最大用户数。",
+  maxLicenses: "组中可以包含的最大许可证数。",
+  maxMachines: "组中可以包含的最大设备数。",
+  metadata: "在组上存储任意键/值数据以用于记录用途、补充组数据等。",
 } as const
 
 export const GroupFormFieldDescriptions: Readonly<
   typeof GroupAttributeDescriptions
 > = {
   ...GroupAttributeDescriptions,
-  maxUsers:
-    "The maximum number of users that can be in the group. Leave empty for unlimited.",
-  maxLicenses:
-    "The maximum number of licenses that can be in the group. Leave empty for unlimited.",
-  maxMachines:
-    "The maximum number of machines that can be in the group. Leave empty for unlimited.",
+  maxUsers: "组中可以容纳的最大用户数。留空表示无限制。",
+  maxLicenses: "组中可以包含的最大许可证数。留空表示无限制。",
+  maxMachines: "组中可以包含的最大设备数。留空表示无限制。",
 }
 
 export const GroupCreateFormFieldDescriptions: typeof GroupFormFieldDescriptions =

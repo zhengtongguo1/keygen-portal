@@ -43,14 +43,14 @@ export default function ComponentsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Components">
+      <PageHeader title="组件">
         <Can permission="component.create">
           <Button
             size="sm"
             disabled={componentsLoading}
             onClick={() => setOpen(true)}
           >
-            New Component
+            新组件
           </Button>
         </Can>
       </PageHeader>

@@ -50,7 +50,7 @@ export default function EditGroupForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Groups.UpdateValues) => {
       await updateGroup.mutateAsync(pickDirtyValues(form, values))
-      toast({ message: "Group updated", variant: "success" })
+      toast({ message: "群组已更新", variant: "success" })
     },
     [form, updateGroup],
   )
@@ -59,13 +59,13 @@ export default function EditGroupForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing group"
+          title="编辑现有组"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update group"
+          errorMessage="更新群组失败"
           isPending={updateGroup.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Groups.Form.Fields
                 schema="edit"

@@ -45,7 +45,7 @@ export default function CreatePackageForm({
     async (values: Schemas.Packages.CreateValues) => {
       const pkg = await createPackage.mutateAsync(values)
 
-      toast({ message: "Package created", variant: "success" })
+      toast({ message: "包已创建", variant: "success" })
       await navigateToResource(pkg)
     },
     [createPackage, navigateToResource],
@@ -58,12 +58,12 @@ export default function CreatePackageForm({
           onBack={() => onOpenChange(false)}
           onSubmit={handleSubmit}
           isPending={createPackage.isPending}
-          description="Creating a new package"
-          errorMessage="Failed to create package"
+          description="创建一个新包"
+          errorMessage="创建包失败"
           className="md:h-[52vh]!"
         >
-          <Forms.Section.Step crumb="Package engine" fields={["engine"]}>
-            <Forms.Field.CardSelector title="Package engine" optional>
+          <Forms.Section.Step crumb="包管理器" fields={["engine"]}>
+            <Forms.Field.CardSelector title="封装引擎" optional>
               <Packages.Form.Fields schema="create" include={["engine"]} />
             </Forms.Field.CardSelector>
 
@@ -71,7 +71,7 @@ export default function CreatePackageForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Package attributes"
+            crumb="软件包属性"
             fields={["name", "productId", "key"]}
           >
             <Forms.Field.Title>
@@ -84,7 +84,7 @@ export default function CreatePackageForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Package attributes">
+            <Forms.Section.Card title="封装属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Packages.Form.Fields
@@ -106,11 +106,8 @@ export default function CreatePackageForm({
             <DocumentationLink page="packages" />
           </Forms.Section.Step>
 
-          <Forms.Section.Step
-            crumb="Additional configuration"
-            fields={["metadata"]}
-          >
-            <Forms.Section.Card title="Package attributes">
+          <Forms.Section.Step crumb="其他配置" fields={["metadata"]}>
+            <Forms.Section.Card title="封装属性">
               <Packages.Form.Fields
                 schema="create"
                 include={["metadata"]}

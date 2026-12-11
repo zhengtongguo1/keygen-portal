@@ -37,7 +37,7 @@ export default function Committed({
       <span className={cn(valueClassName, "px-1")}>{chip.value}</span>
       <button
         type="button"
-        aria-label={`Remove ${chip.keyword} filter`}
+        aria-label={`删除 ${chip.keyword} 过滤器`}
         onMouseDown={(e) => e.preventDefault()}
         onClick={(e) => {
           e.stopPropagation()

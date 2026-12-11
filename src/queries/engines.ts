@@ -15,7 +15,7 @@ export function useGetEngine(engineId: string) {
       const response = await keygen.engines.get({ id: engineId })
 
       if (!response.data) {
-        throw new Error("Engine not found")
+        throw new Error("未找到引擎")
       }
 
       return response.data

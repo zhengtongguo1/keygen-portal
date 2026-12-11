@@ -480,7 +480,7 @@ export default function DataTable<T extends TableResource>({
                         colSpan={tableColumns.length}
                         className="h-24 text-center text-content-subdued"
                       >
-                        Nothing here yet.
+                        这里还什么都没有。
                       </TableCell>
                     </TableRow>
                   )}

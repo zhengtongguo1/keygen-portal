@@ -145,7 +145,7 @@ function StringInputSegment({
             <Input
               ref={inputRef}
               fieldSize="sm"
-              placeholder={placeholder ?? "Enter a value..."}
+              placeholder={placeholder ?? "输入一个值..."}
               value={internalValue}
               onChange={(e) => setInternalValue(e.target.value)}
               onKeyDown={(e) => {
@@ -161,7 +161,7 @@ function StringInputSegment({
               className="flex-1 rounded-sm text-sm"
               onClick={handleCancel}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="button"
@@ -170,7 +170,7 @@ function StringInputSegment({
               onClick={handleSubmit}
               disabled={!internalValue.trim()}
             >
-              Apply
+              申请
             </Button>
           </div>
         </div>

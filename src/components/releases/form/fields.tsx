@@ -213,7 +213,7 @@ function NameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Name"
+            label="名称"
             variant={fieldVariant}
             tooltip={descriptions.name}
             optional
@@ -224,7 +224,7 @@ function NameField({
                   {...field}
                   value={field.value ?? ""}
                   variant="title"
-                  placeholder="Enter release name..."
+                  placeholder="输入版本名称..."
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? (field.value ?? "").length === 0}
                   autoComplete="off"
@@ -233,7 +233,7 @@ function NameField({
                 <Input
                   {...field}
                   value={field.value ?? ""}
-                  placeholder="Enter release name..."
+                  placeholder="输入版本名称..."
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -269,10 +269,10 @@ function VersionField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Version"
+            label="版本"
             variant={fieldVariant}
             tooltip={descriptions.version}
-            hint="Must be a valid semver"
+            hint="请输入符合 SemVer 规范的版本号"
           >
             <FormControl>
               <VersionInput
@@ -310,7 +310,7 @@ function TagField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Tag"
+            label="标签"
             variant={fieldVariant}
             tooltip={descriptions.tag}
             optional
@@ -319,7 +319,7 @@ function TagField({
               <Input
                 {...field}
                 value={field.value ?? ""}
-                placeholder="e.g. v1.0.0 or a commit SHA"
+                placeholder="例如v1.0.0 或提交 SHA"
                 autoFocus={autoFocus}
                 autoComplete="off"
               />
@@ -420,7 +420,7 @@ function DescriptionField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Description"
+            label="描述"
             variant={fieldVariant}
             tooltip={descriptions.description}
             optional
@@ -429,7 +429,7 @@ function DescriptionField({
               <Textarea
                 {...field}
                 value={field.value ?? ""}
-                placeholder="Release notes, changelog, etc."
+                placeholder="发行说明、变更日志等。"
                 autoFocus={autoFocus}
               />
             </FormControl>
@@ -464,7 +464,7 @@ function BackdateField({
         return (
           <FormItem>
             <Forms.Field.Header
-              label="Backdate"
+              label="回溯"
               variant={fieldVariant}
               optional={allowClear}
               tooltip={ReleaseFormFieldDescriptions.backdated}
@@ -485,7 +485,7 @@ function BackdateField({
                       {field.value ? (
                         format(selectedDate!, "PPP")
                       ) : (
-                        <span>Select date</span>
+                        <span>选择日期</span>
                       )}
                       {allowClear && field.value && (
                         <span
@@ -561,7 +561,7 @@ function ProductIdField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Product"
+            label="产品"
             variant={fieldVariant}
             tooltip={descriptions.product}
           >
@@ -620,7 +620,7 @@ function ConstraintsAttachField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Constraints"
+            label="约束条件"
             variant="stacking"
             tooltip={descriptions.constraints}
             optional
@@ -631,7 +631,7 @@ function ConstraintsAttachField({
                 onChange={field.onChange}
                 options={attachableEntitlements}
                 resource="entitlements"
-                placeholder="Search entitlements"
+                placeholder="搜索权利"
                 invalid={!!fieldState.error}
                 autoFocus={autoFocus}
               />
@@ -673,7 +673,7 @@ function PackageIdField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Package"
+            label="软件包"
             variant={fieldVariant}
             tooltip={descriptions.packages}
             optional

@@ -21,7 +21,7 @@ export function useGetPolicy(policyId: string) {
       const response = await keygen.policies.get({ id: policyId })
 
       if (!response.data) {
-        throw new Error("Policy not found")
+        throw new Error("未找到策略")
       }
 
       return response.data

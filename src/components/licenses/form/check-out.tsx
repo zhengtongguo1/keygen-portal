@@ -52,12 +52,12 @@ import GuardModal from "@/components/guard-modal"
 import DurationInput from "@/components/duration-input"
 
 const INCLUDE_OPTIONS = [
-  { value: "entitlements", label: "Entitlements" },
-  { value: "product", label: "Product" },
-  { value: "policy", label: "Policy" },
-  { value: "group", label: "Group" },
-  { value: "owner", label: "Owner" },
-  { value: "users", label: "Users" },
+  { value: "entitlements", label: "授权项" },
+  { value: "product", label: "产品" },
+  { value: "policy", label: "策略" },
+  { value: "group", label: "分组" },
+  { value: "owner", label: "所有者" },
+  { value: "users", label: "用户" },
 ]
 
 interface CheckOutLicenseFormProps {
@@ -126,7 +126,7 @@ export default function CheckOutLicenseForm({
           },
           onError: () => {
             toast({
-              message: "Failed to check out license",
+              message: "未能检查许可证",
               variant: "error",
             })
           },
@@ -161,30 +161,27 @@ export default function CheckOutLicenseForm({
             onSubmit={handleCheckOut}
             autoClose={false}
             isPending={checkOutLicense.isPending}
-            submitLabel="Checkout license"
-            description="Checking out a license"
+            submitLabel="结帐许可证"
+            description="检查许可证"
           >
-            <Forms.Section.Step
-              crumb="Include relationships"
-              fields={["include"]}
-            >
-              <Forms.Section.Card title="Relationships">
+            <Forms.Section.Step crumb="包含关联资源" fields={["include"]}>
+              <Forms.Section.Card title="关联">
                 <FormField
                   control={form.control}
                   name="include"
                   render={({ field }) => (
                     <FormItem>
                       <Forms.Field.Header
-                        label="Relationships"
+                        label="关联"
                         variant="stacking"
-                        tooltip="Select the resource relationships to include in the license file, if any."
+                        tooltip="选择要包含在许可证文件中的资源关系（如果有）。"
                       >
                         <FormControl>
                           <MultiSelect
                             value={field.value ?? []}
                             onChange={(value) => field.onChange(value ?? [])}
                             options={INCLUDE_OPTIONS}
-                            placeholder="Select relationships..."
+                            placeholder="选择关系..."
                           />
                         </FormControl>
                       </Forms.Field.Header>
@@ -195,11 +192,8 @@ export default function CheckOutLicenseForm({
               </Forms.Section.Card>
             </Forms.Section.Step>
 
-            <Forms.Section.Step
-              crumb="Time to live"
-              fields={["ttlMode", "ttl"]}
-            >
-              <Forms.Section.Card title="Time to live">
+            <Forms.Section.Step crumb="有效期" fields={["ttlMode", "ttl"]}>
+              <Forms.Section.Card title="生存时间">
                 <FormField
                   control={form.control}
                   name="ttlMode"
@@ -208,8 +202,7 @@ export default function CheckOutLicenseForm({
                       <Forms.Field.Header
                         label="TTL"
                         variant="stacking"
-                        tooltip="A time-to-live (TTL) defines how long before the license file expires.
-                                  If no TTL is set, the license file will default to a TTL of 30 days."
+                        tooltip="生存时间 (TTL) 定义许可证文件过期之前的时间。如果未设置 TTL，许可证文件的 TTL 将默认为 30 天。"
                       >
                         <Select
                           value={field.value}
@@ -249,9 +242,9 @@ export default function CheckOutLicenseForm({
                   render={({ field }) => (
                     <FormItem>
                       <Forms.Field.Header
-                        label="Duration"
+                        label="持续时间"
                         variant="stacking"
-                        tooltip="Set a custom TTL duration for the license file."
+                        tooltip="为许可证文件设置自定义 TTL 持续时间。"
                       >
                         <FormControl>
                           <DurationInput
@@ -259,7 +252,7 @@ export default function CheckOutLicenseForm({
                             onChange={field.onChange}
                             units={["days", "weeks", "months", "years"]}
                             disabled={ttlMode !== TtlMode.Custom}
-                            disabledTooltip="Enable a custom TTL to configure this field."
+                            disabledTooltip="启用自定义有效期后即可设置此字段。"
                           />
                         </FormControl>
                       </Forms.Field.Header>
@@ -271,19 +264,19 @@ export default function CheckOutLicenseForm({
             </Forms.Section.Step>
 
             <Forms.Section.Step
-              crumb="Additional configuration"
+              crumb="其他配置"
               fields={["encrypt", "algorithm"]}
             >
-              <Forms.Section.Card title="Additional options">
+              <Forms.Section.Card title="附加选项">
                 <FormField
                   control={form.control}
                   name="encryptEnabled"
                   render={({ field }) => (
                     <FormItem>
                       <Forms.Field.Header
-                        label="Encrypt the license file"
+                        label="加密许可证文件"
                         variant="inline"
-                        tooltip="Encryption adds another layer of security to your offline licensing system."
+                        tooltip="加密为您的离线许可系统增加了另一层安全性。"
                       >
                         <FormControl>
                           <Checkbox
@@ -302,9 +295,9 @@ export default function CheckOutLicenseForm({
                   render={({ field }) => (
                     <FormItem>
                       <Forms.Field.Header
-                        label="Signing algorithm"
+                        label="签名算法"
                         variant="stacking"
-                        tooltip="The cryptographic algorithm used to sign the license file."
+                        tooltip="用于签署许可证文件的加密算法。"
                       >
                         <FormControl>
                           <Select
@@ -328,32 +321,27 @@ export default function CheckOutLicenseForm({
 
               <div className="space-y-2 px-8 text-sm text-content-subdued">
                 <p>
-                  Checking out a license will generate a License File, which can
-                  be decoded and used in offline/air-gap environments.
+                  签出许可证将生成一个许可证文件，该文件可以在离线/气隙环境中解码和使用。
                 </p>
                 <ul className="list-inside list-disc space-y-2">
                   <li>
-                    You're currently checking out an{" "}
-                    {encryptEnabled ? "encrypted" : "unencrypted"} license file,
-                    signed with{" "}
+                    您当前正在查看 {encryptEnabled ? "加密的" : "未加密的"}{" "}
+                    许可证文件，签名为{" "}
                     {SigningAlgorithmLabels[algorithm as SigningAlgorithm] ??
                       algorithm}
-                    {encryptEnabled && " and encrypted with AES-256-GCM"}.
+                    {encryptEnabled && " 并使用 AES-256-GCM 加密"}.
                   </li>
                   {include.length > 0 && (
-                    <li>
-                      The following relationships will be included in the
-                      license file: {include.join(", ")}.
-                    </li>
+                    <li>许可证文件中将包含以下关系： {include.join(", ")}.</li>
                   )}
                   <li>
                     {ttlMode === TtlMode.Custom
-                      ? `The license file has a TTL of ${formatTtlLabel(ttl)}.`
+                      ? `许可证文件的有效期为 ${formatTtlLabel(ttl)}。`
                       : ttlMode === TtlMode.Expiry
-                        ? "The license file's TTL matches the license expiry."
+                        ? "许可证文件的有效期与许可证一致。"
                         : ttlMode === TtlMode.None
-                          ? "The license file has no TTL."
-                          : "It has the default TTL of 30 days."}
+                          ? "许可证文件的有效期不受限制。"
+                          : "它的默认 TTL 为 30 天。"}
                   </li>
                 </ul>
               </div>
@@ -366,13 +354,13 @@ export default function CheckOutLicenseForm({
         <GuardModal
           open={open}
           onOpenChange={handleOpenChange}
-          title="Checkout summary"
+          title="结账总结"
           warning={
             "Once this modal is closed, the license file cannot be read again.\nPlease download the file and store it in a safe location before continuing."
           }
-          acknowledgment="I understand and/or I have downloaded or copied the license file."
+          acknowledgment="我已了解，或已下载或复制许可证文件。"
           action={{
-            label: "Download file",
+            label: "下载文件",
             onClick: () => downloadBlob(certificate, `license-${id}.lic`),
           }}
         >

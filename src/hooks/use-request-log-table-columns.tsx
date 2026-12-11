@@ -17,7 +17,7 @@ export function useRequestLogTableColumns() {
     () => [
       column.attr("created", {
         sortingFn: "datetime",
-        header: "Timestamp",
+        header: "时间戳",
         cell: (info) => <TimestampCell value={info.getValue()} display="raw" />,
       }),
       column.attr("ip", {
@@ -35,11 +35,11 @@ export function useRequestLogTableColumns() {
       }),
       column.attr("status", {
         sortingFn: "alphanumeric",
-        header: "Status",
+        header: "状态",
         cell: (info) => {
           const status = info.getValue()
 
-          if (!status) return <Tables.EmptyCell label="None" />
+          if (!status) return <Tables.EmptyCell label="无" />
 
           return (
             <Badge
@@ -53,7 +53,7 @@ export function useRequestLogTableColumns() {
       }),
       column.attr("method", {
         sortingFn: "alphanumeric",
-        header: "Method",
+        header: "方法",
         cell: (info) => {
           const method = info.getValue()
 
@@ -71,7 +71,7 @@ export function useRequestLogTableColumns() {
       }),
       column.rel("requestor", {
         sortingFn: "alphanumeric",
-        header: "Requestor",
+        header: "请求者",
         cell: (info) => (
           <Tables.PolymorphicBearerCell linkage={info.getValue()?.data} />
         ),

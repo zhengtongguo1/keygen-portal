@@ -111,16 +111,16 @@ export default function GroupDetails() {
   const handleDeleteGroup = async () => {
     try {
       await removeGroup.mutateAsync()
-      toast({ message: "Group deleted", variant: "success" })
+      toast({ message: "群组已删除", variant: "success" })
       await back()
     } catch {
-      toast({ message: "Failed to delete group", variant: "error" })
+      toast({ message: "删除群组失败", variant: "error" })
     }
   }
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle title={`Group: ${group?.attributes.name || id}`} />
+      <DocumentTitle title={`组：${group?.attributes.name || id}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">
@@ -130,7 +130,7 @@ export default function GroupDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Groups
+                  分组
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -166,7 +166,7 @@ export default function GroupDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Edit
+                    编辑
                   </DropdownMenuItem>
                   <Separator />
                 </Can>
@@ -178,7 +178,7 @@ export default function GroupDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Delete
+                    删除
                   </DropdownMenuItem>
                 </Can>
               </DropdownMenuContent>
@@ -191,7 +191,7 @@ export default function GroupDetails() {
                   disabled={groupLoading}
                   onClick={() => toggleOpen("edit", true)}
                 >
-                  Edit
+                  编辑
                 </Button>
               </Can>
               <Can permission="group.delete">
@@ -200,7 +200,7 @@ export default function GroupDetails() {
                   disabled={groupLoading}
                   onClick={() => toggleOpen("delete", true)}
                 >
-                  Delete
+                  删除
                 </Button>
               </Can>
             </div>
@@ -228,11 +228,11 @@ export default function GroupDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Limits">
+                <CollapsibleCard title="限制">
                   <div className="flex flex-col space-y-4 md:flex-row md:space-y-0">
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
-                        label="Max Users"
+                        label="最大用户数"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -243,12 +243,12 @@ export default function GroupDetails() {
                                 : null
                             }
                             tooltip={GroupAttributeDescriptions.maxUsers}
-                            emptyLabel="Unlimited"
+                            emptyLabel="无限制"
                           />
                         }
                       />
                       <Attribute.Field
-                        label="Max Licenses"
+                        label="最大许可数"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -259,7 +259,7 @@ export default function GroupDetails() {
                                 : null
                             }
                             tooltip={GroupAttributeDescriptions.maxLicenses}
-                            emptyLabel="Unlimited"
+                            emptyLabel="无限制"
                           />
                         }
                       />
@@ -271,7 +271,7 @@ export default function GroupDetails() {
 
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
-                        label="Max Machines"
+                        label="最大设备"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -282,7 +282,7 @@ export default function GroupDetails() {
                                 : null
                             }
                             tooltip={GroupAttributeDescriptions.maxMachines}
-                            emptyLabel="Unlimited"
+                            emptyLabel="无限制"
                           />
                         }
                       />
@@ -291,7 +291,7 @@ export default function GroupDetails() {
                 </CollapsibleCard>
 
                 <CollapsibleCard
-                  title="Owners"
+                  title="业主"
                   subtitle={
                     <Badge className="ml-2 min-h-5 min-w-5 text-sm text-content-muted">
                       {owners.length}
@@ -316,75 +316,72 @@ export default function GroupDetails() {
                     </div>
                   ) : (
                     <span className="px-2 text-sm text-content-subdued">
-                      None
+                      无
                     </span>
                   )}
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={group.relationships.environment?.data}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Users"
+                      label="用户"
                       value={
                         <GoToButton
                           path="/$accountId/app/users"
                           params={{ accountId: keygen.config.id }}
                           search={{ group: id }}
-                          label="View all"
+                          label="查看全部"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Licenses"
+                      label="许可证"
                       value={
                         <GoToButton
                           path="/$accountId/app/licenses"
                           params={{ accountId: keygen.config.id }}
                           search={{ group: id }}
-                          label="View all"
+                          label="查看全部"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Machines"
+                      label="设备"
                       value={
                         <GoToButton
                           path="/$accountId/app/machines"
                           params={{ accountId: keygen.config.id }}
                           search={{ group: id }}
-                          label="View all"
+                          label="查看全部"
                         />
                       }
                     />
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Metadata" contentClass="p-0">
+                <CollapsibleCard title="元数据" contentClass="p-0">
                   <Metadata resource={group} />
                 </CollapsibleCard>
 
                 {isMobile && (
-                  <CollapsibleCard
-                    title="Other attributes"
-                    contentClass="space-y-2"
-                  >
+                  <CollapsibleCard title="其他属性" contentClass="space-y-2">
                     {group ? (
-                      <CollapsibleMenu title="Properties" className="space-y-2">
+                      <CollapsibleMenu title="属性" className="space-y-2">
                         <Attribute.Field
-                          label="Created at"
+                          label="创建于"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -395,7 +392,7 @@ export default function GroupDetails() {
                           }
                         />
                         <Attribute.Field
-                          label="Updated at"
+                          label="更新于"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -417,7 +414,7 @@ export default function GroupDetails() {
                 )}
 
                 {isMobile && (
-                  <CollapsibleCard title="Events">
+                  <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
                       filters={{ resource: { type: "group", id } }}
@@ -432,7 +429,7 @@ export default function GroupDetails() {
                     className="w-full text-content-muted"
                   >
                     <Logs className="mt-0.5 size-4 text-content-normal" />
-                    View All Attributes
+                    查看所有属性
                   </Button>
                 )}
               </div>
@@ -462,8 +459,8 @@ export default function GroupDetails() {
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
                 options={[
-                  { value: "overview", label: "Overview", icon: Menu },
-                  { value: "events", label: "Events", icon: GitFork },
+                  { value: "overview", label: "概述", icon: Menu },
+                  { value: "events", label: "事件", icon: GitFork },
                 ]}
               />
             </SidebarHeader>
@@ -471,16 +468,16 @@ export default function GroupDetails() {
               <TabsContent value="overview">
                 {group ? (
                   <>
-                    <Property.Section title="Properties" className="p-4">
+                    <Property.Section title="属性" className="p-4">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建于"
                         type="date"
                         value={group.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新于"
                         type="date"
                         value={group.attributes.updated}
                       />
@@ -514,7 +511,7 @@ export default function GroupDetails() {
                 className="w-full text-content-muted"
               >
                 <Logs className="mt-0.5 size-4 text-content-normal" />
-                View All Attributes
+                查看所有属性
               </Button>
             </SidebarFooter>
           </Sidebar>
@@ -527,15 +524,15 @@ export default function GroupDetails() {
       />
 
       <ConfirmationModal
-        title={`Delete ${group?.attributes.name}`}
-        description="Are you sure you want to delete this group? This action cannot be undone."
+        title={`删除 ${group?.attributes.name}`}
+        description="您确定要删除该群组吗？此操作无法撤消。"
         open={open.delete}
         disabled={groupLoading}
         onClose={() => toggleOpen("delete", false)}
         onConfirm={handleDeleteGroup}
-        label="Delete"
+        label="删除"
         variant="destructive"
-        confirmText={group?.attributes.name || "delete group"}
+        confirmText={group?.attributes.name || "删除组"}
       />
 
       {group && (

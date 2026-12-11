@@ -46,7 +46,7 @@ export default function MetadataInput<
   TFormValues extends Record<string, unknown>,
 >({
   name,
-  label = "Metadata",
+  label = "元数据",
   tooltip,
   optional,
   disabled,
@@ -130,7 +130,7 @@ export default function MetadataInput<
             onChange={onRawChange}
             disabled={disabled}
             autoFocus
-            placeholder={'{\n  "key": "value"\n}'}
+            placeholder={"{“键”：“值”}"}
             invalid={!!rawError}
           />
           {rawError ? (
@@ -156,8 +156,8 @@ const MODE_OPTIONS: {
   label: string
   icon: React.ComponentType<{ className?: string }>
 }[] = [
-  { value: "fields", label: "Fields", icon: Text },
-  { value: "raw", label: "Raw", icon: CurlyBraces },
+  { value: "fields", label: "领域", icon: Text },
+  { value: "raw", label: "原料", icon: CurlyBraces },
 ]
 
 function ModeToggle({
@@ -207,7 +207,7 @@ function ModeToggle({
   return (
     <div
       ref={listRef}
-      aria-label="Metadata editor mode"
+      aria-label="元数据编辑器模式"
       className="relative inline-flex items-center gap-0.5 rounded-md bg-background-1 p-0.5 text-xs"
     >
       <span

@@ -26,7 +26,7 @@ function validateSearch(
 }
 
 export const Route = createFileRoute("/$accountId/app/users")({
-  head: titleHead("Users"),
+  head: titleHead("用户"),
   component: () => <Page.App.Users />,
   validateSearch,
   beforeLoad: ({ context }) =>

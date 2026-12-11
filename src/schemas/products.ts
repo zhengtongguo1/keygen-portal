@@ -6,8 +6,8 @@ import { DistributionStrategy } from "@/types/products"
 import { MetadataPairsSchema } from "@/schemas/metadata"
 
 const BaseShape = z.object({
-  name: z.string().trim().min(1, "Product name is required"),
-  code: z.string().trim().min(1, "Product code is required"),
+  name: z.string().trim().min(1, "产品名称为必填项"),
+  code: z.string().trim().min(1, "产品代码为必填项"),
   distributionStrategy: z.enum([
     DistributionStrategy.Licensed,
     DistributionStrategy.Open,
@@ -19,7 +19,7 @@ const BaseShape = z.object({
     .optional()
     .transform((v) => (v === "" ? undefined : v))
     .refine((v) => !v || z.string().url().safeParse(v).success, {
-      message: "Must be a valid URL",
+      message: "必须是有效的 URL",
     }),
   permissions: z.array(z.string()).nullable().default(null),
   platforms: z.array(z.string()).default([]),

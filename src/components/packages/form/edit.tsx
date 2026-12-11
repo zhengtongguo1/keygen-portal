@@ -51,7 +51,7 @@ export default function EditPackageForm({
       if (!pkg) return
 
       await updatePackage.mutateAsync(pickDirtyValues(form, values))
-      toast({ message: "Package updated", variant: "success" })
+      toast({ message: "套餐已更新", variant: "success" })
     },
     [form, pkg, updatePackage],
   )
@@ -60,24 +60,20 @@ export default function EditPackageForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing package"
+          title="编辑现有包"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update package"
+          errorMessage="更新包失败"
           isPending={updatePackage.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
           className="md:h-[74vh]!"
         >
-          <Forms.Field.CardSelector
-            title="Package engine"
-            optional
-            className="p-0"
-          >
+          <Forms.Field.CardSelector title="封装引擎" optional className="p-0">
             <Packages.Form.Fields schema="edit" include={["engine"]} />
           </Forms.Field.CardSelector>
 
           <Separator className="my-8" />
 
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Packages.Form.Fields
                 schema="edit"

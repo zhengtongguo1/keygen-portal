@@ -30,15 +30,14 @@ export type AccountResponse = APIResponse<Account>
 export const AccountAttributeDescriptions: Readonly<
   Record<keyof Writable<AccountAttributes>, string>
 > = {
-  name: "The name of the account.",
-  slug: "We recommend that you use your account ID instead of your account slug when integrating Keygen within your product.",
+  name: "账户名称。",
+  slug: "我们建议您在产品中集成 Keygen 时使用您的账户 ID，而不是账户别名。",
   apiVersion:
-    "Your account's pinned API version. Before changing this, we recommend testing against the new API version via the Keygen-Version header first.",
+    "您账户的固定 API 版本。在更改此设置之前，我们建议首先通过 Keygen -Version 标头测试新的 API 版本。",
   signatureAlgorithm:
-    "Your account's default signature algorithm, used to sign API responses, license files, machine files, and new webhook endpoints when an algorithm isn't explicitly requested.",
-  status: "The current status of the account.",
-  protected:
-    "When an account is protected, only admins can create user, license and machine resources.",
+    "您账户的默认签名算法，用于在未明确请求算法时对 API 响应、许可证文件、设备文件和新 webhook 端点进行签名。",
+  status: "账户的当前状态。",
+  protected: "当账户受到保护时，只有管理员才能创建用户、许可证和计算机资源。",
 } as const
 
 export const AccountFormFieldDescriptions: Readonly<
@@ -48,16 +47,13 @@ export const AccountFormFieldDescriptions: Readonly<
   }
 > = {
   ...AccountAttributeDescriptions,
-  slug: "Be aware: changing your account slug could break existing integrations that utilize it.",
-  apiVersion: "Manage your account's pinned API version.",
+  slug: "请注意：更改您的账户别名可能会破坏使用它的现有集成。",
+  apiVersion: "管理您账户的固定 API 版本。",
   signatureAlgorithm:
-    "Be aware: changing your account's default signature algorithm could break existing integrations that verify signatures using the current algorithm.",
-  protected:
-    "When an account is protected, only admins can create user, license and machine resources.",
-  defaultUserPermissions:
-    "The default permission set for new users. Changes are not retroactive.",
-  defaultLicensePermissions:
-    "The default permission set for new licenses. Changes are not retroactive.",
+    "请注意：更改账户的默认签名算法可能会破坏使用当前算法验证签名的现有集成。",
+  protected: "当账户受到保护时，只有管理员才能创建用户、许可证和计算机资源。",
+  defaultUserPermissions: "为新用户设置的默认权限。更改不具有追溯力。",
+  defaultLicensePermissions: "新许可证的默认权限集。更改不具有追溯力。",
 } as const
 
 export enum PublicKeyAlgorithm {
@@ -104,26 +100,26 @@ export type PublicKeyResponse = APIResponse<PublicKey>
 export type PublicKeyListResponse = APIResponse<PublicKey[]>
 
 export const PublicKeyLabels: Readonly<Record<PublicKeyAlgorithm, string>> = {
-  [PublicKeyAlgorithm.Ed25519]: "Ed25519 128-bit Verify Key",
-  [PublicKeyAlgorithm.EcdsaP256]: "ECDSA P-256 Public Key",
-  [PublicKeyAlgorithm.EcdsaP384]: "ECDSA P-384 Public Key",
-  [PublicKeyAlgorithm.MlDsa87]: "ML-DSA-87 Public Key",
-  [PublicKeyAlgorithm.Rsa2048]: "RSA 2048-bit Public Key",
+  [PublicKeyAlgorithm.Ed25519]: "Ed25519 128位验证密钥",
+  [PublicKeyAlgorithm.EcdsaP256]: "ECDSA P-256 公钥",
+  [PublicKeyAlgorithm.EcdsaP384]: "ECDSA P-384 公钥",
+  [PublicKeyAlgorithm.MlDsa87]: "ML-DSA-87 公钥",
+  [PublicKeyAlgorithm.Rsa2048]: "RSA 2048 位公钥",
 } as const
 
 export const PublicKeyDescriptions: Readonly<
   Record<PublicKeyAlgorithm, string>
 > = {
   [PublicKeyAlgorithm.Ed25519]:
-    "Your account's Ed25519 verify key, used to verify signed license files, license keys, API responses, and webhooks.",
+    "您账户的 Ed25519 验证密钥，用于验证签名的许可证文件、许可证密钥、API 响应和 Webhook。",
   [PublicKeyAlgorithm.EcdsaP256]:
-    "Your account's ECDSA P-256 public key, used to verify signed license files, license keys, API responses, and webhooks.",
+    "您账户的 ECDSA P-256 公钥，用于验证签名的许可证文件、许可证密钥、API 响应和 Webhook。",
   [PublicKeyAlgorithm.EcdsaP384]:
-    "Your account's ECDSA P-384 public key, used to verify signed license files, API responses, and webhooks. Not available for signed license keys.",
+    "您账户的 ECDSA P-384 公钥，用于验证签名的许可证文件、API 响应和 Webhook。不适用于签名的许可证密钥。",
   [PublicKeyAlgorithm.MlDsa87]:
-    "Your account's post-quantum ML-DSA-87 public key, used to verify signed license files, API responses, and webhooks. Not available for signed license keys.",
+    "您账户的后量子 ML-DSA-87 公钥，用于验证签名的许可证文件、API 响应和 Webhook。不适用于签名的许可证密钥。",
   [PublicKeyAlgorithm.Rsa2048]:
-    "Your account's RSA 2048-bit public key, used to verify signed license files, license keys, API responses, and webhooks.",
+    "您账户的 RSA 2048 位公钥，用于验证签名的许可证文件、许可证密钥、API 响应和 Webhook。",
 } as const
 
 export type AccountSettingAttributes = {

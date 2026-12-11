@@ -21,7 +21,7 @@ export function useGetProcess(processId: string) {
       const response = await keygen.processes.get({ id: processId })
 
       if (!response.data) {
-        throw new Error("Process not found")
+        throw new Error("未找到进程")
       }
 
       return response.data

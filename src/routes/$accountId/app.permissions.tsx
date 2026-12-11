@@ -6,7 +6,7 @@ import { titleHead } from "@/lib/document-title"
 import { requirePermission } from "@/lib/permissions"
 
 export const Route = createFileRoute("/$accountId/app/permissions")({
-  head: titleHead("Permissions"),
+  head: titleHead("权限"),
   component: () => <Page.App.Settings.Permissions />,
   beforeLoad: ({ context }) => {
     if (keygen.config.isCE) {

@@ -30,11 +30,11 @@ export default function BackupCodesDialog({
         setCopied(false)
         onClose()
       }}
-      title="Save your backup codes"
-      acknowledgment="I understand and/or I have downloaded or copied the backup codes."
+      title="保存您的备份代码"
+      acknowledgment="我已了解，或已下载或复制备用验证码。"
       isAcknowledged={copied}
       action={{
-        label: "Download codes",
+        label: "下载代码",
         onClick: () =>
           downloadBlob(content, BACKUP_CODES_FILENAME, "text/plain"),
       }}
@@ -43,9 +43,7 @@ export default function BackupCodesDialog({
         <div className="flex flex-col gap-6">
           <Notice>
             <Notice.Description>
-              If you lose access to your authenticator app, you can sign in with
-              one of these backup codes instead. Each code can only be used
-              once.
+              如果您无法访问身份验证器应用程序，您可以使用这些备用代码之一登录。每个代码只能使用一次。
             </Notice.Description>
           </Notice>
 
@@ -57,9 +55,7 @@ export default function BackupCodesDialog({
 
           <Notice variant="warning">
             <Notice.Description>
-              Once this modal is closed, the backup codes cannot be shown again.
-              Please download or copy the codes and store them in a safe
-              location before continuing.
+              一旦该模式关闭，备份代码将无法再次显示。请下载或复制代码并将其存储在安全位置，然后再继续。
             </Notice.Description>
           </Notice>
         </div>

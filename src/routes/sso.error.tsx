@@ -7,6 +7,6 @@ export const Route = createFileRoute("/sso/error")({
   validateSearch: (search: Record<string, unknown>): { code?: string } => ({
     code: typeof search.code === "string" ? search.code : undefined,
   }),
-  head: titleHead("SSO error"),
+  head: titleHead("SSO错误"),
   component: () => <Page.Error.SSO />,
 })

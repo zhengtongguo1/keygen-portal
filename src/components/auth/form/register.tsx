@@ -56,7 +56,7 @@ export default function RegisterForm() {
       if (errors?.length || !data) {
         throw new APIError(
           errors?.[0] ?? {
-            title: "We couldn't sign you in. Please try logging in.",
+            title: "我们无法让您登录。请尝试登录。",
           },
         )
       }
@@ -103,10 +103,7 @@ export default function RegisterForm() {
           isRegistered && "pointer-events-auto opacity-100",
         )}
       >
-        <Motion.Terminal
-          text="*keygen music intensifies*"
-          active={isRegistered}
-        />
+        <Motion.Terminal text="*Keygen 音乐渐强*" active={isRegistered} />
       </div>
       <div
         className={cn(
@@ -130,10 +127,10 @@ export default function RegisterForm() {
                     variant="auth"
                     className="mb-1 text-3xl"
                   >
-                    Create an account
+                    创建账户
                   </Forms.Section.Header>
                   <h2 className="text-sm text-content-subdued">
-                    You're one step away from joining Keygen.
+                    您距离加入Keygen仅一步之遥。
                   </h2>
                 </div>
 
@@ -161,15 +158,13 @@ export default function RegisterForm() {
                     {isSubmitting ? (
                       <Loading.Dots className="bg-background" />
                     ) : (
-                      "Sign up"
+                      "注册"
                     )}
                   </Button>
                 </div>
 
                 <div className="space-x-2 rounded border border-accent p-2 text-center text-sm select-none">
-                  <span className="text-content-subdued">
-                    Already have an account?
-                  </span>
+                  <span className="text-content-subdued">已经有账户？</span>
                   <Button
                     asChild
                     variant="link"
@@ -177,31 +172,30 @@ export default function RegisterForm() {
                     className="text-content-loud"
                   >
                     <Link to="/auth" className="py-0.5 font-bold">
-                      Log in
+                      登录
                     </Link>
                   </Button>
                 </div>
               </form>
               <footer className="pb-8 md:pb-10">
                 <p className="text-center text-xs text-content-subdued select-none">
-                  By clicking the above <strong>Sign Up</strong> button, you
-                  agree to our{" "}
+                  通过点击上面的 <strong>注册</strong> 按钮，您同意我们的{" "}
                   <a
                     href={TERMS_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="underline transition-colors duration-150 hover:text-content-loud"
                   >
-                    Terms of Service
+                    服务条款
                   </a>{" "}
-                  and{" "}
+                  和{" "}
                   <a
                     href={PRIVACY_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="underline transition-colors duration-150 hover:text-content-loud"
                   >
-                    Privacy Policy
+                    隐私策略
                   </a>
                   .
                 </p>

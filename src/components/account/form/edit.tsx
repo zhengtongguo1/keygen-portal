@@ -37,7 +37,7 @@ export default function EditAccountForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Account.UpdateValues) => {
       await updateAccount.mutateAsync(pickDirtyValues(form, values))
-      toast({ message: "Account updated", variant: "success" })
+      toast({ message: "账户已更新", variant: "success" })
     },
     [form, updateAccount],
   )
@@ -48,9 +48,9 @@ export default function EditAccountForm({
         <Forms.Layout.Sheet
           title={title}
           onSubmit={handleSubmit}
-          errorMessage="Failed to update account"
+          errorMessage="更新账户失败"
           isPending={updateAccount.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
           onClose={onClose}
           inline
         >

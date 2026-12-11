@@ -270,101 +270,80 @@ export type PolicyFilters = {
 export const PolicyAttributeDescriptions: Readonly<
   Record<keyof Writable<PolicyAttributes>, string>
 > = {
-  name: "A human-readable name for the policy.",
+  name: "便于识别的策略名称。",
   duration:
-    "Duration in seconds. Licenses that implement this policy do not expire when this is null.",
+    "持续时间（以秒为单位）。当此项为空时，实施此策略的许可证不会过期。",
   strict:
-    "When enabled, a license will be invalidated if its machine, core, memory, disk, or process limits are exceeded.",
+    "启用后，如果超出许可证的设备、核心、内存、磁盘或进程限制，许可证将失效。",
   floating:
-    "When enabled, a license is valid across multiple machines. This is not enforced unless the policy is strict.",
-  scheme:
-    "The cryptographic encryption/signature scheme used on license keys. Can be used to implement offline licensing.",
+    "启用后，许可证在多台计算机上有效。除非策略很严格，否则不会强制执行。",
+  scheme: "许可证密钥上使用的加密/签名方案。可用于实施离线许可。",
   requireProductScope:
-    "When enabled, validating a license that implements the policy will require a product ID scope that matches the license's product relationship by its identifier (UUID).",
+    "启用后，验证实施该策略的许可证将需要一个通过其标识符 (UUID) 与许可证的产品关系相匹配的产品 ID 范围。",
   requirePolicyScope:
-    "When enabled, validating a license that implements the policy will require a policy ID scope that matches the license's policy relationship by its identifier (UUID).",
+    "启用后，验证实施策略的许可证将需要一个策略 ID 范围，该范围通过其标识符 (UUID) 与许可证的策略关系相匹配。",
   requireMachineScope:
-    "When enabled, validating a license that implements the policy will require a machine ID scope that matches at least 1 of the license's machine relationship by its identifier (UUID).",
+    "启用后，验证实施该策略的许可证将需要一个计算机 ID 范围，该范围通过其标识符 (UUID) 与至少 1 个许可证的计算机关系相匹配。",
   requireFingerprintScope:
-    "When enabled, validating a license that implements the policy will require a fingerprint ID scope that matches at least 1 of the license's fingerprint relationship by its identifier (UUID).",
+    "启用后，验证实施该策略的许可证将需要一个指纹 ID 范围，该范围通过其标识符 (UUID) 与至少 1 个许可证的指纹关系相匹配。",
   requireComponentsScope:
-    "When enabled, validating a license that implements the policy will require a components ID scope that matches at least 1 of the license's components relationship by its identifier (UUID).",
+    "启用后，验证实施该策略的许可证将需要一个组件 ID 范围，该范围通过其标识符 (UUID) 与至少 1 个许可证的组件关系相匹配。",
   requireUserScope:
-    "When enabled, validating a license that implements the policy will require a user scope that matches the license's user relationship.",
+    "启用后，验证实施该策略的许可证将需要与许可证的用户关系匹配的用户范围。",
   requireChecksumScope:
-    "When enabled, validating a license that implements the policy will require a checksum scope that matches an accessible artifact.",
+    "启用后，验证实施该策略的许可证将需要与可访问构件匹配的校验和范围。",
   requireVersionScope:
-    "When enabled, validating a license that implements the policy will require a version scope that matches an accessible release.",
+    "启用后，验证实施该策略的许可证将需要与可访问版本匹配的版本范围。",
   requireCheckIn:
-    "When enabled, a license that implements the policy will require check-in at a predefined interval to continue to pass validation i.e. if a license misses a check-in, it will be invalidated.",
-  checkInInterval:
-    "One of day, week, month or year. The frequency at which a license should check-in.",
+    "启用后，实施该策略的许可证将需要按预定义的时间间隔签入才能继续通过验证，即如果许可证错过签入，它将失效。",
+  checkInInterval: "一天、一周、一月或一年之一。许可证应签入的频率。",
   checkInIntervalCount:
-    "The number of intervals (specified in the check-in interval property) between each required check-in. For example, checkInInterval=week and checkInIntervalCount=2 requires check-in every 2 weeks. Must be a number between 1 and 365 inclusive.",
+    "每次所需签到之间的间隔数（在签到间隔属性中指定）。例如，checkInInterval=week 和 checkInIntervalCount=2 要求每 2 周签入一次。必须是 1 到 365 之间的数字（含 1 和 365）。",
   usePool:
-    'Whether or not to pull license keys from a finite pool of pre-determined keys. Keys are populated via the "Key" resource.',
-  maxMachines:
-    "The maximum number of machines a license implementing the policy can have activated.",
-  maxProcesses:
-    "The maximum number of machine processes a license implementing the policy can have spawned.",
-  maxUsers:
-    "The maximum number of users a license implementing the policy can have attached.",
-  maxCores:
-    "The maximum number of machine CPU cores a license implementing the policy can have activated.",
-  maxMemory:
-    "The maximum amount of machine memory, in bytes, a license implementing the policy can have activated.",
-  maxDisk:
-    "The maximum amount of machine disk, in bytes, a license implementing the policy can have activated.",
+    "是否从有限的预先确定的密钥池中提取许可证密钥。键通过“Key”资源填充。",
+  maxMachines: "实施该策略的许可证可以激活的最大设备数量。",
+  maxProcesses: "实施该策略的许可证可以产生的最大设备进程数。",
+  maxUsers: "实施策略的许可证可以附加的最大用户数。",
+  maxCores: "实施该策略的许可证可以激活的最大设备 CPU 核心数。",
+  maxMemory: "实施该策略的许可证可以激活的最大设备内存量（以字节为单位）。",
+  maxDisk: "实施该策略的许可证可以激活的最大设备磁盘量（以字节为单位）。",
   maxUses:
-    'The maximum number of recorded uses a license implementing the policy can have (what constitutes as "usage" is up to you).',
+    "实施该策略的许可证可以拥有的记录使用的最大数量（“使用”的构成由您决定）。",
   encrypted: "--",
   protected:
-    "A protected policy disallows users the ability to create and manage their own licenses and associated machines. All resource management must be done server-side by an admin when protected.",
+    "受保护的策略不允许用户创建和管理自己的许可证和关联的计算机。当受到保护时，所有资源管理都必须由管理员在服务器端完成。",
   requireHeartbeat:
-    "When enabled, machines will be required to start and maintain a heartbeat, otherwise they will fail validation.",
+    "启用后，设备将需要启动并保持心跳，否则它们将无法通过验证。",
   heartbeatDuration:
-    "When a machine heartbeat monitor is active, the machine must send a heartbeat ping within this timeframe to remain activated.",
-  heartbeatCullStrategy:
-    "How machines with a dead heartbeat are handled, i.e. kept or auto-activated.",
-  heartbeatResurrectionStrategy:
-    "Whether or not dead machines can be resurrected shortly after death.",
-  heartbeatBasis:
-    "The event that causes a machine's heartbeat to be set, e.g. on creation.",
+    "当设备心跳监视器处于活动状态时，设备必须在此时间范围内发送心跳 ping 才能保持激活状态。",
+  heartbeatCullStrategy: "如何处理心跳停止的设备，即保持或自动激活。",
+  heartbeatResurrectionStrategy: "死亡的设备是否可以在死亡后不久复活。",
+  heartbeatBasis: "导致设备心跳被设置的事件，例如关于创作。",
   machineUniquenessStrategy:
-    "The uniqueness validation strategy for machine fingerprints. Utilize this to prevent duplicate fingerprints across a variety of scopes.",
-  machineMatchingStrategy:
-    "The matching strategy for machine fingerprints supplied during a license validation.",
+    "设备指纹的唯一性验证策略。利用这一点可以防止在各种范围内重复指纹。",
+  machineMatchingStrategy: "许可证验证期间提供的设备指纹的匹配策略。",
   componentUniquenessStrategy:
-    "The uniqueness validation strategy for component fingerprints. Utilize this to prevent duplicate fingerprints across a variety of scopes.",
-  componentMatchingStrategy:
-    "The matching strategy for component fingerprints supplied during a license validation.",
-  expirationStrategy:
-    "The strategy for expired licenses during a license validation and release access.",
-  expirationBasis:
-    "The event that causes a license's expiry to be set, e.g. on creation.",
-  renewalBasis:
-    "The event that causes a license's initial expiry to be set, e.g. on creation.",
+    "组件指纹的唯一性验证策略。利用这一点可以防止在各种范围内重复指纹。",
+  componentMatchingStrategy: "许可证验证期间提供的组件指纹的匹配策略。",
+  expirationStrategy: "许可证验证和释放访问期间过期许可证的策略。",
+  expirationBasis: "导致许可证过期的事件，例如关于创作。",
+  renewalBasis: "导致许可证初始到期的事件，例如关于创作。",
   renewalStrategy:
-    "The strategy for renewing licenses that implement the policy, i.e. whether licenses can be manually renewed or cannot be renewed at all.",
-  transferStrategy:
-    "The strategy used when a license is transferred to this policy.",
-  authenticationStrategy:
-    "How licenses are allowed to authenticate with the API.",
-  machineLeasingStrategy:
-    "The strategy used for leasing and counting machines.",
-  processLeasingStrategy:
-    "The strategy used for leasing and counting machine processes.",
+    "实施策略的许可证续订策略，即许可证是否可以手动续订或根本无法续订。",
+  transferStrategy: "将许可证转移到此策略时使用的策略。",
+  authenticationStrategy: "如何允许许可证通过 API 进行身份验证。",
+  machineLeasingStrategy: "该策略用于租赁和数量机。",
+  processLeasingStrategy: "该策略用于租赁和数量设备流程。",
   overageStrategy:
-    "The strategy used for a license's overage allowance, affecting max machines, max cores, max memory, max disk and max processes.",
-  metadata:
-    "Store arbitrary key-value data on the policy for book keeping purposes, additional rules, etc.",
+    "用于许可证超额限额的策略，影响最大设备数、最大核心数、最大内存、最大磁盘和最大进程数。",
+  metadata: "在策略上存储任意键值数据，用于记录用途、附加规则等。",
 } as const
 
 export const PolicyFormFieldDescriptions: Readonly<
   typeof PolicyAttributeDescriptions & { product: string }
 > = {
   ...PolicyAttributeDescriptions,
-  product: "The product to which this policy belongs.",
+  product: "该策略所属的产品。",
 }
 
 export const PolicyCreateFormFieldDescriptions: typeof PolicyFormFieldDescriptions =
@@ -379,100 +358,100 @@ export const PolicyEditFormFieldDescriptions: typeof PolicyFormFieldDescriptions
 
 export const PolicyOptionLabels = {
   checkInInterval: {
-    [CheckInInterval.Day]: "Daily",
-    [CheckInInterval.Week]: "Weekly",
-    [CheckInInterval.Month]: "Monthly",
-    [CheckInInterval.Year]: "Yearly",
+    [CheckInInterval.Day]: "每日",
+    [CheckInInterval.Week]: "每周",
+    [CheckInInterval.Month]: "每月",
+    [CheckInInterval.Year]: "每年",
   },
   authenticationStrategy: {
-    [AuthenticationStrategy.Token]: "Token",
-    [AuthenticationStrategy.License]: "License",
-    [AuthenticationStrategy.Mixed]: "Mixed",
-    [AuthenticationStrategy.None]: "None",
+    [AuthenticationStrategy.Token]: "令牌",
+    [AuthenticationStrategy.License]: "许可证",
+    [AuthenticationStrategy.Mixed]: "混合",
+    [AuthenticationStrategy.None]: "无",
   },
   expirationStrategy: {
-    [ExpirationStrategy.RestrictAccess]: "Restrict Access",
-    [ExpirationStrategy.RevokeAccess]: "Revoke Access",
-    [ExpirationStrategy.MaintainAccess]: "Maintain Access",
-    [ExpirationStrategy.AllowAccess]: "Allow Access",
+    [ExpirationStrategy.RestrictAccess]: "限制访问",
+    [ExpirationStrategy.RevokeAccess]: "撤销访问权限",
+    [ExpirationStrategy.MaintainAccess]: "维护访问权限",
+    [ExpirationStrategy.AllowAccess]: "允许访问",
   },
   overageStrategy: {
-    [OverageStrategy.NoOverage]: "No Overage",
-    [OverageStrategy.AlwaysAllowOverage]: "Always Allow Overage",
-    [OverageStrategy.Allow125xOverage]: "Allow 1.25x Overage",
-    [OverageStrategy.Allow15xOverage]: "Allow 1.5x Overage",
-    [OverageStrategy.Allow2xOverage]: "Allow 2x Overage",
+    [OverageStrategy.NoOverage]: "无超额",
+    [OverageStrategy.AlwaysAllowOverage]: "始终允许超额",
+    [OverageStrategy.Allow125xOverage]: "允许 1.25 倍超额",
+    [OverageStrategy.Allow15xOverage]: "允许 1.5 倍超额",
+    [OverageStrategy.Allow2xOverage]: "允许 2 倍超额",
   },
   machineUniquenessStrategy: {
-    [MachineUniquenessStrategy.UniquePerAccount]: "Unique Per-Account",
-    [MachineUniquenessStrategy.UniquePerProduct]: "Unique Per-Product",
-    [MachineUniquenessStrategy.UniquePerPolicy]: "Unique Per-Policy",
-    [MachineUniquenessStrategy.UniquePerLicense]: "Unique Per-License",
+    [MachineUniquenessStrategy.UniquePerAccount]: "每个账户唯一",
+    [MachineUniquenessStrategy.UniquePerProduct]: "每个产品都是独一无二的",
+    [MachineUniquenessStrategy.UniquePerPolicy]: "每份策略独特",
+    [MachineUniquenessStrategy.UniquePerLicense]: "每个许可证都是唯一的",
   },
   machineMatchingStrategy: {
-    [MachineMatchingStrategy.MatchAny]: "Match Any",
-    [MachineMatchingStrategy.MatchTwo]: "Match Two",
-    [MachineMatchingStrategy.MatchMost]: "Match Most",
-    [MachineMatchingStrategy.MatchAll]: "Match All",
+    [MachineMatchingStrategy.MatchAny]: "匹配任意",
+    [MachineMatchingStrategy.MatchTwo]: "比赛二",
+    [MachineMatchingStrategy.MatchMost]: "最匹配",
+    [MachineMatchingStrategy.MatchAll]: "全部匹配",
   },
   componentUniquenessStrategy: {
-    [ComponentUniquenessStrategy.UniquePerAccount]: "Unique Per-Account",
-    [ComponentUniquenessStrategy.UniquePerProduct]: "Unique Per-Product",
-    [ComponentUniquenessStrategy.UniquePerPolicy]: "Unique Per-Policy",
-    [ComponentUniquenessStrategy.UniquePerLicense]: "Unique Per-License",
-    [ComponentUniquenessStrategy.UniquePerMachine]: "Unique Per-Machine",
+    [ComponentUniquenessStrategy.UniquePerAccount]: "每个账户唯一",
+    [ComponentUniquenessStrategy.UniquePerProduct]: "每个产品都是独一无二的",
+    [ComponentUniquenessStrategy.UniquePerPolicy]: "每份策略独特",
+    [ComponentUniquenessStrategy.UniquePerLicense]: "每个许可证都是唯一的",
+    [ComponentUniquenessStrategy.UniquePerMachine]: "每台设备独特",
   },
   componentMatchingStrategy: {
-    [ComponentMatchingStrategy.MatchAny]: "Match Any",
-    [ComponentMatchingStrategy.MatchTwo]: "Match Two",
-    [ComponentMatchingStrategy.MatchMost]: "Match Most",
-    [ComponentMatchingStrategy.MatchAll]: "Match All",
+    [ComponentMatchingStrategy.MatchAny]: "匹配任意",
+    [ComponentMatchingStrategy.MatchTwo]: "比赛二",
+    [ComponentMatchingStrategy.MatchMost]: "最匹配",
+    [ComponentMatchingStrategy.MatchAll]: "全部匹配",
   },
   heartbeatBasis: {
-    [HeartbeatBasis.FromCreation]: "From Creation",
-    [HeartbeatBasis.FromFirstPing]: "From First Ping",
+    [HeartbeatBasis.FromCreation]: "从创造",
+    [HeartbeatBasis.FromFirstPing]: "从第一次平",
   },
   heartbeatCullStrategy: {
-    [HeartbeatCullStrategy.DeactivateDead]: "Deactivate Dead",
-    [HeartbeatCullStrategy.KeepDead]: "Keep Dead",
+    [HeartbeatCullStrategy.DeactivateDead]: "停用死亡",
+    [HeartbeatCullStrategy.KeepDead]: "保持死亡",
   },
   heartbeatResurrectionStrategy: {
-    [HeartbeatResurrectionStrategy.NoRevive]: "No Revive",
-    [HeartbeatResurrectionStrategy.OneMinuteRevive]: "1 Minute Revive",
-    [HeartbeatResurrectionStrategy.TwoMinuteRevive]: "2 Minute Revive",
-    [HeartbeatResurrectionStrategy.FiveMinuteRevive]: "5 Minute Revive",
-    [HeartbeatResurrectionStrategy.TenMinuteRevive]: "10 Minute Revive",
-    [HeartbeatResurrectionStrategy.FifteenMinuteRevive]: "15 Minute Revive",
-    [HeartbeatResurrectionStrategy.AlwaysRevive]: "Always Revive",
+    [HeartbeatResurrectionStrategy.NoRevive]: "没有复活",
+    [HeartbeatResurrectionStrategy.OneMinuteRevive]: "1 分钟复活",
+    [HeartbeatResurrectionStrategy.TwoMinuteRevive]: "2 分钟复活",
+    [HeartbeatResurrectionStrategy.FiveMinuteRevive]: "5 分钟恢复活力",
+    [HeartbeatResurrectionStrategy.TenMinuteRevive]: "10 分钟恢复活力",
+    [HeartbeatResurrectionStrategy.FifteenMinuteRevive]: "15 分钟恢复活力",
+    [HeartbeatResurrectionStrategy.AlwaysRevive]: "永远复活",
   },
   machineLeasingStrategy: {
-    [MachineLeasingStrategy.PerLicense]: "Per License",
-    [MachineLeasingStrategy.PerUser]: "Per User",
+    [MachineLeasingStrategy.PerLicense]: "每个许可证",
+    [MachineLeasingStrategy.PerUser]: "每个用户",
   },
   processLeasingStrategy: {
-    [ProcessLeasingStrategy.PerMachine]: "Per Machine",
-    [ProcessLeasingStrategy.PerLicense]: "Per License",
-    [ProcessLeasingStrategy.PerUser]: "Per User",
+    [ProcessLeasingStrategy.PerMachine]: "每台设备",
+    [ProcessLeasingStrategy.PerLicense]: "每个许可证",
+    [ProcessLeasingStrategy.PerUser]: "每个用户",
   },
   expirationBasis: {
-    [ExpirationBasis.FromCreation]: "From Creation",
-    [ExpirationBasis.FromFirstValidation]: "From First Validation",
-    [ExpirationBasis.FromFirstActivation]: "From First Activation",
-    [ExpirationBasis.FromFirstDownload]: "From First Download",
-    [ExpirationBasis.FromFirstUse]: "From First Use",
+    [ExpirationBasis.FromCreation]: "从创造",
+    [ExpirationBasis.FromFirstValidation]: "从第一次验证开始",
+    [ExpirationBasis.FromFirstActivation]: "从第一次激活开始",
+    [ExpirationBasis.FromFirstDownload]: "从第一次下载开始",
+    [ExpirationBasis.FromFirstUse]: "从第一次使用开始",
   },
   renewalBasis: {
-    [RenewalBasis.FromExpiry]: "From Expiry",
-    [RenewalBasis.FromNow]: "From Now",
-    [RenewalBasis.FromNowIfExpired]: "From Now If Expired",
+    [RenewalBasis.FromExpiry]: "自到期日起",
+    [RenewalBasis.FromNow]: "从现在开始",
+    [RenewalBasis.FromNowIfExpired]: "从现在开始如果过期",
   },
   renewalStrategy: {
-    [RenewalStrategy.ManualRenew]: "Manual Renew",
-    [RenewalStrategy.NoRenew]: "No Renew",
+    [RenewalStrategy.ManualRenew]: "手动续订",
+    [RenewalStrategy.NoRenew]: "不续订",
   },
   transferStrategy: {
-    [TransferStrategy.KeepExpiry]: "Keep Expiry",
-    [TransferStrategy.ResetExpiry]: "Reset Expiry",
+    [TransferStrategy.KeepExpiry]: "保留有效期",
+    [TransferStrategy.ResetExpiry]: "重置到期时间",
   },
   scheme: {
     [Scheme.Ed25519Sign]: "Ed25519",
@@ -480,7 +459,7 @@ export const PolicyOptionLabels = {
     [Scheme.Rsa2048Pkcs1PssSignV2]: "RSA 2048 PKCS1 PSS v2",
     [Scheme.Rsa2048Pkcs1SignV2]: "RSA 2048 PKCS1 v2",
     [Scheme.Rsa2048JwtRs256]: "RSA 2048 JWT RS256",
-    [Scheme.Rsa2048Pkcs1Encrypt]: "RSA 2048 PKCS1 Encrypt",
+    [Scheme.Rsa2048Pkcs1Encrypt]: "RSA 2048 PKCS1 加密",
     [Scheme.Rsa2048Pkcs1PssSign]: "RSA 2048 PKCS1 PSS",
     [Scheme.Rsa2048Pkcs1Sign]: "RSA 2048 PKCS1",
   },
@@ -508,8 +487,8 @@ export type PolicyTemplate =
   | MeteredTemplates
 
 export const PolicyTemplateLabels: Readonly<Record<PolicyTemplate, string>> = {
-  [TimingTemplates.Perpetual]: "Perpetual",
-  [TimingTemplates.Timed]: "Timed",
+  [TimingTemplates.Perpetual]: "永久的",
+  [TimingTemplates.Timed]: "定时",
   [TimingTemplates.PerpetualFallback]: "Perpetual-fallback",
   [AccessTemplates.NodeLocked]: "Node-locked",
   [AccessTemplates.UserLocked]: "User-locked",
@@ -522,22 +501,17 @@ export const PolicyTemplateLabels: Readonly<Record<PolicyTemplate, string>> = {
 export const PolicyTemplateDescriptions: Readonly<
   Record<PolicyTemplate, string>
 > = {
-  [TimingTemplates.Perpetual]:
-    "Licenses that implement this policy never expire.",
-  [TimingTemplates.Timed]:
-    "Licenses that implement this policy expire after their duration elapses.",
+  [TimingTemplates.Perpetual]: "实施此策略的许可证永不过期。",
+  [TimingTemplates.Timed]: "实施此策略的许可证将在其有效期结束后过期。",
   [TimingTemplates.PerpetualFallback]:
-    "A timed policy whose licenses keep passing validation after expiry, but can only access releases published before they expired.",
-  [AccessTemplates.NodeLocked]:
-    "Licenses that implement this policy are locked to a limited number of machines.",
-  [AccessTemplates.UserLocked]:
-    "Licenses that implement this policy are locked to a limited number of users.",
+    "一种定时策略，其许可证在过期后继续通过验证，但只能访问过期前发布的版本。",
+  [AccessTemplates.NodeLocked]: "实施此策略的许可证被锁定到有限数量的计算机。",
+  [AccessTemplates.UserLocked]: "实施此策略的许可证仅限于有限数量的用户。",
   [MeteredTemplates.ProcessBased]:
-    "Licenses that implement this policy track a limited number of concurrent machine processes.",
+    "实施此策略的许可证跟踪有限数量的并发设备进程。",
   [MeteredTemplates.LeaseBased]:
-    "Machines must start and maintain a heartbeat to remain valid under this policy.",
-  [MeteredTemplates.FeatureBased]:
-    "Access under this policy is gated by the entitlements attached to it.",
+    "设备必须启动并保持心跳才能在此策略下保持有效。",
+  [MeteredTemplates.FeatureBased]: "本策略下的访问受到所附权利的限制。",
   [MeteredTemplates.UsageBased]:
-    "Licenses that implement this policy are limited by a maximum number of recorded uses.",
+    "实施此策略的许可证受到最大记录使用次数的限制。",
 } as const

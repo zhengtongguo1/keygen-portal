@@ -13,9 +13,9 @@ export default function UnsavedChangesModal({
 }: UnsavedChangesModalProps) {
   return (
     <ConfirmationModal
-      title="Unsaved changes"
-      description="You have unsaved changes that will be lost. Are you sure you want to continue?"
-      label="Discard"
+      title="未保存的更改"
+      description="您有未保存的更改，这些更改将会丢失。您确定要继续吗？"
+      label="丢弃"
       variant="destructive"
       open={open}
       onClose={onClose}

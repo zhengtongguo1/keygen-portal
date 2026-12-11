@@ -43,14 +43,14 @@ export default function PoliciesList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Policies">
+      <PageHeader title="策略">
         <Can permission="policy.create">
           <Button
             size="sm"
             disabled={policiesLoading}
             onClick={() => setOpen(true)}
           >
-            New Policy
+            新策略
           </Button>
         </Can>
 

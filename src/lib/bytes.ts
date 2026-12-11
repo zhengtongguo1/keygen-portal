@@ -7,7 +7,7 @@ type ByteLimitFormatOptions = ByteFormatOptions & {
 }
 
 export const BYTE_UNITS = [
-  { key: "B", label: "Bytes", bytes: 1 },
+  { key: "B", label: "字节", bytes: 1 },
   { key: "KB", label: "KB", bytes: 1024 },
   { key: "MB", label: "MB", bytes: 1024 ** 2 },
   { key: "GB", label: "GB", bytes: 1024 ** 3 },
@@ -50,7 +50,7 @@ export function formatByteUnitValue(
 
 export function formatByteSize(
   bytes: number | null | undefined,
-  { emptyLabel = "Not set" }: ByteFormatOptions = {},
+  { emptyLabel = "未设置" }: ByteFormatOptions = {},
 ): string {
   if (bytes == null) return emptyLabel
 
@@ -67,7 +67,7 @@ export function formatByteSize(
 
 export function formatRawByteSize(
   bytes: number | null | undefined,
-  { emptyLabel = "Not set" }: ByteFormatOptions = {},
+  { emptyLabel = "未设置" }: ByteFormatOptions = {},
 ): string {
   if (bytes == null) return emptyLabel
 
@@ -79,7 +79,7 @@ export function formatRawByteSize(
 export function formatByteLimitDisplay(
   current: number,
   max: number | null | undefined,
-  { emptyLabel = "unlimited" }: ByteFormatOptions = {},
+  { emptyLabel = "无限" }: ByteFormatOptions = {},
 ): string {
   return `${formatByteSize(current)} of ${formatByteSize(max, { emptyLabel })}`
 }
@@ -88,7 +88,7 @@ export function formatRawByteLimitDisplay(
   current: number,
   max: number | null | undefined,
   {
-    emptyLabel = "unlimited",
+    emptyLabel = "无限",
     compactZeroCurrent = false,
   }: ByteLimitFormatOptions = {},
 ): string {

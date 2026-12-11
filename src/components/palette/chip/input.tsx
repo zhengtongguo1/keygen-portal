@@ -45,7 +45,7 @@ export default function Input({
   invalidChipIndexes,
   focusKey,
   focusSignal,
-  placeholder = "Search...",
+  placeholder = "搜索…",
   bordered = true,
   showIcon = true,
 }: InputProps) {
@@ -184,7 +184,7 @@ export default function Input({
           )}
           {completion && (
             <span className="sr-only">
-              Press Tab to autocomplete {suggestion.label}.
+              按 Tab 键自动完成 {suggestion.label}.
             </span>
           )}
         </div>

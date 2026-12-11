@@ -47,7 +47,7 @@ function validateRange(
 ): { message: string; isError: boolean; valid: boolean } {
   if (!range?.from || !range.to) {
     return {
-      message: `Pick a start and end date up to ${maxRangeDays} days.`,
+      message: `选择最多 ${maxRangeDays} 天的开始和结束日期。`,
       isError: false,
       valid: false,
     }
@@ -56,14 +56,14 @@ function validateRange(
   const diff = differenceInCalendarDays(range.to, range.from)
   if (diff < 1) {
     return {
-      message: "End date must be after the start date.",
+      message: "结束日期必须晚于开始日期。",
       isError: true,
       valid: false,
     }
   }
   if (diff > maxRangeDays) {
     return {
-      message: `Range can be at most ${maxRangeDays} days.`,
+      message: `范围最多为 ${maxRangeDays} 天。`,
       isError: true,
       valid: false,
     }
@@ -90,7 +90,7 @@ export default function DateRangeFilter({
   const { start, end } = filter.value
   const displayValue =
     start && end
-      ? `${format(parseISO(start), "MMM d")} – ${format(parseISO(end), "MMM d, yyyy")}`
+      ? `${format(parseISO(start), "yyyy年M月d日")} 至 ${format(parseISO(end), "yyyy年M月d日")}`
       : "select..."
 
   return (
@@ -205,7 +205,7 @@ function DateRangeSegment({
               validation.isError ? "text-destructive" : "text-content-subdued",
             )}
           >
-            {validation.message || `Up to ${maxRangeDays} days.`}
+            {validation.message || `最多 ${maxRangeDays} 天。`}
           </p>
         </div>
         <div className="flex items-center gap-2 border-t p-2">
@@ -216,7 +216,7 @@ function DateRangeSegment({
             className="flex-1 rounded-sm text-sm"
             onClick={handleCancel}
           >
-            Cancel
+            取消
           </Button>
           <Button
             type="button"
@@ -225,7 +225,7 @@ function DateRangeSegment({
             onClick={handleApply}
             disabled={!validation.valid}
           >
-            Apply
+            申请
           </Button>
         </div>
       </PopoverContent>

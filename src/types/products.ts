@@ -57,14 +57,13 @@ export type ProductsListResponse = APIResponse<Product[]>
 export const ProductAttributeDescriptions: Readonly<
   Record<keyof Writable<ProductAttributes>, string>
 > = {
-  name: "A human-readable name for the product.",
-  code: "This can be used to lookup the product by a human-readable identifier.",
-  distributionStrategy: "The distribution strategy for releases.",
+  name: "便于识别的产品名称。",
+  code: "这可用于通过便于识别的标识符来查找产品。",
+  distributionStrategy: "版本的分发策略。",
   url: "",
   platforms: "",
-  permissions: "The permissions for the product.",
-  metadata:
-    "Store arbitrary key/value data on the product for book keeping purposes, additional product info, etc.",
+  permissions: "产品的权限。",
+  metadata: "在产品上存储任意键/值数据，用于记录用途、附加产品信息等。",
 } as const
 
 export const ProductFormFieldDescriptions: typeof ProductAttributeDescriptions =
@@ -75,8 +74,7 @@ export const ProductFormFieldDescriptions: typeof ProductAttributeDescriptions =
 export const ProductCreateFormFieldDescriptions: typeof ProductFormFieldDescriptions =
   {
     ...ProductFormFieldDescriptions,
-    permissions:
-      "The permissions for the product. Leave blank to use defaults.",
+    permissions: "产品的权限。留空以使用默认值。",
   }
 
 export const ProductEditFormFieldDescriptions: typeof ProductFormFieldDescriptions =
@@ -88,19 +86,19 @@ export const DistributionStrategyDescriptions: Readonly<
   Record<DistributionStrategy, string>
 > = {
   [DistributionStrategy.Licensed]:
-    "Only licensed users, with a valid license, can access releases and release artifacts. API authentication is required.",
+    "只有拥有有效许可证的许可用户才能访问版本和版本构件。需要API认证。",
   [DistributionStrategy.Open]:
-    "Anybody can access releases. No API authentication required, so this is a great option for public downloads, open-source projects, or freemium products.",
+    "任何人都可以访问版本。无需 API 身份验证，因此对于公共下载、开源项目或免费增值产品来说，这是一个不错的选择。",
   [DistributionStrategy.Closed]:
-    "Only admins can access releases. Download links must be generated server-side. API authentication is required.",
+    "只有管理员可以访问版本。下载链接必须在服务器端生成。需要API认证。",
 } as const
 
 export const DistributionStrategyLabels: Readonly<
   Record<DistributionStrategy, string>
 > = {
-  [DistributionStrategy.Licensed]: "Licensed",
-  [DistributionStrategy.Open]: "Open",
-  [DistributionStrategy.Closed]: "Closed",
+  [DistributionStrategy.Licensed]: "已获得许可",
+  [DistributionStrategy.Open]: "打开",
+  [DistributionStrategy.Closed]: "关闭",
 } as const
 
 export const ProductPermissions: readonly Permission[] = [

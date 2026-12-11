@@ -21,7 +21,7 @@ export function useGetComponent(componentId: string) {
       const response = await keygen.components.get({ id: componentId })
 
       if (!response.data) {
-        throw new Error("Component not found")
+        throw new Error("未找到组件")
       }
 
       return response.data

@@ -3,7 +3,7 @@ import * as Auth from "@/components/auth"
 import { titleHead } from "@/lib/document-title"
 
 export const Route = createFileRoute("/$accountId/auth/reset")({
-  head: titleHead("Reset password"),
+  head: titleHead("重置密码"),
   validateSearch: (search: Record<string, unknown>): { token?: string } => ({
     token: typeof search.token === "string" ? search.token : undefined,
   }),

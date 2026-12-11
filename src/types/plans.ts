@@ -31,26 +31,18 @@ export type PlanResponse = APIResponse<Plan>
 export const PlanAttributeDescriptions: Readonly<
   Record<keyof Writable<PlanAttributes>, string>
 > = {
-  name: "The name of the subscription plan.",
-  price:
-    "The recurring price of the subscription, billed at the plan's interval.",
-  interval: "The billing cadence for the subscription, e.g. monthly or yearly.",
-  trialDuration: "The length of the free trial for the plan, in seconds.",
-  maxReqs:
-    "The maximum number of API requests the account can make per day on this plan.",
-  maxAdmins:
-    "The maximum number of admin users the account can have on this plan.",
-  maxUsers:
-    "The maximum number of license users the account can have on this plan.",
-  maxLicenses:
-    "The maximum number of licenses the account can have on this plan.",
-  maxProducts:
-    "The maximum number of products the account can have on this plan.",
-  maxPolicies:
-    "The maximum number of policies the account can have on this plan.",
-  maxStorage: "The maximum amount of storage the account can use on this plan.",
-  maxTransfer:
-    "The maximum amount of data transfer the account can use on this plan.",
-  maxUpload: "The maximum size per upload on this plan.",
-  private: "Whether the plan is private and hidden from public listings.",
+  name: "订阅计划的名称。",
+  price: "订阅的定期价格，按计划的时间间隔计费。",
+  interval: "订阅的计费节奏，例如每月或每年。",
+  trialDuration: "计划的免费试用时长（以秒为单位）。",
+  maxReqs: "在此计划中，账户每天可以发出的最大 API 请求数。",
+  maxAdmins: "该计划中账户可以拥有的最大管理员用户数。",
+  maxUsers: "该账户在此计划中可以拥有的最大许可证用户数。",
+  maxLicenses: "账户在此计划中可以拥有的最大许可证数量。",
+  maxProducts: "该计划中账户可以拥有的最大产品数量。",
+  maxPolicies: "账户在此计划中可以拥有的最大策略数量。",
+  maxStorage: "账户在此计划中可以使用的最大存储量。",
+  maxTransfer: "账户在此计划中可以使用的最大数据传输量。",
+  maxUpload: "此计划中每次上传的最大大小。",
+  private: "该计划是否是私人的并且在公开列表中隐藏。",
 } as const

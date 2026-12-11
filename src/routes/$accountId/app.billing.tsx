@@ -24,7 +24,7 @@ function BillingRoute() {
 }
 
 export const Route = createFileRoute("/$accountId/app/billing")({
-  head: titleHead("Billing"),
+  head: titleHead("账单"),
   component: BillingRoute,
   beforeLoad: ({ context }) =>
     requirePermission(context.queryClient, "account.billing.read"),

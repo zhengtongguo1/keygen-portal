@@ -15,7 +15,7 @@ export function useGetPlatform(platformId: string) {
       const response = await keygen.platforms.get({ id: platformId })
 
       if (!response.data) {
-        throw new Error("Platform not found")
+        throw new Error("找不到平台")
       }
 
       return response.data

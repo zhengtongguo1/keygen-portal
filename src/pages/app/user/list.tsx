@@ -45,14 +45,14 @@ export default function UsersList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Users">
+      <PageHeader title="用户">
         <Can.Any permissions={["user.create", "user.invite"]}>
           <Button
             size="sm"
             disabled={usersLoading}
             onClick={() => setOpen(true)}
           >
-            New User
+            新用户
           </Button>
         </Can.Any>
       </PageHeader>

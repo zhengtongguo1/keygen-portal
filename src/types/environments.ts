@@ -45,10 +45,9 @@ export type EnvironmentsListResponse = APIResponse<Environment[]>
 export const EnvironmentAttributeDescriptions: Readonly<
   Record<keyof Writable<EnvironmentAttributes>, string>
 > = {
-  name: "A human-readable name for the environment.",
-  code: "The unique code for the environment. The code cannot collide with any environments that already exist.",
-  isolationStrategy:
-    "The isolation strategy used for isolating the environment from other environments.",
+  name: "便于识别的环境名称。",
+  code: "环境的唯一代码。该代码不能与任何已存在的环境发生冲突。",
+  isolationStrategy: "用于将环境与其他环境隔离的隔离策略。",
 } as const
 
 export const EnvironmentFormFieldDescriptions: typeof EnvironmentAttributeDescriptions =
@@ -69,15 +68,14 @@ export const EnvironmentEditFormFieldDescriptions: typeof EnvironmentFormFieldDe
 export const IsolationStrategyDescriptions: Readonly<
   Record<IsolationStrategy, string>
 > = {
-  [IsolationStrategy.Isolated]:
-    "The environment will be isolated from all other resources in other environments.",
+  [IsolationStrategy.Isolated]: "该环境将与其他环境中的所有其他资源隔离。",
   [IsolationStrategy.Shared]:
-    "The environment will be shared with the global environment. Resources in the global environment will be available as read-only resources.",
+    "该环境将与全球环境共享。全局环境中的资源将作为只读资源提供。",
 } as const
 
 export const IsolationStrategyLabels: Readonly<
   Record<IsolationStrategy, string>
 > = {
-  [IsolationStrategy.Isolated]: "Isolated",
-  [IsolationStrategy.Shared]: "Shared",
+  [IsolationStrategy.Isolated]: "隔离",
+  [IsolationStrategy.Shared]: "共享",
 } as const

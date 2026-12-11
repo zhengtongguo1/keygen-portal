@@ -111,11 +111,9 @@ async function start(): Promise<void> {
           >
             {isDemoUnavailable ? (
               <div className="flex h-screen w-screen flex-col items-center justify-center gap-4">
-                <p className="text-content-muted">
-                  The demo could not be loaded.
-                </p>
+                <p className="text-content-muted">无法加载演示。</p>
                 <Button size="lg" onClick={() => window.location.reload()}>
-                  Reload
+                  重新加载
                 </Button>
               </div>
             ) : (

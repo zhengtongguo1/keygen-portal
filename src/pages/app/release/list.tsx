@@ -43,14 +43,14 @@ export default function ReleasesList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Releases">
+      <PageHeader title="发布版本">
         <Can permission="release.create">
           <Button
             size="sm"
             disabled={releasesLoading}
             onClick={() => setOpen(true)}
           >
-            New Release
+            新发布
           </Button>
         </Can>
         <Releases.Form.Create open={open} onOpenChange={setOpen} />

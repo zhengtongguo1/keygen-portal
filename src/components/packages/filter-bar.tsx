@@ -41,7 +41,7 @@ export default function PackageFilterBar({
       onClearAll={() => onChange({})}
     >
       <Filters.ResourceFilter
-        label="Product"
+        label="产品"
         icon={Box}
         resource="products"
         options={products}
@@ -50,7 +50,7 @@ export default function PackageFilterBar({
         onChange={(product) => onChange({ ...filters, product })}
       />
       <Filters.EnumFilter
-        label="Engine"
+        label="包管理器"
         icon={Package}
         options={ENGINE_OPTIONS}
         value={filters.engine}

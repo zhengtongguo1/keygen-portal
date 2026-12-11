@@ -188,7 +188,7 @@ function FilenameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Filename"
+            label="文件名"
             variant={fieldVariant}
             tooltip={descriptions.filename}
           >
@@ -200,7 +200,7 @@ function FilenameField({
                       {...field}
                       value={field.value ?? ""}
                       variant="title"
-                      placeholder="Enter filename..."
+                      placeholder="输入文件名..."
                       className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                       autoFocus={autoFocus ?? (field.value ?? "").length === 0}
                       autoComplete="off"
@@ -226,7 +226,7 @@ function FilenameField({
                 <Input
                   {...field}
                   value={field.value ?? ""}
-                  placeholder="e.g. my-app-1.0.0.tar.gz"
+                  placeholder="例如我的应用程序-1.0.0.tar.gz"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -262,7 +262,7 @@ function FiletypeField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Filetype"
+            label="文件类型"
             variant={fieldVariant}
             tooltip={descriptions.filetype}
             optional
@@ -271,7 +271,7 @@ function FiletypeField({
               <Input
                 {...field}
                 value={field.value ?? ""}
-                placeholder="e.g. tar.gz"
+                placeholder="例如压缩包"
                 autoFocus={autoFocus}
                 autoComplete="off"
               />
@@ -302,7 +302,7 @@ function FilesizeField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Filesize"
+            label="文件大小"
             variant={fieldVariant}
             tooltip={descriptions.filesize}
             optional
@@ -341,7 +341,7 @@ function PlatformField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Platform"
+            label="平台"
             variant={fieldVariant}
             tooltip={descriptions.platform}
             optional
@@ -350,7 +350,7 @@ function PlatformField({
               <Input
                 {...field}
                 value={field.value ?? ""}
-                placeholder="e.g. linux"
+                placeholder="例如操作系统"
                 autoFocus={autoFocus}
                 autoComplete="off"
               />
@@ -381,7 +381,7 @@ function ArchField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Architecture"
+            label="架构"
             variant={fieldVariant}
             tooltip={descriptions.arch}
             optional
@@ -390,7 +390,7 @@ function ArchField({
               <Input
                 {...field}
                 value={field.value ?? ""}
-                placeholder="e.g. amd64"
+                placeholder="例如AMD64"
                 autoFocus={autoFocus}
                 autoComplete="off"
               />
@@ -421,7 +421,7 @@ function SignatureField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Signature"
+            label="签名"
             variant={fieldVariant}
             tooltip={descriptions.signature}
             optional
@@ -430,7 +430,7 @@ function SignatureField({
               <Input
                 {...field}
                 value={field.value ?? ""}
-                placeholder="Ed25519ph signature (base64)"
+                placeholder="Ed25519ph 签名（base64）"
                 autoFocus={autoFocus}
                 autoComplete="off"
               />
@@ -461,7 +461,7 @@ function ChecksumField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Checksum"
+            label="校验和"
             variant={fieldVariant}
             tooltip={descriptions.checksum}
             optional
@@ -470,7 +470,7 @@ function ChecksumField({
               <Input
                 {...field}
                 value={field.value ?? ""}
-                placeholder="SHA-512 checksum (base64)"
+                placeholder="SHA-512 校验值（Base64）"
                 autoFocus={autoFocus}
                 autoComplete="off"
               />
@@ -512,7 +512,7 @@ function ReleaseIdField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Release"
+            label="发布版本"
             variant={fieldVariant}
             tooltip={descriptions.releaseId}
           >

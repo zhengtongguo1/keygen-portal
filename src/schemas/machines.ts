@@ -20,11 +20,11 @@ const BaseShape = z.object({
 })
 
 const FingerprintShape = z.object({
-  fingerprint: z.string().trim().min(1, "Fingerprint is required"),
+  fingerprint: z.string().trim().min(1, "需要指纹"),
 })
 
 const LicenseRelationshipShape = z.object({
-  licenseId: z.string().min(1, "License is required"),
+  licenseId: z.string().min(1, "需要许可证"),
 })
 
 const CreateShape = BaseShape.merge(FingerprintShape).merge(
@@ -72,7 +72,7 @@ const CheckOutRules = <S extends typeof CheckOutShape>(schema: S) =>
     (data) =>
       data.ttlMode !== TtlMode.Expiry || data.ttl === null || data.ttl >= 0,
     {
-      message: "License has expired, so its expiry cannot be matched",
+      message: "许可证已过期，因此无法匹配其过期时间",
       path: ["ttlMode"],
     },
   )

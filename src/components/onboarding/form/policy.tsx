@@ -46,7 +46,7 @@ export default function PolicyOnboardingForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Policies.CreateValues) => {
       await createPolicy.mutateAsync(values)
-      toast({ message: "Policy created", variant: "success" })
+      toast({ message: "策略已创建", variant: "success" })
       fathom.track("onboarding: policy completed")
     },
     [createPolicy],
@@ -58,26 +58,17 @@ export default function PolicyOnboardingForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createPolicy.isPending}
-          description="Creating a new policy"
-          errorMessage="Failed to create policy"
-          submitLabel="Submit"
+          description="创建新策略"
+          errorMessage="创建策略失败"
+          submitLabel="提交"
           className="md:h-[56vh]!"
         >
-          <Forms.Section.Step
-            crumb="Policy attributes"
-            fields={["name", "product.id"]}
-          >
+          <Forms.Section.Step crumb="策略属性" fields={["name", "product.id"]}>
             <div className="flex flex-col">
               <Notice className="m-4 mb-2 max-w-3xl">
-                <Notice.Title>
-                  Policies define behavior for different license types
-                </Notice.Title>
+                <Notice.Title>策略定义不同许可证类型的行为</Notice.Title>
                 <Notice.Description>
-                  Policies can be for a number of different things, from
-                  different "tiers" for your product (e.g. Basic vs Pro) to
-                  fine-grained feature policies. You can add more advanced
-                  policies later, but for now, let's create a simple policy to
-                  get started.
+                  策略可以针对许多不同的事物，从产品的不同“级别”（例如基本与专业）到细粒度的功能策略。您可以稍后添加更多高级策略，但现在让我们创建一个简单的策略来开始。
                 </Notice.Description>
               </Notice>
 
@@ -91,7 +82,7 @@ export default function PolicyOnboardingForm({
                 />
               </Forms.Field.Title>
 
-              <Forms.Section.Card title="Policy attributes">
+              <Forms.Section.Card title="策略属性">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Policies.Form.Fields
@@ -101,8 +92,7 @@ export default function PolicyOnboardingForm({
                     />
                     <Notice className="max-w-3xl">
                       <Notice.Description>
-                        This should be the product you created in the previous
-                        step.
+                        这应该是您在上一步中创建的产品。
                       </Notice.Description>
                     </Notice>
                   </Forms.Section.Column>
@@ -114,8 +104,7 @@ export default function PolicyOnboardingForm({
                     />
                     <Notice className="max-w-3xl">
                       <Notice.Description>
-                        Licenses that implement this policy will be valid for
-                        the duration you specify.
+                        实施此策略的许可证将在您指定的期限内有效。
                       </Notice.Description>
                     </Notice>
                   </Forms.Section.Column>
@@ -124,8 +113,7 @@ export default function PolicyOnboardingForm({
 
               <Notice className="mx-4 max-w-3xl">
                 <Notice.Description>
-                  Learn how to set up a policy that meets your licensing
-                  requirements by reviewing our guide{" "}
+                  查看我们的指南，了解如何设置满足您的许可要求的策略{" "}
                   <Button
                     asChild
                     size="link"
@@ -137,7 +125,7 @@ export default function PolicyOnboardingForm({
                       target="_blank"
                       rel="noreferrer"
                     >
-                      on choosing a licensing model
+                      关于选择许可模式
                     </a>
                   </Button>
                   .

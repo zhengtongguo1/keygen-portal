@@ -16,8 +16,8 @@ const BaseShape = z.object({
   version: z
     .string()
     .trim()
-    .min(1, "Version is required")
-    .refine((v) => semver.valid(v) !== null, "Must be a valid semver"),
+    .min(1, "版本为必填项")
+    .refine((v) => semver.valid(v) !== null, "必须是有效的 semver"),
   tag: z
     .string()
     .trim()
@@ -48,7 +48,7 @@ const BaseShape = z.object({
 })
 
 const ProductShape = z.object({
-  productId: z.string().min(1, "Product is required"),
+  productId: z.string().min(1, "产品为必填项"),
 })
 
 const CreateShape = BaseShape.merge(ProductShape)
@@ -73,7 +73,7 @@ const BaseRules = <S extends AnyShape>(schema: S): S =>
         if (preTag !== null) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: "Stable versions must not include a prerelease tag",
+            message: "稳定版本不得包含预发布标签",
             path: ["version"],
           })
         }
@@ -81,7 +81,7 @@ const BaseRules = <S extends AnyShape>(schema: S): S =>
         if (preTag !== data.channel) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: `Version must include a -${data.channel}.x prerelease tag`,
+            message: `版本必须包含 -${data.channel}.x 预发布标签`,
             path: ["version"],
           })
         }

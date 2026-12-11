@@ -72,7 +72,7 @@ export async function settleCreateEntitlements<
   )
 
   if (errors.length > 0) {
-    let message = "Field is invalid"
+    let message = "字段值无效"
     errors.forEach((error, index) => {
       if (error.reason.code === EntitlementErrorCode.CodeTaken) {
         message = "Code already exists"
@@ -85,7 +85,7 @@ export async function settleCreateEntitlements<
     })
 
     toast({
-      message: "Failed to create entitlement(s)",
+      message: "无法创建权利",
       description: message,
       variant: "error",
     })

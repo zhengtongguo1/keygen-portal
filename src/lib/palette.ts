@@ -59,15 +59,15 @@ import { DOCS_URL, DOCS_API_URL } from "@/lib/url"
 import { resourceConfigs, MIN_SEARCH_LENGTH } from "@/lib/search"
 
 export const RESOURCE_LABEL: Record<FilterableResource, string> = {
-  licenses: "Licenses",
-  groups: "Groups",
-  users: "Users",
-  machines: "Machines",
-  entitlements: "Entitlements",
-  products: "Products",
-  policies: "Policies",
-  releases: "Releases",
-  artifacts: "Artifacts",
+  licenses: "许可证",
+  groups: "分组",
+  users: "用户",
+  machines: "设备",
+  entitlements: "授权项",
+  products: "产品",
+  policies: "策略",
+  releases: "发布版本",
+  artifacts: "构件",
 }
 
 export const RESOURCE_LIST_PATH: Record<FilterableResource, string> = {
@@ -112,110 +112,110 @@ interface CreateAction {
 }
 
 const CREATE_ACTIONS: ReadonlyArray<CreateAction> = [
-  { key: DialogKey.License, label: "License", icon: Key },
-  { key: DialogKey.User, label: "User", icon: User },
-  { key: DialogKey.Group, label: "Group", icon: UsersIcon },
-  { key: DialogKey.Policy, label: "Policy", icon: Scroll },
-  { key: DialogKey.Product, label: "Product", icon: Box },
-  { key: DialogKey.Package, label: "Package", icon: Package },
-  { key: DialogKey.Release, label: "Release", icon: Rocket },
+  { key: DialogKey.License, label: "许可证", icon: Key },
+  { key: DialogKey.User, label: "用户", icon: User },
+  { key: DialogKey.Group, label: "分组", icon: UsersIcon },
+  { key: DialogKey.Policy, label: "策略", icon: Scroll },
+  { key: DialogKey.Product, label: "产品", icon: Box },
+  { key: DialogKey.Package, label: "软件包", icon: Package },
+  { key: DialogKey.Release, label: "发布版本", icon: Rocket },
 ]
 
 const FILTER_PRESETS: ReadonlyArray<FilterPreset> = [
   {
     id: "licenses-new",
-    label: "Recently created licenses",
+    label: "最近创建的许可证",
     icon: CalendarPlus,
     type: "licenses",
     search: {},
   },
   {
     id: "licenses-expiring-week",
-    label: "Licenses expiring this week",
+    label: "许可证本周到期",
     icon: CalendarClock,
     type: "licenses",
     search: { status: LicenseStatus.Expiring, expires: { within: "P7D" } },
   },
   {
     id: "licenses-expiring-month",
-    label: "Licenses expiring this month",
+    label: "许可证本月到期",
     icon: CalendarRange,
     type: "licenses",
     search: { expires: { within: "P30D" } },
   },
   {
     id: "licenses-expiring-quarter",
-    label: "Licenses expiring this quarter",
+    label: "许可证本季度到期",
     icon: Clock,
     type: "licenses",
     search: { expires: { within: "P90D" } },
   },
   {
     id: "licenses-expired-recent",
-    label: "Recently expired licenses",
+    label: "最近过期的许可证",
     icon: CalendarX,
     type: "licenses",
     search: { status: LicenseStatus.Expired, expired: { within: "P30D" } },
   },
   {
     id: "licenses-never-activated",
-    label: "Never-activated licenses",
+    label: "从未激活的许可证",
     icon: PowerOff,
     type: "licenses",
     search: { activated: false },
   },
   {
     id: "licenses-dormant",
-    label: "Dormant licenses",
+    label: "休眠许可证",
     icon: Hourglass,
     type: "licenses",
     search: { activity: { outside: "P90D" } },
   },
   {
     id: "users-inactive",
-    label: "Inactive users",
+    label: "不活跃用户",
     icon: UserMinus,
     type: "users",
     search: { status: UserStatus.Inactive },
   },
   {
     id: "users-unlicensed",
-    label: "Unlicensed users",
+    label: "未经许可的用户",
     icon: UserX,
     type: "users",
     search: { assigned: false },
   },
   {
     id: "machines-dead",
-    label: "Dead machines",
+    label: "死机",
     icon: MonitorOff,
     type: "machines",
     search: { status: HeartbeatStatus.Dead },
   },
   {
     id: "releases-draft",
-    label: "Draft releases",
+    label: "草案发布",
     icon: FileText,
     type: "releases",
     search: { status: ReleaseStatus.Draft },
   },
   {
     id: "releases-yanked",
-    label: "Yanked releases",
+    label: "撤回的版本",
     icon: CircleSlash,
     type: "releases",
     search: { status: ReleaseStatus.Yanked },
   },
   {
     id: "artifacts-failed",
-    label: "Failed uploads",
+    label: "上传失败",
     icon: AlertTriangle,
     type: "artifacts",
     search: { status: ArtifactStatus.Failed },
   },
   {
     id: "artifacts-waiting",
-    label: "Pending uploads",
+    label: "待上传",
     icon: TimerReset,
     type: "artifacts",
     search: { status: ArtifactStatus.Waiting },
@@ -231,7 +231,7 @@ export function buildCommands(opts: {
   for (const resource of COMMAND_SEARCH_RESOURCES) {
     all.push({
       id: `find:${resource}`,
-      label: `Find ${RESOURCE_SINGULAR[resource]}`,
+      label: `查找${RESOURCE_LABEL[resource]}`,
       icon: RESOURCE_ICON[resource],
       group: "find",
       keywords: ["search", resource, RESOURCE_SINGULAR[resource]],
@@ -255,7 +255,7 @@ export function buildCommands(opts: {
   for (const action of CREATE_ACTIONS) {
     all.push({
       id: `new:${action.key}`,
-      label: `New ${action.label.toLowerCase()}`,
+      label: `新建${action.label}`,
       icon: action.icon,
       group: "new",
       keywords: ["create", action.label.toLowerCase()],
@@ -267,7 +267,7 @@ export function buildCommands(opts: {
   all.push(
     {
       id: "account:profile",
-      label: "Update profile",
+      label: "更新个人资料",
       icon: UserCog,
       group: "account",
       keywords: ["settings", "general", "account"],
@@ -276,7 +276,7 @@ export function buildCommands(opts: {
     },
     {
       id: "account:password",
-      label: "Change password",
+      label: "更改密码",
       icon: KeyRound,
       group: "account",
       keywords: ["security", "credentials"],
@@ -285,7 +285,7 @@ export function buildCommands(opts: {
     },
     {
       id: "account:invite",
-      label: "Invite a teammate",
+      label: "邀请团队成员",
       icon: UserPlus,
       group: "account",
       keywords: ["team", "invite"],
@@ -295,7 +295,7 @@ export function buildCommands(opts: {
     },
     {
       id: "account:team",
-      label: "View team",
+      label: "查看团队",
       icon: UsersIcon,
       group: "account",
       keywords: ["team", "members"],
@@ -307,7 +307,7 @@ export function buildCommands(opts: {
   all.push(
     {
       id: "help:docs",
-      label: "Documentation",
+      label: "文档",
       icon: BookOpen,
       group: "help",
       keywords: ["docs", "documentation", "help"],
@@ -316,7 +316,7 @@ export function buildCommands(opts: {
     },
     {
       id: "help:api",
-      label: "API reference",
+      label: "API 参考",
       icon: Code,
       group: "help",
       keywords: ["api", "reference", "developer"],
@@ -328,7 +328,7 @@ export function buildCommands(opts: {
   if (opts.supportEmail) {
     all.push({
       id: "help:support",
-      label: "Get support",
+      label: "获得支持",
       icon: LifeBuoy,
       group: "help",
       keywords: ["support", "help", "contact", "email"],
@@ -603,13 +603,13 @@ function getSearchChipError(
   if (chip.keyword === KEYWORD.Metadata) {
     const eq = value.indexOf("=")
     if (eq < 0) {
-      return "Must use key=value format."
+      return "请使用 key=value 格式。"
     }
 
     const key = value.slice(0, eq).trim()
     const metadataValue = value.slice(eq + 1).trim()
     if (!key) {
-      return "Must include a key."
+      return "请输入键名。"
     }
     if (metadataValue.length < MIN_SEARCH_LENGTH) {
       return `Values must be at least ${MIN_SEARCH_LENGTH} characters.`

@@ -19,7 +19,7 @@ export function useGetGroup(groupId: string) {
       const response = await keygen.groups.get({ id: groupId })
 
       if (!response.data) {
-        throw new Error("Group not found")
+        throw new Error("找不到组")
       }
 
       return response.data

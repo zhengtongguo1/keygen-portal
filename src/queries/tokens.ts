@@ -28,7 +28,7 @@ export function useGetToken(tokenId: string) {
       const response = await keygen.tokens.get({ id: tokenId })
 
       if (!response.data) {
-        throw new Error("Token not found")
+        throw new Error("未找到令牌")
       }
 
       return response.data
@@ -98,7 +98,7 @@ export function useGetOrCreateEnvironmentToken() {
 
       const token = response.data?.attributes.token
       if (!token) {
-        throw new Error("Failed to create environment token")
+        throw new Error("创建环境令牌失败")
       }
 
       queryClient.setQueryData(cacheKey, token)

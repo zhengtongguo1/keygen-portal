@@ -19,12 +19,10 @@ export default function EventLogsUpgrade({
 }) {
   const { isCloud } = useCloud()
 
-  const title = isCloud
-    ? "Event logs is an Ent offering"
-    : "Event logs is an EE offering"
+  const title = isCloud ? "事件日志是一项 Ent 产品" : "事件日志是 EE 产品"
   const description = isCloud
-    ? "Track and audit every change across your account. Upgrade to an Ent tier to unlock event logs."
-    : "Track and audit every change across your account. Upgrade to Keygen EE to unlock event logs."
+    ? "跟踪和审核您账户中的每项更改。升级到 Ent 等级以解锁事件日志。"
+    : "跟踪和审核您账户中的每项更改。升级到 Keygen EE 以解锁事件日志。"
 
   return (
     <LockedOverlay
@@ -35,7 +33,7 @@ export default function EventLogsUpgrade({
       action={
         <Button size="sm" asChild>
           <a href={PRICING_URL} target="_blank" rel="noreferrer">
-            View Pricing
+            查看定价
           </a>
         </Button>
       }

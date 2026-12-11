@@ -1,4 +1,5 @@
 import { formatDuration, type Duration } from "date-fns"
+import { zhCN } from "date-fns/locale/zh-CN"
 
 export const SECONDS_PER_MINUTE = 60
 export const SECONDS_PER_HOUR = 3600
@@ -128,29 +129,25 @@ function secondsToFullParts(seconds: number): Duration {
 // compact duration, e.g. 2 weeks
 export function formatCompactDurationLabel(
   total?: number | null,
-  { emptyLabel = "Not set" }: DurationFormatOptions = {},
+  { emptyLabel = "未设置" }: DurationFormatOptions = {},
 ): string {
   const seconds = toSeconds(total)
   if (seconds == null) return emptyLabel
 
-  return formatDuration(secondsToParts(seconds), { zero: false })
+  return formatDuration(secondsToParts(seconds), { zero: false, locale: zhCN })
 }
 
 // full duration, e.g. 1 year, 2 months, 3 days, 4 hours, 5 minutes, 6 seconds
 export function formatFullDurationLabel(
   total?: number | null,
-  { emptyLabel = "Not set" }: DurationFormatOptions = {},
+  { emptyLabel = "未设置" }: DurationFormatOptions = {},
 ): string {
   const seconds = toSeconds(total)
   if (seconds == null) return emptyLabel
 
   return formatDuration(secondsToFullParts(seconds), {
     zero: false,
-    delimiter: ", ",
+    delimiter: "、",
+    locale: zhCN,
   })
-}
-
-// seconds pluralization, e.g. 1 second vs 2 seconds
-export function secondsLabel(seconds: number): string {
-  return seconds === 1 ? "second" : "seconds"
 }

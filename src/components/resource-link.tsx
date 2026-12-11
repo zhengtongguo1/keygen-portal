@@ -88,8 +88,7 @@ function ResourceLinkView({
           />
         </TooltipTrigger>
         <TooltipContent className="max-w-64 bg-background-4 text-pretty text-content-muted">
-          This resource could not be loaded. It may not be accessible from this
-          environment, or you may not have permission.
+          无法加载该资源。它可能无法从此环境访问，或者您可能没有权限。
         </TooltipContent>
       </Tooltip>
     )
@@ -179,7 +178,7 @@ export interface ResourceLinkProps {
 
 export default function ResourceLink({
   linkage,
-  emptyLabel = "None",
+  emptyLabel = "无",
   buttonClassName,
   truncate,
 }: ResourceLinkProps): ReactElement {

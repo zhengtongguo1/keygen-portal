@@ -106,7 +106,7 @@ export default function WebhookEventDetails() {
   const handleDeleteWebhookEvent = () => {
     removeWebhookEvent.mutate(undefined, {
       onSuccess: async () => {
-        toast({ message: "Webhook event deleted", variant: "success" })
+        toast({ message: "Webhook 事件已删除", variant: "success" })
         await back()
       },
     })
@@ -116,20 +116,20 @@ export default function WebhookEventDetails() {
     retryWebhookEvent.mutate(undefined, {
       onSuccess: async (retriedWebhookEvent) => {
         toast({
-          message: "Webhook event queued for redelivery",
+          message: "Webhook 事件排队等待重新传递",
           variant: "success",
         })
         await navigateToResource(retriedWebhookEvent)
       },
       onError: () => {
-        toast({ message: "Failed to retry webhook event", variant: "error" })
+        toast({ message: "重试 webhook 事件失败", variant: "error" })
       },
     })
   }
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle title={`Webhook Event: ${id}`} />
+      <DocumentTitle title={`Webhook 事件：${id}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">
@@ -139,7 +139,7 @@ export default function WebhookEventDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Webhook Events
+                  Webhook 活动
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -176,7 +176,7 @@ export default function WebhookEventDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Retry
+                    重试
                   </DropdownMenuItem>
                   <Separator />
                 </Can>
@@ -188,7 +188,7 @@ export default function WebhookEventDetails() {
                     }}
                     className="pb-2 text-base text-destructive"
                   >
-                    Delete
+                    删除
                   </DropdownMenuItem>
                 </Can>
               </DropdownMenuContent>
@@ -201,7 +201,7 @@ export default function WebhookEventDetails() {
                   disabled={isLoading || retryWebhookEvent.isPending}
                   onClick={handleRetryWebhookEvent}
                 >
-                  Retry
+                  重试
                 </Button>
               </Can>
               <Can permission="webhook-event.delete">
@@ -210,7 +210,7 @@ export default function WebhookEventDetails() {
                   disabled={isLoading}
                   onClick={() => toggleOpen("delete", true)}
                 >
-                  Delete
+                  删除
                 </Button>
               </Can>
             </div>
@@ -277,11 +277,11 @@ export default function WebhookEventDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Attributes">
+                <CollapsibleCard title="属性">
                   <div className="md:grid md:grid-cols-2 md:gap-x-6 md:divide-x md:divide-dashed">
                     <div className="space-y-4 md:pr-3">
                       <Attribute.Field
-                        label="API version"
+                        label="API版本"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -296,7 +296,7 @@ export default function WebhookEventDetails() {
                     </div>
                     <div className="mt-4 space-y-4 md:mt-0 md:pl-3">
                       <Attribute.Field
-                        label="Last response code"
+                        label="最后响应代码"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -305,7 +305,7 @@ export default function WebhookEventDetails() {
                             tooltip={
                               WebhookEventAttributeDescriptions.lastResponseCode
                             }
-                            emptyLabel="None"
+                            emptyLabel="无"
                           />
                         }
                       />
@@ -313,7 +313,7 @@ export default function WebhookEventDetails() {
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Payload" contentClass="p-0">
+                <CollapsibleCard title="有效载荷" contentClass="p-0">
                   <Code
                     value={formatWebhookEventBody(
                       webhookEvent.attributes.payload,
@@ -321,38 +321,32 @@ export default function WebhookEventDetails() {
                   />
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Last response body" contentClass="p-0">
+                <CollapsibleCard title="最后响应正文" contentClass="p-0">
                   <Code
                     value={formatWebhookEventBody(
                       webhookEvent.attributes.lastResponseBody,
                     )}
-                    emptyLabel="None"
+                    emptyLabel="无"
                   />
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
-                        <ResourceLink
-                          linkage={environment}
-                          emptyLabel="Global"
-                        />
+                        <ResourceLink linkage={environment} emptyLabel="全局" />
                       }
                     />
                   </div>
                 </CollapsibleCard>
 
                 {isMobile && (
-                  <CollapsibleCard
-                    title="Other attributes"
-                    contentClass="space-y-2"
-                  >
-                    <CollapsibleMenu title="Properties" className="space-y-2">
+                  <CollapsibleCard title="其他属性" contentClass="space-y-2">
+                    <CollapsibleMenu title="属性" className="space-y-2">
                       <Attribute.Field
-                        label="Created at"
+                        label="创建于"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -363,7 +357,7 @@ export default function WebhookEventDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="Updated at"
+                        label="更新于"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -384,7 +378,7 @@ export default function WebhookEventDetails() {
                     className="w-full text-content-muted"
                   >
                     <Logs className="mt-0.5 size-4 text-content-normal" />
-                    View All Attributes
+                    查看所有属性
                   </Button>
                 )}
               </div>
@@ -405,23 +399,23 @@ export default function WebhookEventDetails() {
           <Sidebar className="w-64 shrink-0" side="right">
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
-                options={[{ value: "overview", label: "Overview", icon: Menu }]}
+                options={[{ value: "overview", label: "概述", icon: Menu }]}
               />
             </SidebarHeader>
             <SidebarContent>
               <TabsContent value="overview">
                 {webhookEvent ? (
                   <>
-                    <Property.Section title="Properties" className="p-4">
+                    <Property.Section title="属性" className="p-4">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建于"
                         type="date"
                         value={webhookEvent.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新于"
                         type="date"
                         value={webhookEvent.attributes.updated}
                       />
@@ -445,7 +439,7 @@ export default function WebhookEventDetails() {
                 className="w-full text-content-muted"
               >
                 <Logs className="mt-0.5 size-4 text-content-normal" />
-                View All Attributes
+                查看所有属性
               </Button>
             </SidebarFooter>
           </Sidebar>
@@ -454,13 +448,13 @@ export default function WebhookEventDetails() {
 
       {webhookEvent && (
         <ConfirmationModal
-          title={`Delete ${webhookEvent.attributes.event}`}
-          description="Are you sure you want to delete this webhook event? This action cannot be undone."
+          title={`删除 ${webhookEvent.attributes.event}`}
+          description="您确定要删除此 webhook 活动吗？此操作无法撤消。"
           open={open.delete}
           disabled={isLoading || removeWebhookEvent.isPending}
           onClose={() => toggleOpen("delete", false)}
           onConfirm={handleDeleteWebhookEvent}
-          label="Delete"
+          label="删除"
           variant="destructive"
         />
       )}

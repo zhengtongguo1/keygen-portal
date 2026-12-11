@@ -145,7 +145,7 @@ export default function DuplicateLicenseForm({
         values: values.entitlements,
       })
       if (!entitlementIds) {
-        throw new Error("Failed to create entitlement(s)")
+        throw new Error("无法创建权利")
       }
 
       const settledUserIds = await settleCreateUsers({
@@ -154,7 +154,7 @@ export default function DuplicateLicenseForm({
         values: values.users,
       })
       if (!settledUserIds) {
-        throw new Error("Failed to create user(s)")
+        throw new Error("创建用户失败")
       }
 
       const created = await createLicense.mutateAsync({
@@ -170,20 +170,20 @@ export default function DuplicateLicenseForm({
       const userIds = settledUserIds.filter((id) => id !== ownerId)
 
       await settleRelationships({
-        message: "License created",
+        message: "已创建许可证",
         steps: [
           ownerId && {
-            failure: "the owner could not be assigned",
+            failure: "未能分配所有者",
             run: () =>
               changeOwner.mutateAsync({ licenseId: created.id, ownerId }),
           },
           groupId && {
-            failure: "the group could not be assigned",
+            failure: "未能分配分组",
             run: () =>
               changeGroup.mutateAsync({ licenseId: created.id, groupId }),
           },
           attachEntitlementIds.length > 0 && {
-            failure: "entitlements could not be attached",
+            failure: "未能关联授权项",
             run: () =>
               attachEntitlements.mutateAsync({
                 licenseId: created.id,
@@ -191,7 +191,7 @@ export default function DuplicateLicenseForm({
               }),
           },
           userIds.length > 0 && {
-            failure: "users could not be attached",
+            failure: "未能关联用户",
             run: () =>
               attachUsers.mutateAsync({ licenseId: created.id, userIds }),
           },
@@ -222,9 +222,9 @@ export default function DuplicateLicenseForm({
         size="fullscreen"
       >
         <Forms.Layout.Sheet
-          title="Duplicating an existing license"
+          title="复制现有许可证"
           onSubmit={handleSubmit}
-          errorMessage="Failed to create license"
+          errorMessage="创建许可证失败"
           isPending={
             createLicense.isPending ||
             changeGroup.isPending ||
@@ -234,10 +234,10 @@ export default function DuplicateLicenseForm({
             createUser.isPending ||
             attachUsers.isPending
           }
-          submitLabel="Create"
+          submitLabel="创建"
           size="fullscreen"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Licenses.Form.Fields
                 schema="create"
@@ -299,7 +299,7 @@ export default function DuplicateLicenseForm({
 
           <Separator className="my-8" />
 
-          <Forms.Section.Columns title="Relationships">
+          <Forms.Section.Columns title="关联">
             <Forms.Section.Column>
               <Licenses.Form.Fields
                 schema="create"

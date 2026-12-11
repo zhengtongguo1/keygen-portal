@@ -27,7 +27,7 @@ export async function settleRelationships({
     } catch (error) {
       settled = false
       toast({
-        message: `${message}, but ${step.failure}`,
+        message: `${message}，但${step.failure}`,
         description:
           error instanceof Error ? capitalize(error.message) : undefined,
         variant: "warning",

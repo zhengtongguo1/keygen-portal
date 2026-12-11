@@ -31,7 +31,7 @@ export default function SuggestInput({
   onChange,
   options,
   placeholder,
-  emptyMessage = "No suggestions",
+  emptyMessage = "没有建议",
   disabled,
   invalid,
   autoFocus,

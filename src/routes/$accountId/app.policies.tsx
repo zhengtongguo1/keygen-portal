@@ -16,7 +16,7 @@ function validateSearch(
 }
 
 export const Route = createFileRoute("/$accountId/app/policies")({
-  head: titleHead("Policies"),
+  head: titleHead("策略"),
   component: () => <Page.App.Policies />,
   validateSearch,
   beforeLoad: ({ context }) =>

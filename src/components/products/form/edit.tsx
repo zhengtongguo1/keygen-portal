@@ -57,7 +57,7 @@ export default function EditProductForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Products.UpdateValues) => {
       await updateProduct.mutateAsync(pickDirtyValues(form, values))
-      toast({ message: "Product updated", variant: "success" })
+      toast({ message: "产品更新", variant: "success" })
     },
     [form, updateProduct],
   )
@@ -70,14 +70,14 @@ export default function EditProductForm({
         size={keygen.config.isCE ? "fullscreen" : "default"}
       >
         <Forms.Layout.Sheet
-          title="Editing an existing product"
+          title="编辑现有产品"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update product"
+          errorMessage="更新产品失败"
           isPending={updateProduct.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
           size={keygen.config.isCE ? "fullscreen" : "default"}
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Products.Form.Fields
                 schema="edit"

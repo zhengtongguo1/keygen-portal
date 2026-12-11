@@ -19,12 +19,10 @@ export default function RequestLogsUpgrade({
 }) {
   const { isCloud } = useCloud()
 
-  const title = isCloud
-    ? "Request logs is an Ent offering"
-    : "Request logs is an EE offering"
+  const title = isCloud ? "请求日志是 Ent 提供的产品" : "请求日志是 EE 产品"
   const description = isCloud
-    ? "Inspect and audit every API request across your account. Upgrade to an Ent tier to unlock request logs."
-    : "Inspect and audit every API request across your account. Upgrade to Keygen EE to unlock request logs."
+    ? "检查并审核您账户中的每个 API 请求。升级到 Ent 层以解锁请求日志。"
+    : "检查并审核您账户中的每个 API 请求。升级到 Keygen EE 以解锁请求日志。"
 
   return (
     <LockedOverlay
@@ -35,7 +33,7 @@ export default function RequestLogsUpgrade({
       action={
         <Button size="sm" asChild>
           <a href={PRICING_URL} target="_blank" rel="noreferrer">
-            View Pricing
+            查看定价
           </a>
         </Button>
       }

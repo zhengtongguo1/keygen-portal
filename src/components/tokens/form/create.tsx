@@ -73,7 +73,7 @@ export default function CreateTokenForm({
   const handleSubmit = async (values: Schemas.Tokens.CreateValues) => {
     const token = await createToken.mutateAsync(values)
 
-    toast({ message: "Token created", variant: "success" })
+    toast({ message: "代币已创建", variant: "success" })
     form.reset(defaultValues)
     setSecret(token.attributes.token ?? null)
   }
@@ -85,19 +85,22 @@ export default function CreateTokenForm({
           <Forms.Layout.Wizard
             onSubmit={handleSubmit}
             isPending={createToken.isPending}
-            submitLabel="Create Token"
+            submitLabel="创建令牌"
             description={
-              <BadgeGroup prefix="Creating a new" suffix="token">
+              <BadgeGroup prefix="正在新建" suffix="令牌">
                 <BadgeGroupItem>
                   {BEARER_KIND_BADGE_ICONS[bearerKind]}
                   {TokenBearerKindLabels[bearerKind]}
                 </BadgeGroupItem>
               </BadgeGroup>
             }
-            errorMessage="Failed to create token"
+            errorMessage="创建令牌失败"
           >
             {fixedBearerKind == null && (
-              <Forms.Section.Step crumb="Bearer type" fields={["bearerKind"]}>
+              <Forms.Section.Step
+                crumb="令牌持有者类型"
+                fields={["bearerKind"]}
+              >
                 <Tokens.Form.Fields include={["bearerKind"]} />
               </Forms.Section.Step>
             )}
@@ -112,7 +115,7 @@ export default function CreateTokenForm({
                 />
               </Forms.Field.Title>
 
-              <Forms.Section.Card title="Attributes">
+              <Forms.Section.Card title="属性">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Tokens.Form.Fields
@@ -136,11 +139,8 @@ export default function CreateTokenForm({
               </Forms.Section.Card>
             </Forms.Section.Step>
 
-            <Forms.Section.Step
-              crumb="Token permissions"
-              fields={["permissions"]}
-            >
-              <Forms.Section.Card title="Token permissions">
+            <Forms.Section.Step crumb="令牌权限" fields={["permissions"]}>
+              <Forms.Section.Card title="令牌权限">
                 {keygen.config.isCE ? (
                   <Permissions.Upgrade />
                 ) : (

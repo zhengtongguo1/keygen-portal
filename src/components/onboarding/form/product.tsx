@@ -48,7 +48,7 @@ export default function ProductOnboardingForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Products.CreateValues) => {
       await createProduct.mutateAsync(values)
-      toast({ message: "Product created", variant: "success" })
+      toast({ message: "产品已创建", variant: "success" })
       fathom.track("onboarding: product completed")
     },
     [createProduct],
@@ -60,26 +60,17 @@ export default function ProductOnboardingForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createProduct.isPending}
-          description="Creating a new product"
-          errorMessage="Failed to create product"
-          submitLabel="Create product"
+          description="创建新产品"
+          errorMessage="创建产品失败"
+          submitLabel="创建产品"
         >
-          <Forms.Section.Step
-            crumb="Create a product"
-            fields={["name", "code"]}
-          >
+          <Forms.Section.Step crumb="新建产品" fields={["name", "code"]}>
             <div className="flex flex-col gap-4 p-6">
               <Notice className="max-w-3xl">
-                <Notice.Title>
-                  Products represent the items you sell, license, and
-                  distribute.
-                </Notice.Title>
+                <Notice.Title>产品代表您销售、许可和分发的物品。</Notice.Title>
                 <Notice.Description>
-                  The product resource is used to segment policies and licenses,
-                  in the case where you sell multiple products. This allows you
-                  to keep licenses and policies between multiple products
-                  organized. If you don't sell more than 1 product, this will be
-                  a one-time step.
+                  如果您销售多种产品，产品资源用于对策略和许可证进行分段。这使您可以组织多个产品之间的许可证和策略。如果您销售的产品不超过
+                  1 种，这将是一次性步骤。
                 </Notice.Description>
               </Notice>
 

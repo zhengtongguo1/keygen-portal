@@ -23,7 +23,7 @@ function validateSearch(
 }
 
 export const Route = createFileRoute("/$accountId/app/team")({
-  head: titleHead("Team"),
+  head: titleHead("团队"),
   component: () => <Page.App.Teams />,
   validateSearch,
   beforeLoad: ({ context }) =>

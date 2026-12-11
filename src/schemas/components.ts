@@ -5,16 +5,16 @@ import { CombineFormValues } from "@/types/forms"
 import { MetadataPairsSchema } from "@/schemas/metadata"
 
 const BaseShape = z.object({
-  name: z.string().trim().min(1, "Name is required"),
+  name: z.string().trim().min(1, "名称为必填项"),
   metadata: MetadataPairsSchema.optional(),
 })
 
 const FingerprintShape = z.object({
-  fingerprint: z.string().trim().min(1, "Fingerprint is required"),
+  fingerprint: z.string().trim().min(1, "需要指纹"),
 })
 
 const MachineRelationshipShape = z.object({
-  machineId: z.string().min(1, "Machine is required"),
+  machineId: z.string().min(1, "需要设备"),
 })
 
 const CreateShape = BaseShape.merge(FingerprintShape).merge(

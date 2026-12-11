@@ -86,7 +86,7 @@ export default function DuplicatePolicyForm({
         values: values.entitlements,
       })
       if (!createdEntitlementIds) {
-        throw new Error("Failed to create entitlement(s)")
+        throw new Error("无法创建权利")
       }
 
       const created = await createPolicy.mutateAsync({
@@ -100,7 +100,7 @@ export default function DuplicatePolicyForm({
           entitlementIds: createdEntitlementIds,
         })
 
-      toast({ message: "Policy created", variant: "success" })
+      toast({ message: "策略已创建", variant: "success" })
       await navigateToResource(created)
     },
     [
@@ -123,9 +123,7 @@ export default function DuplicatePolicyForm({
 
   if (policyError || !policy) {
     return (
-      <p className="text-center text-sm text-destructive">
-        Failed to load policy.
-      </p>
+      <p className="text-center text-sm text-destructive">加载策略失败。</p>
     )
   }
 
@@ -141,23 +139,21 @@ export default function DuplicatePolicyForm({
             <Loading.Dots />
           </div>
         ) : policyError || !policy ? (
-          <p className="text-center text-sm text-destructive">
-            Failed to load policy.
-          </p>
+          <p className="text-center text-sm text-destructive">加载策略失败。</p>
         ) : (
           <Forms.Layout.Sheet
-            title="Duplicating an existing policy"
+            title="复制现有策略"
             onSubmit={handleSubmit}
-            errorMessage="Failed to create policy"
+            errorMessage="创建策略失败"
             isPending={
               createPolicy.isPending ||
               createEntitlement.isPending ||
               attachEntitlements.isPending
             }
-            submitLabel="Create"
+            submitLabel="创建"
             size="fullscreen"
           >
-            <Forms.Section.Columns title="Attributes">
+            <Forms.Section.Columns title="属性">
               <Forms.Section.Column>
                 <Policies.Form.Fields
                   schema="create"
@@ -242,7 +238,7 @@ export default function DuplicatePolicyForm({
             <Separator className="my-8" />
 
             <CollapsibleCard
-              title="Offline configuration"
+              title="离线配置"
               defaultOpen={false}
               containerClass="w-full"
             >
@@ -254,14 +250,10 @@ export default function DuplicatePolicyForm({
                 />
                 <Notice variant="warning">
                   <Notice.Title>
-                    Setting a cryptographic scheme on this policy will
-                    cryptographically sign its license keys.
+                    在此策略上设置加密方案将以加密方式签署其许可证密钥。
                   </Notice.Title>
                   <Notice.Description>
-                    This will make the data embedded in each key immutable. For
-                    most use cases, checking out a license file is recommended
-                    instead. License files do not require a cryptographic
-                    scheme. Avoid combining signed keys with license files.
+                    这将使嵌入在每个密钥中的数据不可变。对于大多数用例，建议检查许可证文件。许可证文件不需要加密方案。避免将签名密钥与许可证文件结合起来。
                   </Notice.Description>
                 </Notice>
               </div>

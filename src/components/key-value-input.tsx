@@ -41,9 +41,9 @@ export default function KeyValueInput<
   TFormValues extends Record<string, unknown>,
 >({
   name,
-  addLabel = "New Key/Value Pair",
-  keyPlaceholder = "Key",
-  valuePlaceholder = "Value",
+  addLabel = "新的键/值对",
+  keyPlaceholder = "键名",
+  valuePlaceholder = "价值",
   disabled,
   autoFocus,
   className,
@@ -208,7 +208,7 @@ export default function KeyValueInput<
                   </Select>
                 ) : type === "json" ? (
                   <Textarea
-                    placeholder='e.g. { "nested": true }'
+                    placeholder={'例如 {"nested": true}'}
                     value={value}
                     onChange={(e) => updateRow(id, { value: e.target.value })}
                     disabled={disabled}

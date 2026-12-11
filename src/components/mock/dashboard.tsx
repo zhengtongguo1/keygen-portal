@@ -97,9 +97,9 @@ export default function Dashboard({ className }: { className?: string }) {
 
   const [metrics, setMetrics] = useState<MetricState[]>(() => [
     { label: "ALUs", value: 16, spark: walk(24, 12, 4), color: GREEN },
-    { label: "Users", value: 5, spark: walk(24, 6, 2), color: PINK },
-    { label: "Licenses", value: 14, spark: walk(24, 12, 3), color: PINK },
-    { label: "Machines", value: 8, spark: walk(24, 8, 2), color: PINK },
+    { label: "用户", value: 5, spark: walk(24, 6, 2), color: PINK },
+    { label: "许可证", value: 14, spark: walk(24, 12, 3), color: PINK },
+    { label: "设备", value: 8, spark: walk(24, 8, 2), color: PINK },
   ])
   const [requests, setRequests] = useState<Bar[]>(() => makeBars(60))
   const [validations, setValidations] = useState<Bar[]>(() => makeBars(60))
@@ -157,8 +157,8 @@ export default function Dashboard({ className }: { className?: string }) {
   }, [reduced])
 
   const activity = [
-    { title: "Requests", bars: requests },
-    { title: "Validations", bars: validations },
+    { title: "请求", bars: requests, tip: AMBER },
+    { title: "验证", bars: validations, tip: VIOLET },
   ]
 
   return (
@@ -183,7 +183,7 @@ export default function Dashboard({ className }: { className?: string }) {
 
       <div className="min-w-0 flex-1 space-y-5 p-5">
         <h3 className="font-owners-wide text-sm font-medium text-content-loud">
-          Metrics
+          统计指标
         </h3>
 
         <div className="grid grid-cols-4 gap-3">
@@ -205,14 +205,14 @@ export default function Dashboard({ className }: { className?: string }) {
         </div>
 
         <div>
-          <SectionHeader title="Heatmaps" range="Next 1 year" />
+          <SectionHeader title="热图" range="未来一年" />
           <div className="rounded-lg border p-4">
             <div className="mb-3 flex items-center justify-between">
               <span className="text-xs font-medium text-content-muted">
-                License expirations
+                许可证到期
               </span>
               <span className="text-[11px] text-content-subdued">
-                View all ›
+                查看全部 ›
               </span>
             </div>
             <div
@@ -246,40 +246,35 @@ export default function Dashboard({ className }: { className?: string }) {
         </div>
 
         <div>
-          <SectionHeader title="Activity" range="Last 90 days" />
+          <SectionHeader title="活动" range="最近 90 天" />
           <div className="grid grid-cols-2 gap-3">
-            {activity.map(({ title, bars }) => (
+            {activity.map(({ title, bars, tip }) => (
               <div key={title} className="rounded-lg border p-4">
                 <div className="mb-3 text-xs font-medium text-content-muted">
                   {title}
                 </div>
-                <Bars
-                  bars={bars}
-                  tip={title === "Validations" ? VIOLET : AMBER}
-                />
+                <Bars bars={bars} tip={tip} />
               </div>
             ))}
           </div>
         </div>
 
         <div>
-          <SectionHeader title="Events" range="Last 30 days" />
+          <SectionHeader title="事件" range="最近 30 天" />
           <div className="mb-3 flex gap-1 text-xs">
-            {["Licenses", "Machines", "Processes", "Releases", "Users"].map(
-              (tab, i) => (
-                <span
-                  key={tab}
-                  className={cn(
-                    "rounded-md px-2.5 py-1",
-                    i === 0
-                      ? "bg-background-3 text-content-loud"
-                      : "text-content-subdued",
-                  )}
-                >
-                  {tab}
-                </span>
-              ),
-            )}
+            {["许可证", "设备", "进程", "发布版本", "用户"].map((tab, i) => (
+              <span
+                key={tab}
+                className={cn(
+                  "rounded-md px-2.5 py-1",
+                  i === 0
+                    ? "bg-background-3 text-content-loud"
+                    : "text-content-subdued",
+                )}
+              >
+                {tab}
+              </span>
+            ))}
           </div>
           <div className="grid grid-cols-3 gap-3">
             {events.map((ev) => (
@@ -301,7 +296,7 @@ export default function Dashboard({ className }: { className?: string }) {
                     />
                   ) : (
                     <span className="text-[11px] text-content-disabled">
-                      No analytics data for this range.
+                      没有该范围的分析数据。
                     </span>
                   )}
                 </div>

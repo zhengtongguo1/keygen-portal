@@ -64,11 +64,11 @@ export default function InviteOnboardingForm({
       })
 
       if (!invited) {
-        throw new Error("Failed to invite teammate(s)")
+        throw new Error("邀请团队成员失败")
       }
 
       toast({
-        message: invited.length === 1 ? "Invite sent" : "Invites sent",
+        message: invited.length === 1 ? "邀请已发送" : "已发送邀请",
         variant: "success",
       })
       fathom.track("onboarding: invite completed")
@@ -82,22 +82,16 @@ export default function InviteOnboardingForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createUser.isPending || resetPassword.isPending}
-          description="Inviting teammates"
-          errorMessage="Failed to invite teammate(s)"
-          submitLabel="Submit"
+          description="邀请团队成员"
+          errorMessage="邀请团队成员失败"
+          submitLabel="提交"
         >
-          <Forms.Section.Step crumb="Invite teammates" fields={["invites"]}>
+          <Forms.Section.Step crumb="邀请团队成员" fields={["invites"]}>
             <div className="flex flex-col gap-4 p-6">
               <Notice className="max-w-3xl">
-                <Notice.Title>
-                  Teammates get their own login credentials and permissions.
-                </Notice.Title>
+                <Notice.Title>团队成员获得自己的登录凭据和权限。</Notice.Title>
                 <Notice.Description>
-                  Having separate internal users can be helpful for managing
-                  your products, policies, and licenses without giving them full
-                  administrative access. Invited teammates will receive an email
-                  to set their password. You can also do this later from the
-                  Team page.
+                  拥有单独的内部用户有助于管理您的产品、策略和许可证，而无需授予他们完全的管理访问权限。受邀的团队成员将收到一封电子邮件以设置密码。您也可以稍后从“团队”页面执行此操作。
                 </Notice.Description>
               </Notice>
 

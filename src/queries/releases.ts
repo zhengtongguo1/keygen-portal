@@ -20,7 +20,7 @@ export function useGetRelease(releaseId: string) {
       const response = await keygen.releases.get({ id: releaseId })
 
       if (!response.data) {
-        throw new Error("Release not found")
+        throw new Error("未找到发布版本")
       }
 
       return response.data

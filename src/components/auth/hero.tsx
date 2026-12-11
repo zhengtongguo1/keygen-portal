@@ -21,23 +21,22 @@ interface HeroContent {
 const CONTENT: Record<HeroVariant, HeroContent> = {
   login: {
     headline: (user) => {
-      const greeting =
-        new Date().getHours() < 9 ? "Good morning" : "Welcome back"
+      const greeting = new Date().getHours() < 9 ? "早上好" : "欢迎回来"
 
-      return user ? `${greeting}, ${user.firstName}` : greeting
+      return user ? `${greeting}，${user.firstName}` : greeting
     },
-    subtitle: "Let's get back to licensing with Keygen.",
+    subtitle: "登录 Keygen，继续管理您的许可证。",
   },
   register: {
-    headline: "Ship licensing today",
-    subtitle: "Join the teams building fast, flexible licensing with Keygen.",
+    headline: "开始为您的软件提供许可",
+    subtitle: "使用 Keygen，快速搭建灵活的软件许可管理流程。",
     testimonials: true,
   },
   reset: {
-    headline: "Let's get you back in",
+    headline: "重新访问您的账户",
     subtitle: keygen.config.supportEmail ? (
       <span>
-        Still having issues? Reach out to{" "}
+        还有问题吗？联系{" "}
         <Button
           size="link"
           variant="link"

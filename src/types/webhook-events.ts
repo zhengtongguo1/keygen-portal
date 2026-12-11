@@ -49,34 +49,33 @@ export type WebhookEventListResponse = APIResponse<WebhookEvent[]>
 export const WebhookEventAttributeDescriptions: Readonly<
   Record<keyof Writable<WebhookEventAttributes>, string>
 > = {
-  endpoint: "The endpoint that the event will be sent to.",
-  payload: "The event payload in serialized JSON format.",
-  event: "The event type.",
-  status: "The current status of the event.",
-  apiVersion:
-    "The API version that the webhook event payload is formatted for.",
+  endpoint: "事件将发送到的端点。",
+  payload: "序列化 JSON 格式的事件负载。",
+  event: "事件类型。",
+  status: "事件的当前状态。",
+  apiVersion: "webhook 事件负载格式化的 API 版本。",
   lastResponseCode:
-    "The last HTTP response code that your webhook endpoint sent in response to the webhook.",
+    "您的 webhook 端点响应 webhook 发送的最后一个 HTTP 响应代码。",
   lastResponseBody:
-    "The last HTTP response body that your webhook endpoint sent in response to the webhook.",
+    "您的 webhook 端点响应 webhook 发送的最后一个 HTTP 响应正文。",
 } as const
 
 export const WebhookEventStatusDescriptions: Readonly<
   Record<WebhookEventStatus, string>
 > = {
-  [WebhookEventStatus.Delivering]: "The event is currently being delivered.",
-  [WebhookEventStatus.Delivered]: "The event has been successfully delivered.",
-  [WebhookEventStatus.Failing]: "The event is failing to be delivered.",
-  [WebhookEventStatus.Failed]: "The event has failed to be delivered.",
+  [WebhookEventStatus.Delivering]: "目前该活动正在交付中。",
+  [WebhookEventStatus.Delivered]: "活动已成功举办。",
+  [WebhookEventStatus.Failing]: "事件无法交付。",
+  [WebhookEventStatus.Failed]: "事件未能交付。",
 } as const
 
 export const WebhookEventStatusLabels: Readonly<
   Record<WebhookEventStatus, string>
 > = {
-  [WebhookEventStatus.Delivering]: "Delivering",
-  [WebhookEventStatus.Delivered]: "Delivered",
-  [WebhookEventStatus.Failing]: "Failing",
-  [WebhookEventStatus.Failed]: "Failed",
+  [WebhookEventStatus.Delivering]: "交付",
+  [WebhookEventStatus.Delivered]: "已交付",
+  [WebhookEventStatus.Failing]: "失败",
+  [WebhookEventStatus.Failed]: "失败",
 } as const
 
 export const WebhookEventStatusVariants: Readonly<

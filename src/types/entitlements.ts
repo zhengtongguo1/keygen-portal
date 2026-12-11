@@ -41,10 +41,9 @@ export type EntitlementListResponse = APIResponse<Entitlement[]>
 export const EntitlementAttributeDescriptions: Readonly<
   Record<keyof Writable<EntitlementAttributes>, string>
 > = {
-  name: "A human-readable name for the entitlement.",
-  code: "This can be used to lookup the entitlement by a human-readable identifier.",
-  metadata:
-    "Store arbitrary key/value data on the entitlement for book keeping purposes, supplemental entitlement data, etc.",
+  name: "便于识别的授权项名称。",
+  code: "这可用于通过便于识别的标识符来查找权利。",
+  metadata: "在权利上存储任意键/值数据以用于记录用途、补充权利数据等。",
 } as const
 
 export const EntitlementFormFieldDescriptions: typeof EntitlementAttributeDescriptions =

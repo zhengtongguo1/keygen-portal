@@ -50,7 +50,7 @@ export default function AccountForm() {
             className="my-3 w-full space-y-7"
           >
             <Forms.Section.Header variant="auth">
-              Sign in to your account
+              登录您的账户
             </Forms.Section.Header>
 
             <Fields include={["slug"]} autoFocus="slug" />
@@ -64,16 +64,14 @@ export default function AccountForm() {
               {isSubmitting ? (
                 <Loading.Dots className="bg-background" />
               ) : (
-                "Continue"
+                "继续"
               )}
             </Button>
           </form>
 
           {!keygen.config.hasFixedAccount && (
             <div className="space-x-2 rounded border border-content-subdued p-2 text-center text-sm select-none">
-              <span className="text-content-subdued">
-                Don't have an account?
-              </span>
+              <span className="text-content-subdued">没有账户？</span>
               <Button
                 asChild
                 variant="link"
@@ -84,7 +82,7 @@ export default function AccountForm() {
                   to="/auth/register"
                   className="underline-slide py-0.5 font-bold"
                 >
-                  Create one
+                  创建账户
                 </Link>
               </Button>
             </div>

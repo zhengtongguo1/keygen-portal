@@ -43,7 +43,7 @@ export default function EditProcessForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Processes.UpdateValues) => {
       await updateProcess.mutateAsync(pickDirtyValues(form, values))
-      toast({ message: "Process updated", variant: "success" })
+      toast({ message: "流程已更新", variant: "success" })
     },
     [form, updateProcess],
   )
@@ -52,11 +52,11 @@ export default function EditProcessForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing process"
+          title="编辑现有流程"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update process"
+          errorMessage="更新流程失败"
           isPending={updateProcess.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
         >
           <Processes.Form.Fields
             schema="edit"

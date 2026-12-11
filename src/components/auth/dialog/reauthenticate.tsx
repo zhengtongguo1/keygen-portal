@@ -67,7 +67,7 @@ export default function ReauthenticateDialog({
             {description}
           </DialogDescription>
           <DialogTitle className="text-sm font-medium">
-            {title || "Sign in again to continue"}
+            {title || "重新登录以继续"}
           </DialogTitle>
         </DialogHeader>
         <ReauthenticateForm
@@ -84,7 +84,7 @@ export default function ReauthenticateDialog({
 function ReauthenticateForm({
   environment,
   notice,
-  submitLabel = "Sign in",
+  submitLabel = "登录",
   onAuthenticated,
 }: {
   environment?: string | null
@@ -135,7 +135,7 @@ function ReauthenticateForm({
           case AuthErrorCode.PasswordInvalid:
             form.setError("password", {
               type: "manual",
-              message: "Invalid password. Please try again.",
+              message: "密码无效。请再试一次。",
             })
             form.setValue("otp", "")
             break
@@ -145,8 +145,8 @@ function ReauthenticateForm({
                 type: "manual",
                 message:
                   otpMethod === OtpMethod.BackupCode
-                    ? "Enter a backup code."
-                    : "Enter the 6-digit code.",
+                    ? "输入备份代码。"
+                    : "输入 6 位数代码。",
               })
             }
             setOtpRequired(true)
@@ -175,7 +175,7 @@ function ReauthenticateForm({
     } catch (error) {
       console.error(error)
       toast({
-        message: "Service is unavailable. Please try again later.",
+        message: "服务不可用。请稍后重试。",
         variant: "error",
       })
     }
@@ -193,7 +193,7 @@ function ReauthenticateForm({
         error?.code === AuthErrorCode.SsoRequired ? error.links?.redirect : null
 
       if (!redirectUrl) {
-        toast({ message: "Single sign-on is unavailable.", variant: "error" })
+        toast({ message: "单点登录不可用。", variant: "error" })
         setRedirecting(false)
         return
       }
@@ -211,7 +211,7 @@ function ReauthenticateForm({
     } catch (error) {
       console.error(error)
       toast({
-        message: "Service is unavailable. Please try again later.",
+        message: "服务不可用。请稍后重试。",
         variant: "error",
       })
       setRedirecting(false)
@@ -247,15 +247,14 @@ function ReauthenticateForm({
               <Notice variant="destructive">
                 <p>
                   {ssoUnavailable
-                    ? "Single sign-on is unavailable."
-                    : "Service is unavailable. Please try again later."}
+                    ? "单点登录不可用。"
+                    : "服务不可用。请稍后重试。"}
                 </p>
               </Notice>
             ) : ssoRequired ? (
               <Notice>
-                <strong>Your organization requires single sign-on.</strong> You
-                will be redirected to your organization's identity provider for
-                authentication.
+                <strong>您的组织需要单点登录。</strong>{" "}
+                您将被重定向到您组织的身份提供商进行身份验证。
               </Notice>
             ) : (
               <>
@@ -265,8 +264,8 @@ function ReauthenticateForm({
                   <div className="flex flex-col gap-2">
                     <p className="text-sm text-content-muted">
                       {otpMethod === OtpMethod.BackupCode
-                        ? "Enter one of your saved backup codes to sign in."
-                        : "Check your 2FA app and enter the code to sign in."}
+                        ? "输入您保存的备份代码之一以登录。"
+                        : "请输入双重身份验证应用中显示的验证码。"}
                     </p>
                     <Auth.Form.Fields
                       include={[
@@ -306,7 +305,7 @@ function ReauthenticateForm({
               {pending ? (
                 <Loading.Dots className="bg-background" />
               ) : (
-                "Continue to IdP"
+                "继续使用 IdP"
               )}
             </Button>
           ) : (

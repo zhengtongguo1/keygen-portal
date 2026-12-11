@@ -47,7 +47,7 @@ export default function EditEntitlementForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Entitlements.UpdateValues) => {
       await updateEntitlement.mutateAsync(pickDirtyValues(form, values))
-      toast({ message: "Entitlement updated", variant: "success" })
+      toast({ message: "权利已更新", variant: "success" })
     },
     [form, updateEntitlement],
   )
@@ -56,13 +56,13 @@ export default function EditEntitlementForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing entitlement"
+          title="编辑现有权利"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update entitlement"
+          errorMessage="更新权限失败"
           isPending={updateEntitlement.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Entitlements.Form.Fields
                 schema="edit"

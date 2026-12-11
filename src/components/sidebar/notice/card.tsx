@@ -33,7 +33,7 @@ export default function SidebarNoticeCard({
   title,
   description,
   onDismiss,
-  dismissLabel = "Dismiss",
+  dismissLabel = "关闭",
   delay,
   children,
 }: SidebarNoticeCardProps) {

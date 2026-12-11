@@ -3,7 +3,7 @@ import * as Auth from "@/components/auth"
 import { titleHead } from "@/lib/document-title"
 
 export const Route = createFileRoute("/$accountId/auth/login")({
-  head: titleHead("Sign in"),
+  head: titleHead("登录"),
   validateSearch: (search: Record<string, unknown>): { email?: string } => ({
     email: typeof search.email === "string" ? search.email : undefined,
   }),

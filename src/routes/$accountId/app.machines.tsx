@@ -32,7 +32,7 @@ function validateSearch(
 }
 
 export const Route = createFileRoute("/$accountId/app/machines")({
-  head: titleHead("Machines"),
+  head: titleHead("设备"),
   component: () => <Page.App.Machines />,
   validateSearch,
   beforeLoad: ({ context }) =>

@@ -39,14 +39,14 @@ export default function EntitlementsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Entitlements">
+      <PageHeader title="授权项">
         <Can permission="entitlement.create">
           <Button
             size="sm"
             disabled={entitlementsLoading}
             onClick={() => setOpen(true)}
           >
-            New Entitlement
+            新权利
           </Button>
         </Can>
         <Entitlements.Form.Create open={open} onOpenChange={setOpen} />

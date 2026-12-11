@@ -39,14 +39,14 @@ export default function ProductsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Products">
+      <PageHeader title="产品">
         <Can permission="product.create">
           <Button
             size="sm"
             disabled={productsLoading}
             onClick={() => setOpen(true)}
           >
-            New Product
+            新产品
           </Button>
         </Can>
         <Products.Form.Create open={open} onOpenChange={setOpen} />

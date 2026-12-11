@@ -77,7 +77,7 @@ export default function EditPolicyForm({
         values: values.entitlements,
       })
       if (!createdEntitlementIds) {
-        throw new Error("Failed to create entitlement(s)")
+        throw new Error("无法创建权利")
       }
 
       const attachEntitlementIds = createdEntitlementIds.filter(
@@ -99,7 +99,7 @@ export default function EditPolicyForm({
         })
 
       await updatePolicy.mutateAsync(changes)
-      toast({ message: "Policy updated", variant: "success" })
+      toast({ message: "策略已更新", variant: "success" })
     },
     [
       form,
@@ -120,19 +120,19 @@ export default function EditPolicyForm({
         size="fullscreen"
       >
         <Forms.Layout.Sheet
-          title="Editing an existing policy"
+          title="编辑现有策略"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update policy"
+          errorMessage="更新策略失败"
           isPending={
             updatePolicy.isPending ||
             attachEntitlements.isPending ||
             detachEntitlements.isPending ||
             createEntitlement.isPending
           }
-          submitLabel="Update"
+          submitLabel="更新"
           size="fullscreen"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Policies.Form.Fields
                 schema="edit"

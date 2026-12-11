@@ -434,7 +434,7 @@ export default function Menu({ open, onOpenChange }: MenuProps): ReactElement {
           {canGoBack && (
             <button
               type="button"
-              aria-label="Back"
+              aria-label="返回"
               onClick={() => transitionTo({ kind: "home" }, -1)}
               className="inline-flex w-12 shrink-0 cursor-pointer items-center justify-center text-muted-foreground transition-colors outline-none hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
@@ -478,7 +478,7 @@ export default function Menu({ open, onOpenChange }: MenuProps): ReactElement {
           </div>
           <button
             type="button"
-            aria-label="Close command menu"
+            aria-label="关闭命令菜单"
             onClick={close}
             className="inline-flex w-12 shrink-0 cursor-pointer items-center justify-center text-muted-foreground transition-colors outline-none hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
@@ -500,14 +500,14 @@ export default function Menu({ open, onOpenChange }: MenuProps): ReactElement {
               focusChipInput()
             }}
           >
-            Search by entering an attribute.
+            通过输入属性进行搜索。
           </Chip.Tip>
         )}
 
         {screen.kind === "find" && !activeFindResource && (
           <Chip.Tip fields={[]}>
             <p>
-              Enter a{" "}
+              输入一个{" "}
               <button
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
@@ -523,7 +523,7 @@ export default function Menu({ open, onOpenChange }: MenuProps): ReactElement {
               >
                 type:
               </button>{" "}
-              or select an option below.
+              或选择下面的一个选项。
             </p>
           </Chip.Tip>
         )}
@@ -627,12 +627,12 @@ function placeholderFor(screen: Screen): string {
   switch (screen.kind) {
     case "home":
     case "command":
-      return "Type a command..."
+      return "输入命令…"
     case "find":
-      return "Search for a resource..."
+      return "搜索资源…"
     case "filter":
-      return "Filter presets..."
+      return "搜索预设筛选条件…"
     case "new":
-      return "New..."
+      return "新建…"
   }
 }

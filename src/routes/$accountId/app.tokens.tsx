@@ -39,7 +39,7 @@ function validateSearch(
 }
 
 export const Route = createFileRoute("/$accountId/app/tokens")({
-  head: titleHead("Tokens"),
+  head: titleHead("令牌"),
   component: () => <Page.App.Tokens />,
   validateSearch,
   beforeLoad: ({ context }) =>

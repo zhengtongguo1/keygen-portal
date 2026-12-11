@@ -82,9 +82,9 @@ export default function Learn() {
     Date.now() - new Date(currentUser.attributes.created).getTime() <
       NEW_USER_WINDOW_MS
 
-  const greeting = isNewUser ? "Welcome to Keygen Portal" : "Welcome back"
+  const greeting = isNewUser ? "欢迎使用 Keygen Portal" : "欢迎回来"
   const firstName = currentUser?.attributes.firstName
-  const headline = firstName ? `${greeting}, ${firstName}` : greeting
+  const headline = firstName ? `${greeting}，${firstName}` : greeting
 
   const [openDialog, setOpenDialog] = useState<OnboardingStep | null>(null)
 
@@ -259,7 +259,7 @@ export default function Learn() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Learn" />
+      <PageHeader title="学习指南" />
 
       <ScrollArea className="min-h-0 flex-1 overflow-y-auto">
         <div className="flex flex-col gap-8 p-8">
@@ -272,12 +272,11 @@ export default function Learn() {
           <div className="flex flex-col gap-2">
             <div className="pb-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Quickstart
+                快速入门
               </h2>
               <p className="text-sm text-content-normal">
-                Get started with Keygen immediately by inviting teammates,
-                configuring an environment, and learning how to create a
-                product, a basic policy, and your first license.
+                通过邀请团队成员、配置环境并学习如何创建产品、基本策略和您的第一个许可证，立即开始使用
+                Keygen。
               </p>
             </div>
             <Carousel
@@ -286,10 +285,10 @@ export default function Learn() {
               }
             >
               <OnboardingCard
-                title="Invite teammates"
-                description="Teammates get their own login credentials and permissions, and can help manage your products, policies, and licenses."
+                title="邀请团队成员"
+                description="团队成员获得自己的登录凭据和权限，并可以帮助管理您的产品、策略和许可证。"
                 state={stepState("invite")}
-                actionLabel="Invite Teammates"
+                actionLabel="邀请团队成员"
                 disabledTooltip={permissionTooltip("invite")}
                 onAction={() => openStep("invite")}
                 onSkip={() => skipStep("invite")}
@@ -298,10 +297,10 @@ export default function Learn() {
 
               {isEE && (
                 <OnboardingCard
-                  title="Create an environment"
-                  description="Use environments to separate your production data from your integration and testing data."
+                  title="创造环境"
+                  description="使用环境将生产数据与集成和测试数据分开。"
                   state={stepState("environment")}
-                  actionLabel="New Environment"
+                  actionLabel="新建环境"
                   disabledTooltip={permissionTooltip("environment")}
                   onAction={() => openStep("environment")}
                   onSkip={() => skipStep("environment")}
@@ -310,37 +309,37 @@ export default function Learn() {
               )}
 
               <OnboardingCard
-                title="Create a product"
-                description="Products represent the items you sell, license, and distribute."
+                title="创建产品"
+                description="产品代表您销售、许可和分发的物品。"
                 state={stepState("product")}
-                actionLabel="New Product"
+                actionLabel="新建产品"
                 disabledTooltip={permissionTooltip("product")}
                 onAction={() => openStep("product")}
               />
 
               <OnboardingCard
-                title="Create a policy"
-                description="Policies define behavior for the different license types that your product offers."
+                title="创建策略"
+                description="策略定义您的产品提供的不同许可证类型的行为。"
                 state={stepState("policy")}
-                actionLabel="New Policy"
+                actionLabel="新建策略"
                 disabledTooltip={permissionTooltip("policy")}
                 onAction={() => openStep("policy")}
               />
 
               <OnboardingCard
-                title="Create a license"
-                description="Licenses implement policies and grant access to your product."
+                title="创建许可证"
+                description="许可证实施策略并授予对您的产品的访问权限。"
                 state={stepState("license")}
-                actionLabel="New License"
+                actionLabel="新建许可证"
                 disabledTooltip={permissionTooltip("license")}
                 onAction={() => openStep("license")}
               />
 
               <OnboardingCard
-                title="Validate your license"
-                description="Validate your license key with a live API call, and view the new license's attributes and configuration."
+                title="验证您的许可证"
+                description="通过实时 API 调用验证您的许可证密钥，并查看新许可证的属性和配置。"
                 state={stepState("validate")}
-                actionLabel="Validate License"
+                actionLabel="验证许可证"
                 onAction={() => {
                   validationListener.arm()
                   openStep("validate")
@@ -355,19 +354,17 @@ export default function Learn() {
           </div>
 
           <Notice className="max-w-xl">
-            <Notice.Title>Want to skip the tutorial?</Notice.Title>
+            <Notice.Title>想跳过教程吗？</Notice.Title>
             <Notice.Description>
               <span className="mt-1 block">
-                Create your product, a more customized policy with specific
-                license rules, or create a license with custom usage limits and
-                advanced configuration.
+                创建您的产品、具有特定许可证规则的更加自定义的策略，或创建具有自定义使用限制和高级配置的许可证。
               </span>
               <ul className="mt-2 list-disc gap-1 text-sm text-content-normal">
                 <li className="w-fit">
                   <GoToButton
                     path="/$accountId/app/products"
                     params={{ accountId: keygen.config.id }}
-                    label="View Products"
+                    label="查看产品"
                     buttonClassName="text-xs"
                   />
                 </li>
@@ -375,7 +372,7 @@ export default function Learn() {
                   <GoToButton
                     path="/$accountId/app/policies"
                     params={{ accountId: keygen.config.id }}
-                    label="View Policies"
+                    label="查看策略"
                     buttonClassName="text-xs"
                   />
                 </li>
@@ -383,7 +380,7 @@ export default function Learn() {
                   <GoToButton
                     path="/$accountId/app/licenses"
                     params={{ accountId: keygen.config.id }}
-                    label="View Licenses"
+                    label="查看许可证"
                     buttonClassName="text-xs"
                   />
                 </li>
@@ -396,23 +393,19 @@ export default function Learn() {
           <div className="flex flex-col gap-2">
             <div className="pb-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Technical
+                技术
               </h2>
               <p className="text-sm text-content-normal">
-                Learn how to integrate the Keygen API into your product, and how
-                to use the Keygen Portal to manage your products, policies, and
-                licenses.
+                了解如何将 Keygen API 集成到您的产品中，以及如何使用 Keygen
+                Portal 管理您的产品、策略和许可证。
               </p>
             </div>
             <Carousel>
               <div className="h-full max-w-lg rounded bg-background-1 p-4">
                 <div className="flex h-full flex-col justify-between gap-4">
-                  <h3 className="font-owners-wide text-content-muted">
-                    Documentation
-                  </h3>
+                  <h3 className="font-owners-wide text-content-muted">文档</h3>
                   <p className="text-sm text-content-normal">
-                    See the official documentation and API reference, which
-                    covers everything more extensively.
+                    请参阅官方文档和 API 参考，其中涵盖了更广泛的所有内容。
                   </p>
                   <div className="flex flex-col gap-4 md:flex-row">
                     <Button
@@ -422,7 +415,7 @@ export default function Learn() {
                       asChild
                     >
                       <a href={DOCS_URL} target="_blank" rel="noreferrer">
-                        Open documentation
+                        打开文档
                         <ExternalLink className="size-3.5" />
                       </a>
                     </Button>
@@ -434,7 +427,7 @@ export default function Learn() {
                       asChild
                     >
                       <a href={DOCS_API_URL} target="_blank" rel="noreferrer">
-                        Open API reference
+                        打开 API 参考
                         <ExternalLink className="size-3.5" />
                       </a>
                     </Button>
@@ -445,11 +438,10 @@ export default function Learn() {
               <div className="h-full max-w-lg rounded bg-background-1 p-4">
                 <div className="flex h-full flex-col justify-between gap-4">
                   <h3 className="font-owners-wide text-content-muted">
-                    Source Code
+                    源代码
                   </h3>
                   <p className="text-sm text-content-normal">
-                    You can find both the Keygen API and Portal source code on
-                    Github.
+                    您可以在 Github 上找到 Keygen API 和 Portal 源代码。
                   </p>
                   <div className="flex flex-col gap-4 md:flex-row">
                     <Button
@@ -459,7 +451,7 @@ export default function Learn() {
                       asChild
                     >
                       <a href={API_SOURCE_URL} target="_blank" rel="noreferrer">
-                        Read API source code
+                        阅读API源代码
                         <ExternalLink className="size-3.5" />
                       </a>
                     </Button>
@@ -475,7 +467,7 @@ export default function Learn() {
                         target="_blank"
                         rel="noreferrer"
                       >
-                        Read Portal source code
+                        阅读门户源代码
                         <ExternalLink className="size-3.5" />
                       </a>
                     </Button>
@@ -547,12 +539,12 @@ function OnboardingCard({
 
   const action = complete ? (
     <span className="flex items-center gap-4 text-content-subdued">
-      Complete
+      完成
       <CircleCheckBig className="size-4 shrink-0 text-primary" />
     </span>
   ) : state === "skipped" ? (
     <>
-      <span className="text-content-subdued">Skipped</span>
+      <span className="text-content-subdued">跳过</span>
       {onUndoSkip && (
         <Button
           size="sm"
@@ -620,7 +612,7 @@ function OnboardingCard({
               className="w-fit"
               onClick={onSkip}
             >
-              Skip for now
+              暂时跳过
             </Button>
           )}
 

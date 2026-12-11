@@ -33,8 +33,8 @@ export type EventLogListResponse = APIResponse<EventLog[]>
 export const EventLogAttributeDescriptions: Readonly<
   Record<keyof Writable<EventLogAttributes>, string>
 > = {
-  event: "The event that occurred.",
-  metadata: "Additional metadata associated with the event log.",
+  event: "发生的事件。",
+  metadata: "与事件日志关联的其他元数据。",
 } as const
 
 export type EventLogResourceFilter =

@@ -20,7 +20,7 @@ export function useGetUser(userId: string) {
       const response = await keygen.users.get({ id: userId })
 
       if (!response.data) {
-        throw new Error("User not found")
+        throw new Error("未找到用户")
       }
 
       return response.data
@@ -270,7 +270,7 @@ export function useChangePassword() {
       const meResponse = await keygen.profiles.me()
 
       if (!meResponse.data) {
-        throw new Error("Current user not found")
+        throw new Error("未找到当前用户")
       }
 
       const response = await keygen.users.changePassword({
@@ -335,7 +335,7 @@ export const currentUserQueryOptions = () => ({
     const response = await keygen.profiles.me()
 
     if (!response.data) {
-      throw new Error("Current user not found")
+      throw new Error("未找到当前用户")
     }
 
     return response.data

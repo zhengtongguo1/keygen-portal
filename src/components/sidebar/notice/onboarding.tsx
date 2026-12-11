@@ -80,18 +80,18 @@ export default function SidebarNoticeOnboarding({
 
   return (
     <SidebarNoticeCard
-      title="Get started with Keygen"
+      title="开始使用 Keygen"
       description={
         canCreateEnvironment
-          ? "Invite teammates, configure an environment and learn how to create a product, a policy, and your first license."
-          : "Invite teammates and learn how to create a product, a policy, and your first license."
+          ? "邀请团队成员、配置环境并了解如何创建产品、策略和您的第一个许可证。"
+          : "邀请团队成员并了解如何创建产品、策略和您的第一个许可证。"
       }
       onDismiss={() => dismissOnboarding(accountId)}
-      dismissLabel="Dismiss setup guide"
+      dismissLabel="关闭设置指南"
     >
       <Button size="sm" asChild>
         <Link to="/$accountId/app/learn" params={{ accountId }}>
-          Get started
+          开始使用
         </Link>
       </Button>
     </SidebarNoticeCard>

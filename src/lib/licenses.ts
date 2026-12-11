@@ -283,7 +283,7 @@ export function getLicenseLabel(license: License) {
 }
 
 export function formatTtlLabel(seconds: number | null): string {
-  if (seconds === null) return "no TTL"
+  if (seconds === null) return "无 TTL 限制"
 
   const days = Math.floor(seconds / 86400)
   if (days >= 1) return `${days} day${days === 1 ? "" : "s"}`

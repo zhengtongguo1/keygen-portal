@@ -27,7 +27,7 @@ export default function EnginesList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Engines" />
+      <PageHeader title="包管理器" />
 
       <DataTable<Engine>
         data={engines}

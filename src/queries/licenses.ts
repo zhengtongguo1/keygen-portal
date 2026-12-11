@@ -31,7 +31,7 @@ export function useGetLicense(licenseId: string) {
       const response = await keygen.licenses.get({ id: licenseId })
 
       if (!response.data) {
-        throw new Error("License not found")
+        throw new Error("未找到许可证")
       }
 
       return response.data
@@ -634,7 +634,7 @@ export function useValidateLicenseKey() {
 
       if (!response.meta) {
         throw new APIError({
-          title: "Validation failed",
+          title: "验证失败",
           detail: "The API did not return a validation result.",
         })
       }

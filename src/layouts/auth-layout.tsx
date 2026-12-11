@@ -74,12 +74,12 @@ export default function AuthLayout() {
           <div className="justify-self-center">
             <img
               src={logoLight}
-              alt="Keygen Logo"
+              alt="Keygen标志"
               className="h-6 md:h-8 dark:hidden"
             />
             <img
               src={logoDark}
-              alt="Keygen Logo"
+              alt="Keygen标志"
               className="hidden h-6 md:h-8 dark:block"
             />
           </div>

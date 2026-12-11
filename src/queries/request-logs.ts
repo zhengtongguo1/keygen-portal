@@ -18,7 +18,7 @@ export function useGetRequestLog(requestLogId: string) {
       const response = await keygen.requestLogs.get({ id: requestLogId })
 
       if (!response.data) {
-        throw new Error("Request log not found")
+        throw new Error("未找到请求日志")
       }
 
       return response.data

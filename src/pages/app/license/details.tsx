@@ -193,41 +193,41 @@ export default function LicenseDetails() {
   const handleDeleteLicense = async () => {
     try {
       await removeLicense.mutateAsync()
-      toast({ message: "License deleted", variant: "success" })
+      toast({ message: "许可证已删除", variant: "success" })
       await back()
     } catch {
-      toast({ message: "Failed to delete license", variant: "error" })
+      toast({ message: "删除许可证失败", variant: "error" })
     }
   }
 
   const handleSuspendLicense = async () => {
     try {
       await suspendLicense.mutateAsync()
-      toast({ message: "License suspended", variant: "success" })
+      toast({ message: "执照被吊销", variant: "success" })
       toggleOpen("suspend", false)
     } catch {
-      toast({ message: "Failed to suspend license", variant: "error" })
+      toast({ message: "吊销牌照失败", variant: "error" })
     }
   }
 
   const handleReinstateLicense = async () => {
     try {
       await reinstateLicense.mutateAsync()
-      toast({ message: "License reinstated", variant: "success" })
+      toast({ message: "许可证已恢复", variant: "success" })
       toggleOpen("suspend", false)
     } catch {
-      toast({ message: "Failed to reinstate license", variant: "error" })
+      toast({ message: "未能恢复许可证", variant: "error" })
     }
   }
 
   const handleRenewLicense = async () => {
     try {
       await renewLicense.mutateAsync()
-      toast({ message: "License renewed", variant: "success" })
+      toast({ message: "更新执照", variant: "success" })
       toggleOpen("renew", false)
     } catch (e) {
       toast({
-        message: "Failed to renew license",
+        message: "更新许可证失败",
         description: e instanceof Error ? e.message : undefined,
         variant: "error",
       })
@@ -237,11 +237,11 @@ export default function LicenseDetails() {
   const handleCheckInLicense = async () => {
     try {
       await checkInLicense.mutateAsync()
-      toast({ message: "License checked in", variant: "success" })
+      toast({ message: "已签入许可证", variant: "success" })
       toggleOpen("checkIn", false)
     } catch (e) {
       toast({
-        message: "Failed to check in license",
+        message: "未能签入许可证",
         description: e instanceof Error ? e.message : undefined,
         variant: "error",
       })
@@ -251,10 +251,10 @@ export default function LicenseDetails() {
   const handleResetUsageLicense = async () => {
     try {
       await resetUsageLicense.mutateAsync()
-      toast({ message: "License usage reset", variant: "success" })
+      toast({ message: "许可证使用重置", variant: "success" })
       toggleOpen("resetUsage", false)
     } catch {
-      toast({ message: "Failed to reset license usage", variant: "error" })
+      toast({ message: "无法重置许可证使用情况", variant: "error" })
     }
   }
 
@@ -268,7 +268,7 @@ export default function LicenseDetails() {
   return (
     <section className="flex h-screen w-full">
       <DocumentTitle
-        title={`License: ${license?.attributes.name || truncateId(id)}`}
+        title={`许可证：${license?.attributes.name || truncateId(id)}`}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
@@ -279,7 +279,7 @@ export default function LicenseDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Licenses
+                  许可证
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -328,7 +328,7 @@ export default function LicenseDetails() {
                       }}
                       className="pb-2 text-base"
                     >
-                      Duplicate
+                      重复
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                   </Can>
@@ -341,7 +341,7 @@ export default function LicenseDetails() {
                       }}
                       className="pb-2 text-base"
                     >
-                      Edit
+                      编辑
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                   </Can>
@@ -353,7 +353,7 @@ export default function LicenseDetails() {
                       }}
                       className="pb-2 text-base text-destructive"
                     >
-                      Delete
+                      删除
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                   </Can>
@@ -366,7 +366,7 @@ export default function LicenseDetails() {
                         }}
                         className="pb-2 text-base"
                       >
-                        Renew
+                        更新
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                     </Can>
@@ -385,7 +385,7 @@ export default function LicenseDetails() {
                       }}
                       className="pb-2 text-base"
                     >
-                      {license?.attributes.suspended ? "Reinstate" : "Suspend"}
+                      {license?.attributes.suspended ? "恢复" : "暂停"}
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                   </Can>
@@ -411,7 +411,7 @@ export default function LicenseDetails() {
                       }}
                       className="pb-2 text-base"
                     >
-                      Checkout
+                      结帐
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                   </Can>
@@ -423,7 +423,7 @@ export default function LicenseDetails() {
                       }}
                       className="pb-2 text-base"
                     >
-                      Reset usage
+                      重置使用情况
                     </DropdownMenuItem>
                   </Can>
                 </DropdownMenuContent>
@@ -444,7 +444,7 @@ export default function LicenseDetails() {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" disabled={licenseLoading}>
-                      Actions
+                      操作
                       <ChevronDown className="size-4 transition-transform duration-200 [[data-state=open]_&]:rotate-180" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -457,7 +457,7 @@ export default function LicenseDetails() {
                             e.currentTarget.blur()
                           }}
                         >
-                          Renew
+                          更新
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                       </Can>
@@ -475,9 +475,7 @@ export default function LicenseDetails() {
                           e.currentTarget.blur()
                         }}
                       >
-                        {license?.attributes.suspended
-                          ? "Reinstate"
-                          : "Suspend"}
+                        {license?.attributes.suspended ? "恢复" : "暂停"}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                     </Can>
@@ -501,7 +499,7 @@ export default function LicenseDetails() {
                           e.currentTarget.blur()
                         }}
                       >
-                        Checkout
+                        结帐
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                     </Can>
@@ -512,7 +510,7 @@ export default function LicenseDetails() {
                           e.currentTarget.blur()
                         }}
                       >
-                        Reset usage
+                        重置使用情况
                       </DropdownMenuItem>
                     </Can>
                   </DropdownMenuContent>
@@ -524,7 +522,7 @@ export default function LicenseDetails() {
                   disabled={licenseLoading}
                   onClick={() => toggleOpen("duplicate", true)}
                 >
-                  Duplicate
+                  重复
                 </Button>
               </Can>
               <Can permission="license.update">
@@ -536,7 +534,7 @@ export default function LicenseDetails() {
                     toggleOpen("edit", true)
                   }}
                 >
-                  Edit
+                  编辑
                 </Button>
               </Can>
               <Can permission="license.delete">
@@ -545,7 +543,7 @@ export default function LicenseDetails() {
                   disabled={licenseLoading}
                   onClick={() => toggleOpen("delete", true)}
                 >
-                  Delete
+                  删除
                 </Button>
               </Can>
             </div>
@@ -590,7 +588,7 @@ export default function LicenseDetails() {
                 <h1 className="font-owners-wide text-2xl font-medium">
                   {license.attributes.name || (
                     <span className="flex items-center text-lg font-normal text-content-disabled">
-                      {"(name not set)"}
+                      {"（未设置名称）"}
                     </span>
                   )}
                 </h1>
@@ -623,75 +621,75 @@ export default function LicenseDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Attributes">
+                <CollapsibleCard title="属性">
                   <div className="md:grid md:grid-cols-2 md:gap-x-6 md:divide-x md:divide-dashed">
                     <div className="space-y-4 md:pr-3">
                       <Attribute.Field
-                        label="Expiry"
+                        label="到期时间"
                         variant="none"
                         value={
                           <Attribute.Value
                             type="date"
                             value={license.attributes.expiry}
                             tooltip={LicenseAttributeDescriptions.expiry}
-                            emptyLabel="Never"
+                            emptyLabel="从未"
                           />
                         }
                       />
                       <Attribute.Field
-                        label="Last Check-in"
+                        label="最后入住时间"
                         variant="none"
                         value={
                           <Attribute.Value
                             type="date"
                             value={license.attributes.lastCheckIn}
                             tooltip={LicenseAttributeDescriptions.lastCheckIn}
-                            emptyLabel="Never"
+                            emptyLabel="从未"
                           />
                         }
                       />
                       <Attribute.Field
-                        label="Last Validated"
+                        label="最后验证"
                         variant="none"
                         value={
                           <Attribute.Value
                             type="date"
                             value={license.attributes.lastValidated}
                             tooltip={LicenseAttributeDescriptions.lastValidated}
-                            emptyLabel="Never"
+                            emptyLabel="从未"
                           />
                         }
                       />
                     </div>
                     <div className="mt-4 space-y-4 md:mt-0 md:pl-3">
                       <Attribute.Field
-                        label="Next Check-in"
+                        label="下次入住"
                         variant="none"
                         value={
                           <Attribute.Value
                             type="date"
                             tooltip={LicenseAttributeDescriptions.nextCheckIn}
                             value={license.attributes.nextCheckIn}
-                            emptyLabel="Not required"
+                            emptyLabel="不需要"
                           />
                         }
                       />
                       <Attribute.Field
-                        label="Version"
+                        label="版本"
                         variant="none"
                         value={
                           <Attribute.Value
                             type="string"
                             value={license.attributes.version}
                             tooltip={LicenseAttributeDescriptions.version}
-                            emptyLabel="Not set"
+                            emptyLabel="未设置"
                           />
                         }
                       />
                     </div>
                   </div>
                   {!keygen.config.isCE && (
-                    <CollapsibleMenu title="Permissions" defaultOpen={false}>
+                    <CollapsibleMenu title="权限" defaultOpen={false}>
                       {license.attributes.permissions != null &&
                       license.attributes.permissions.length > 0 ? (
                         <div className="flex max-w-full flex-wrap gap-2">
@@ -708,7 +706,7 @@ export default function LicenseDetails() {
                         </div>
                       ) : (
                         <p className="text-sm text-content-muted">
-                          No permissions defined.
+                          没有定义权限。
                         </p>
                       )}
                     </CollapsibleMenu>
@@ -716,7 +714,7 @@ export default function LicenseDetails() {
                 </CollapsibleCard>
 
                 <CollapsibleCard
-                  title="Entitlements"
+                  title="授权项"
                   footer={
                     <Button
                       type="button"
@@ -724,7 +722,7 @@ export default function LicenseDetails() {
                       onClick={() => toggleOpen("entitlements", true)}
                       className="h-12 w-full rounded-t-none rounded-b-sm border-t border-accent text-sm text-primary transition-colors hover:bg-background-2"
                     >
-                      View all license entitlements
+                      查看所有许可证权利
                     </Button>
                   }
                 >
@@ -757,13 +755,13 @@ export default function LicenseDetails() {
                     ))
                   ) : (
                     <span className="px-2 text-sm text-content-subdued">
-                      None
+                      无
                     </span>
                   )}
                 </CollapsibleCard>
 
                 <CollapsibleCard
-                  title="Users"
+                  title="用户"
                   subtitle={
                     <Badge className="ml-2 min-h-5 min-w-5 text-sm text-content-muted">
                       {licenseUsers.length}
@@ -790,26 +788,26 @@ export default function LicenseDetails() {
                     </div>
                   ) : (
                     <span className="px-2 text-sm text-content-subdued">
-                      None
+                      无
                     </span>
                   )}
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={license.relationships.environment?.data}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Product"
+                      label="产品"
                       value={
                         <ResourceLink
                           linkage={license.relationships.product?.data}
@@ -818,7 +816,7 @@ export default function LicenseDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Policy"
+                      label="策略"
                       value={
                         <ResourceLink
                           linkage={license.relationships.policy?.data}
@@ -827,7 +825,7 @@ export default function LicenseDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Group"
+                      label="分组"
                       value={
                         <ResourceLink
                           linkage={license.relationships.group?.data}
@@ -836,7 +834,7 @@ export default function LicenseDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Owner"
+                      label="所有者"
                       value={
                         <ResourceLink
                           linkage={license.relationships.owner?.data}
@@ -845,36 +843,30 @@ export default function LicenseDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Machines"
+                      label="设备"
                       value={
                         <GoToButton
                           path="/$accountId/app/machines"
                           params={{ accountId: keygen.config.id }}
                           search={{ license: id }}
-                          label="View all"
+                          label="查看全部"
                         />
                       }
                     />
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Metadata" contentClass="p-0">
+                <CollapsibleCard title="元数据" contentClass="p-0">
                   <Metadata resource={license} />
                 </CollapsibleCard>
 
                 {isMobile && (
-                  <CollapsibleCard
-                    title="Other attributes"
-                    contentClass="space-y-2"
-                  >
+                  <CollapsibleCard title="其他属性" contentClass="space-y-2">
                     {license ? (
                       <>
-                        <CollapsibleMenu
-                          title="Properties"
-                          className="space-y-2"
-                        >
+                        <CollapsibleMenu title="属性" className="space-y-2">
                           <Attribute.Field
-                            label="Created at"
+                            label="创建于"
                             variant="none"
                             value={
                               <Attribute.Value
@@ -885,7 +877,7 @@ export default function LicenseDetails() {
                             }
                           />
                           <Attribute.Field
-                            label="Updated at"
+                            label="更新于"
                             variant="none"
                             value={
                               <Attribute.Value
@@ -899,12 +891,9 @@ export default function LicenseDetails() {
 
                         <Separator className="my-4" dashed />
 
-                        <CollapsibleMenu
-                          title="Usage limits"
-                          className="space-y-2"
-                        >
+                        <CollapsibleMenu title="使用限制" className="space-y-2">
                           <Attribute.Field
-                            label="Cores"
+                            label="核心"
                             variant="none"
                             value={
                               <span className="flex items-center gap-1.5">
@@ -932,7 +921,7 @@ export default function LicenseDetails() {
                             }
                           />
                           <Attribute.Field
-                            label="Memory"
+                            label="内存"
                             variant="none"
                             value={
                               memoryUsageLimit && (
@@ -941,7 +930,7 @@ export default function LicenseDetails() {
                             }
                           />
                           <Attribute.Field
-                            label="Disk"
+                            label="磁盘"
                             variant="none"
                             value={
                               diskUsageLimit && (
@@ -950,7 +939,7 @@ export default function LicenseDetails() {
                             }
                           />
                           <Attribute.Field
-                            label="Machines"
+                            label="设备"
                             variant="none"
                             value={
                               <span className="flex items-center gap-1.5">
@@ -978,7 +967,7 @@ export default function LicenseDetails() {
                             }
                           />
                           <Attribute.Field
-                            label="Processes"
+                            label="进程"
                             variant="none"
                             value={
                               <span className="flex items-center gap-1.5">
@@ -1005,7 +994,7 @@ export default function LicenseDetails() {
                             }
                           />
                           <Attribute.Field
-                            label="Users"
+                            label="用户"
                             variant="none"
                             value={
                               <span className="flex items-center gap-1.5">
@@ -1033,7 +1022,7 @@ export default function LicenseDetails() {
                             }
                           />
                           <Attribute.Field
-                            label="Uses"
+                            label="用途"
                             variant="none"
                             value={
                               <span className="flex items-center gap-1.5">
@@ -1067,7 +1056,7 @@ export default function LicenseDetails() {
                 )}
 
                 {isMobile && (
-                  <CollapsibleCard title="Events">
+                  <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
                       filters={{ resource: { type: "license", id } }}
@@ -1082,7 +1071,7 @@ export default function LicenseDetails() {
                     className="w-full text-content-muted"
                   >
                     <Logs className="mt-0.5 size-4 text-content-normal" />
-                    View All Attributes
+                    查看所有属性
                   </Button>
                 )}
               </div>
@@ -1112,8 +1101,8 @@ export default function LicenseDetails() {
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
                 options={[
-                  { value: "overview", label: "Overview", icon: Menu },
-                  { value: "events", label: "Events", icon: GitFork },
+                  { value: "overview", label: "概述", icon: Menu },
+                  { value: "events", label: "事件", icon: GitFork },
                 ]}
               />
             </SidebarHeader>
@@ -1121,16 +1110,16 @@ export default function LicenseDetails() {
               <TabsContent value="overview">
                 {license ? (
                   <>
-                    <Property.Section title="Properties" className="p-4">
+                    <Property.Section title="属性" className="p-4">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建于"
                         type="date"
                         value={license.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新于"
                         type="date"
                         value={license.attributes.updated}
                       />
@@ -1138,10 +1127,10 @@ export default function LicenseDetails() {
 
                     <Separator />
 
-                    <Property.Section title="Usage limits" className="p-4">
+                    <Property.Section title="使用限制" className="p-4">
                       <Property.Field
                         icon={Cpu}
-                        label="cores"
+                        label="核心"
                         variant="reverse"
                         value={getCoresLimitDisplay(
                           license,
@@ -1158,7 +1147,7 @@ export default function LicenseDetails() {
                       />
                       <Property.Field
                         icon={MemoryStick}
-                        label="memory"
+                        label="记忆"
                         variant="reverse"
                         value={memoryUsageLimit?.value}
                         hoverValue={memoryUsageLimit?.hoverValue}
@@ -1169,7 +1158,7 @@ export default function LicenseDetails() {
                       />
                       <Property.Field
                         icon={HardDrive}
-                        label="disk"
+                        label="磁盘"
                         variant="reverse"
                         value={diskUsageLimit?.value}
                         hoverValue={diskUsageLimit?.hoverValue}
@@ -1180,7 +1169,7 @@ export default function LicenseDetails() {
                       />
                       <Property.Field
                         icon={Monitor}
-                        label="machines"
+                        label="设备"
                         variant="reverse"
                         value={getMachinesLimitDisplay(
                           license,
@@ -1197,7 +1186,7 @@ export default function LicenseDetails() {
                       />
                       <Property.Field
                         icon={Users}
-                        label="users"
+                        label="用户"
                         variant="reverse"
                         value={getUsersLimitDisplay(
                           license,
@@ -1214,7 +1203,7 @@ export default function LicenseDetails() {
                       />
                       <Property.Field
                         icon={Hash}
-                        label="uses"
+                        label="用途"
                         variant="reverse"
                         value={getUsesLimitDisplay(license, policy)}
                         tooltip={LicenseAttributeDescriptions.maxUses}
@@ -1227,7 +1216,7 @@ export default function LicenseDetails() {
                       />
                       <Property.Field
                         icon={Repeat}
-                        label="processes"
+                        label="流程"
                         variant="reverse"
                         value={getProcessesLimitDisplay(license, policy)}
                         tooltip={LicenseAttributeDescriptions.maxProcesses}
@@ -1268,7 +1257,7 @@ export default function LicenseDetails() {
                 className="w-full text-content-muted"
               >
                 <Logs className="mt-0.5 size-4 text-content-normal" />
-                View All Attributes
+                查看所有属性
               </Button>
             </SidebarFooter>
           </Sidebar>
@@ -1287,15 +1276,15 @@ export default function LicenseDetails() {
 
       {license && (
         <ConfirmationModal
-          title={`Delete ${license.attributes.name || truncateId(id)}`}
-          description="Are you sure you want to delete this license?"
+          title={`删除 ${license.attributes.name || truncateId(id)}`}
+          description="您确定要删除该许可证吗？"
           open={open.delete}
           disabled={licenseLoading}
           onClose={() => toggleOpen("delete", false)}
           onConfirm={handleDeleteLicense}
-          label="Delete"
+          label="删除"
           variant="destructive"
-          confirmText={license.attributes.name || "delete license"}
+          confirmText={license.attributes.name || "删除许可证"}
         />
       )}
 
@@ -1304,8 +1293,8 @@ export default function LicenseDetails() {
           title={`${license.attributes.suspended ? "Reinstate" : "Suspend"} ${license.attributes.name || truncateId(id)}`}
           description={
             license.attributes.suspended
-              ? "Are you sure you want to reinstate this license?"
-              : "Are you sure you want to suspend this license? Suspended licenses always fail validation."
+              ? "您确定要恢复此许可证吗？"
+              : "您确定要暂停此许可证吗？暂停的许可证始终无法通过验证。"
           }
           open={open.suspend}
           disabled={suspendLicense.isPending || reinstateLicense.isPending}
@@ -1315,46 +1304,46 @@ export default function LicenseDetails() {
               ? handleReinstateLicense
               : handleSuspendLicense
           }
-          label={license.attributes.suspended ? "Reinstate" : "Suspend"}
+          label={license.attributes.suspended ? "恢复" : "暂停"}
           variant={license.attributes.suspended ? "default" : "destructive"}
         />
       )}
 
       {license && (
         <ConfirmationModal
-          title={`Renew ${license.attributes.name || truncateId(id)}`}
-          description="Are you sure you want to renew this license?"
+          title={`更新${license.attributes.name || truncateId(id)}`}
+          description="您确定要续订此许可证吗？"
           open={open.renew}
           disabled={renewLicense.isPending}
           onClose={() => toggleOpen("renew", false)}
           onConfirm={handleRenewLicense}
-          label="Renew"
+          label="更新"
           variant="default"
         />
       )}
 
       {license && (
         <ConfirmationModal
-          title={`Check in ${license.attributes.name || truncateId(id)}`}
-          description="Are you sure you want to check in this license? This will reset the check-in window."
+          title={`入住 ${license.attributes.name || truncateId(id)}`}
+          description="您确定要签入此许可证吗？这将重置签入窗口。"
           open={open.checkIn}
           disabled={checkInLicense.isPending}
           onClose={() => toggleOpen("checkIn", false)}
           onConfirm={handleCheckInLicense}
-          label="Check in"
+          label="签入"
           variant="default"
         />
       )}
 
       {license && (
         <ConfirmationModal
-          title={`Reset usage for ${license.attributes.name || truncateId(id)}`}
-          description="Are you sure you want to reset usage for this license? This will set the license's usage count back to zero."
+          title={`重置 ${license.attributes.name || truncateId(id)} 的使用情况`}
+          description="您确定要重置此许可证的使用吗？这会将许可证的使用数量设置回零。"
           open={open.resetUsage}
           disabled={resetUsageLicense.isPending}
           onClose={() => toggleOpen("resetUsage", false)}
           onConfirm={handleResetUsageLicense}
-          label="Reset Usage"
+          label="重置使用情况"
           variant="default"
         />
       )}
@@ -1379,7 +1368,7 @@ export default function LicenseDetails() {
           id={license.id}
           open={open.entitlements}
           onOpenChange={(value) => toggleOpen("entitlements", value)}
-          title={`${license.attributes.name || truncateId(id)} entitlements`}
+          title={`${license.attributes.name || truncateId(id)} 权利`}
         />
       )}
     </section>

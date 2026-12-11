@@ -390,7 +390,7 @@ function NameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Name"
+            label="名称"
             variant={fieldVariant}
             tooltip={descriptions.name}
             optional
@@ -401,7 +401,7 @@ function NameField({
                   {...field}
                   value={field.value ?? ""}
                   variant="title"
-                  placeholder="Enter license name..."
+                  placeholder="输入许可证名称..."
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? !field.value}
                   autoComplete="off"
@@ -410,7 +410,7 @@ function NameField({
                 <Input
                   {...field}
                   value={field.value ?? ""}
-                  placeholder="Enter license name..."
+                  placeholder="输入许可证名称..."
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -451,7 +451,7 @@ function KeyField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Key"
+            label="密钥"
             variant={fieldVariant}
             tooltip={descriptions.key}
             optional
@@ -460,7 +460,7 @@ function KeyField({
               <Input
                 {...field}
                 value={field.value ?? ""}
-                placeholder="Leave blank for auto-generation"
+                placeholder="留空以自动生成"
                 className="font-mono"
                 autoFocus={autoFocus}
               />
@@ -541,7 +541,7 @@ function PolicyIdField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Policy"
+            label="策略"
             variant={fieldVariant}
             tooltip={descriptions.policy}
           >
@@ -594,7 +594,7 @@ function ExpiryField({
         return (
           <FormItem>
             <Forms.Field.Header
-              label="Expiry date"
+              label="有效期"
               variant={fieldVariant}
               optional
               tooltip={descriptions.expiry}
@@ -614,7 +614,7 @@ function ExpiryField({
                       {field.value ? (
                         format(selectedDate!, "PPP")
                       ) : (
-                        <span>Select date</span>
+                        <span>选择日期</span>
                       )}
                       {field.value && (
                         <span
@@ -690,7 +690,7 @@ function MaxMachinesField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max machines"
+            label="最大设备数"
             variant={fieldVariant}
             optional
             tooltip={descriptions.maxMachines}
@@ -709,7 +709,7 @@ function MaxMachinesField({
                 placeholder={
                   selectedPolicy
                     ? getLimitPlaceholder(selectedPolicy.attributes.maxMachines)
-                    : "Inherit from policy"
+                    : "从策略继承"
                 }
                 autoFocus={autoFocus}
                 disabled={selectedPolicy?.attributes.floating === false}
@@ -755,7 +755,7 @@ function MaxProcessesField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max processes"
+            label="最大进程数"
             variant={fieldVariant}
             optional
             tooltip={descriptions.maxProcesses}
@@ -776,7 +776,7 @@ function MaxProcessesField({
                     ? getLimitPlaceholder(
                         selectedPolicy.attributes.maxProcesses,
                       )
-                    : "Inherit from policy"
+                    : "从策略继承"
                 }
                 autoFocus={autoFocus}
               />
@@ -818,7 +818,7 @@ function MaxUsersField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max users"
+            label="最大用户数"
             variant={fieldVariant}
             optional
             tooltip={descriptions.maxUsers}
@@ -837,7 +837,7 @@ function MaxUsersField({
                 placeholder={
                   selectedPolicy
                     ? getLimitPlaceholder(selectedPolicy.attributes.maxUsers)
-                    : "Inherit from policy"
+                    : "从策略继承"
                 }
                 autoFocus={autoFocus}
               />
@@ -879,7 +879,7 @@ function MaxCoresField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max cores"
+            label="最大核心数"
             variant={fieldVariant}
             optional
             tooltip={descriptions.maxCores}
@@ -898,7 +898,7 @@ function MaxCoresField({
                 placeholder={
                   selectedPolicy
                     ? getLimitPlaceholder(selectedPolicy.attributes.maxCores)
-                    : "Inherit from policy"
+                    : "从策略继承"
                 }
                 autoFocus={autoFocus}
               />
@@ -940,7 +940,7 @@ function MaxMemoryField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max memory"
+            label="最大内存"
             variant={fieldVariant}
             optional
             tooltip={descriptions.maxMemory}
@@ -957,7 +957,7 @@ function MaxMemoryField({
               <ByteSizeInput
                 value={field.value}
                 onChange={field.onChange}
-                placeholder={selectedPolicy ? undefined : "Inherit from policy"}
+                placeholder={selectedPolicy ? undefined : "从策略继承"}
                 placeholderBytes={selectedPolicy?.attributes.maxMemory}
                 autoFocus={autoFocus}
               />
@@ -999,7 +999,7 @@ function MaxDiskField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max disk"
+            label="最大磁盘数"
             variant={fieldVariant}
             optional
             tooltip={descriptions.maxDisk}
@@ -1016,7 +1016,7 @@ function MaxDiskField({
               <ByteSizeInput
                 value={field.value}
                 onChange={field.onChange}
-                placeholder={selectedPolicy ? undefined : "Inherit from policy"}
+                placeholder={selectedPolicy ? undefined : "从策略继承"}
                 placeholderBytes={selectedPolicy?.attributes.maxDisk}
                 defaultUnit="TB"
                 autoFocus={autoFocus}
@@ -1059,7 +1059,7 @@ function MaxUsesField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max uses"
+            label="最大使用次数"
             variant={fieldVariant}
             optional
             tooltip={descriptions.maxUses}
@@ -1078,7 +1078,7 @@ function MaxUsesField({
                 placeholder={
                   selectedPolicy
                     ? getLimitPlaceholder(selectedPolicy.attributes.maxUses)
-                    : "Inherit from policy"
+                    : "从策略继承"
                 }
                 autoFocus={autoFocus}
               />
@@ -1121,7 +1121,7 @@ function SuspendedField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Suspended"
+            label="已暂停"
             variant="inline"
             tooltip={descriptions.suspended}
           >
@@ -1172,7 +1172,7 @@ function ProtectedField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Protected"
+            label="受保护"
             variant="inline"
             tooltip={descriptions.protected}
           >
@@ -1228,7 +1228,7 @@ function PermissionsField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Permissions"
+            label="权限"
             variant={fieldVariant}
             optional
             tooltip={descriptions.permissions}
@@ -1241,9 +1241,7 @@ function PermissionsField({
               includeNone={schema === "edit"}
               includeWildcard
               placeholder={
-                schema === "create"
-                  ? "Leave blank to use defaults"
-                  : "Select permissions..."
+                schema === "create" ? "留空以使用默认值" : "选择权限..."
               }
               autoFocus={autoFocus}
             />
@@ -1344,16 +1342,16 @@ function AttachEntitlementsField({
       name="entitlements.attach"
       render={({ field }) => (
         <FormItem>
-          <FormLabel>Attach existing entitlements</FormLabel>
+          <FormLabel>附加现有权利</FormLabel>
           <FormControl>
             <Search.MultiSelect
               value={field.value ?? []}
               onChange={field.onChange}
               options={attachableEntitlements}
               locked={policyEntitlements}
-              lockedDescription="This entitlement is automatically attached through the selected policy."
+              lockedDescription="所选策略已自动关联此授权项。"
               resource="entitlements"
-              placeholder="Search entitlements"
+              placeholder="搜索权利"
             />
           </FormControl>
           <FormMessage />
@@ -1389,7 +1387,7 @@ function CreateEntitlementsField({
 
   return (
     <div className="mt-4 space-y-3">
-      <FormLabel>Create entitlements</FormLabel>
+      <FormLabel>创建权利</FormLabel>
       {fields.map((f, i) => (
         <div key={f.id} className="flex items-start gap-2">
           <FormField
@@ -1398,7 +1396,7 @@ function CreateEntitlementsField({
             render={({ field }) => (
               <FormItem className="flex-1">
                 <FormControl>
-                  <Input placeholder="Enter name..." {...field} />
+                  <Input placeholder="输入姓名..." {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -1410,7 +1408,7 @@ function CreateEntitlementsField({
             render={({ field }) => (
               <FormItem className="flex-1">
                 <FormControl>
-                  <Input placeholder="Enter code..." {...field} />
+                  <Input placeholder="输入代码..." {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -1435,7 +1433,7 @@ function CreateEntitlementsField({
         onClick={() => append({ name: "", code: "" })}
         className="text-content-muted"
       >
-        + New entitlement
+        + 新的权利
       </Button>
     </div>
   )
@@ -1484,7 +1482,7 @@ function AttachUsersField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Attach users"
+            label="附加用户"
             tooltip={descriptions.users}
             variant={fieldVariant}
             optional
@@ -1498,7 +1496,7 @@ function AttachUsersField({
                 autoFocus={autoFocus}
                 options={attachableUsers}
                 resource="users"
-                placeholder="Search users"
+                placeholder="搜索用户"
               />
             </FormControl>
           </Forms.Field.Header>
@@ -1537,7 +1535,7 @@ function CreateUsersField({
 
   return (
     <div className="mt-4">
-      <Forms.Field.Header label="Create users" variant={fieldVariant} optional>
+      <Forms.Field.Header label="创建用户" variant={fieldVariant} optional>
         <div className="space-y-3">
           {fields.map((f, i) => (
             <div key={f.id} className="flex items-start gap-2">
@@ -1550,7 +1548,7 @@ function CreateUsersField({
                       <FormControl>
                         <Input
                           type="email"
-                          placeholder="Enter email..."
+                          placeholder="输入电子邮件..."
                           autoComplete="off"
                           {...field}
                         />
@@ -1566,7 +1564,7 @@ function CreateUsersField({
                     <FormItem>
                       <FormControl>
                         <Input
-                          placeholder="Enter first name..."
+                          placeholder="输入名字..."
                           autoComplete="off"
                           {...field}
                           value={field.value ?? ""}
@@ -1586,7 +1584,7 @@ function CreateUsersField({
                     <FormItem>
                       <FormControl>
                         <Input
-                          placeholder="Enter last name..."
+                          placeholder="输入姓氏..."
                           autoComplete="off"
                           {...field}
                           value={field.value ?? ""}
@@ -1621,7 +1619,7 @@ function CreateUsersField({
             }
             className="text-content-muted"
           >
-            + New user
+            + 新用户
           </Button>
         </div>
       </Forms.Field.Header>
@@ -1669,7 +1667,7 @@ function OwnerIdField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Owner"
+            label="所有者"
             variant={fieldVariant}
             tooltip={descriptions.owner}
             optional
@@ -1732,7 +1730,7 @@ function GroupIdField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Group"
+            label="分组"
             variant={fieldVariant}
             tooltip={descriptions.group}
             optional

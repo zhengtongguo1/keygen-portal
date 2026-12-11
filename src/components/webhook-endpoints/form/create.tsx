@@ -41,7 +41,7 @@ export default function CreateWebhookEndpointForm({
   const handleSubmit = useCallback(
     async (values: Schemas.WebhookEndpoints.CreateValues) => {
       const webhookEndpoint = await createWebhookEndpoint.mutateAsync(values)
-      toast({ message: "Webhook endpoint created", variant: "success" })
+      toast({ message: "Webhook 端点已创建", variant: "success" })
       await navigateToResource(webhookEndpoint)
     },
     [createWebhookEndpoint, navigateToResource],
@@ -53,11 +53,11 @@ export default function CreateWebhookEndpointForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createWebhookEndpoint.isPending}
-          description="Creating a new webhook endpoint"
-          errorMessage="Failed to create webhook endpoint"
+          description="创建新的 webhook 端点"
+          errorMessage="创建 webhook 端点失败"
         >
           <Forms.Section.Step
-            crumb="Endpoint attributes"
+            crumb="端点属性"
             fields={[
               "url",
               "subscriptions",
@@ -76,7 +76,7 @@ export default function CreateWebhookEndpointForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Endpoint attributes">
+            <Forms.Section.Card title="端点属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <WebhookEndpoints.Form.Fields

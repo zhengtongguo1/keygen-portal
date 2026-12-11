@@ -22,7 +22,7 @@ function validateSearch(
 }
 
 export const Route = createFileRoute("/$accountId/app/artifacts")({
-  head: titleHead("Artifacts"),
+  head: titleHead("构件"),
   component: () => <Page.App.Artifacts />,
   beforeLoad: ({ context }) =>
     requirePermission(context.queryClient, "artifact.read"),

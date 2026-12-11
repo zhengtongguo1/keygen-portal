@@ -43,14 +43,14 @@ export default function ArtifactsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Artifacts">
+      <PageHeader title="构件">
         <Can permission="artifact.create">
           <Button
             size="sm"
             disabled={artifactsLoading}
             onClick={() => setOpen(true)}
           >
-            New Artifact
+            新神器
           </Button>
         </Can>
         <Artifacts.Form.Create open={open} onOpenChange={setOpen} />

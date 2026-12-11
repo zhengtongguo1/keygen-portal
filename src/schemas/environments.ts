@@ -5,8 +5,8 @@ import { CombineFormValues } from "@/types/forms"
 import { IsolationStrategy } from "@/types/environments"
 
 const BaseShape = z.object({
-  name: z.string().trim().min(1, "Environment name is required"),
-  code: z.string().trim().min(1, "Environment code is required"),
+  name: z.string().trim().min(1, "环境名称为必填项"),
+  code: z.string().trim().min(1, "需要环境代码"),
   isolationStrategy: z.enum([
     IsolationStrategy.Isolated,
     IsolationStrategy.Shared,

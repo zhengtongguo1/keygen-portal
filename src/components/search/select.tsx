@@ -55,7 +55,7 @@ export default function SearchSelect<T extends SearchOption>({
   searchPlaceholder,
   emptyMessage,
   allowClear = true,
-  clearLabel = "Clear",
+  clearLabel = "清除",
   invalid = false,
   autoFocus,
   truncate,
@@ -68,11 +68,11 @@ export default function SearchSelect<T extends SearchOption>({
   const renderOption = config?.renderOption ?? null
 
   const resolvedPlaceholder =
-    placeholder ?? config?.placeholder ?? "Select one..."
+    placeholder ?? config?.placeholder ?? "选择一个..."
   const resolvedSearchPlaceholder =
-    searchPlaceholder ?? config?.searchPlaceholder ?? "Search by ID or name..."
+    searchPlaceholder ?? config?.searchPlaceholder ?? "按 ID 或姓名搜索..."
   const resolvedEmptyMessage =
-    emptyMessage ?? config?.emptyMessage ?? "No results found"
+    emptyMessage ?? config?.emptyMessage ?? "没有找到结果"
 
   const [query, setQuery] = useState("")
   const [open, setOpen] = useState(autoFocus ?? false)
@@ -205,7 +205,7 @@ export default function SearchSelect<T extends SearchOption>({
             />
             <button
               type="button"
-              aria-label="Dismiss"
+              aria-label="关闭"
               className="absolute top-1/2 right-4 -translate-y-1/2 cursor-pointer rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden"
               onClick={() => {
                 setOpen(false)

@@ -3,6 +3,6 @@ import * as Auth from "@/components/auth"
 import { titleHead } from "@/lib/document-title"
 
 export const Route = createFileRoute("/auth/")({
-  head: titleHead("Sign in"),
+  head: titleHead("登录"),
   component: () => <Auth.Form.Account />,
 })

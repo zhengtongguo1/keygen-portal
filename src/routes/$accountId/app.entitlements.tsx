@@ -4,7 +4,7 @@ import { requirePermission } from "@/lib/permissions"
 import { titleHead } from "@/lib/document-title"
 
 export const Route = createFileRoute("/$accountId/app/entitlements")({
-  head: titleHead("Entitlements"),
+  head: titleHead("授权项"),
   component: () => <Page.App.Entitlements />,
   beforeLoad: ({ context }) =>
     requirePermission(context.queryClient, "entitlement.read"),

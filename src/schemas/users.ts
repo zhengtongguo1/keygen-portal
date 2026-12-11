@@ -6,12 +6,8 @@ import { UserRole } from "@/types/users"
 import { MetadataPairsSchema } from "@/schemas/metadata"
 
 const BaseShape = z.object({
-  email: z.string().trim().email("Email is invalid"),
-  password: z
-    .string()
-    .min(8, "Password must be at least 8 characters")
-    .nullable()
-    .optional(),
+  email: z.string().trim().email("电子邮箱地址无效"),
+  password: z.string().min(8, "密码必须至少为 8 个字符").nullable().optional(),
   firstName: z.string().trim().nullable().optional(),
   lastName: z.string().trim().nullable().optional(),
   role: z.nativeEnum(UserRole).optional(),
@@ -44,14 +40,12 @@ export type UpdateValues = z.output<typeof UpdateSchema>
 
 const PasswordShape = z
   .object({
-    oldPassword: z.string().min(1, "Current password is required"),
-    newPassword: z
-      .string()
-      .min(8, "New password must be at least 8 characters"),
-    confirmPassword: z.string().min(1, "Please confirm your new password"),
+    oldPassword: z.string().min(1, "需要当前密码"),
+    newPassword: z.string().min(8, "新密码必须至少 8 个字符"),
+    confirmPassword: z.string().min(1, "请确认您的新密码"),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
-    message: "Passwords do not match",
+    message: "密码不匹配",
     path: ["confirmPassword"],
   })
 
@@ -62,7 +56,7 @@ const PasswordRules = <S extends typeof PasswordShape>(schema: S): S => {
 export const PasswordSchema = PasswordRules(PasswordShape)
 
 const InviteShape = z.object({
-  email: z.string().trim().email("Email is invalid"),
+  email: z.string().trim().email("电子邮箱地址无效"),
   firstName: z.string().trim().nullable().optional(),
   lastName: z.string().trim().nullable().optional(),
   role: z.nativeEnum(UserRole),
@@ -76,7 +70,7 @@ const InviteRules = <S extends typeof InviteShape>(schema: S): S => {
 export const InviteSchema = InviteRules(InviteShape)
 
 const InvitesShape = z.object({
-  invites: z.array(InviteShape).min(1, "At least one teammate is required"),
+  invites: z.array(InviteShape).min(1, "至少需要一名团队成员"),
 })
 
 const InvitesRules = <S extends typeof InvitesShape>(schema: S): S => {

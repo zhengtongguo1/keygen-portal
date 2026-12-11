@@ -81,7 +81,7 @@ export default function EnvironmentDetails({
                 variant="success"
                 icon={<Check className="size-3" />}
                 value="Current"
-                tooltip="This is the environment you're currently in and where new resources will be created."
+                tooltip="这是您当前所处的环境，并将在其中创建新资源。"
                 className="px-1 text-xs"
               />
             )}
@@ -110,14 +110,14 @@ export default function EnvironmentDetails({
             onClick={onEditEnvironment}
             disabled={switching}
           >
-            Edit
+            编辑
           </Button>
           <Button
             variant="outline"
             onClick={() => setDeleteOpen(true)}
             disabled={switching}
           >
-            Delete
+            删除
           </Button>
           {!isCurrent && (
             <Tooltip>
@@ -126,7 +126,7 @@ export default function EnvironmentDetails({
                   {switching ? (
                     <Loading.Dots className="bg-background" />
                   ) : (
-                    "Switch"
+                    "切换"
                   )}
                 </Button>
               </TooltipTrigger>
@@ -136,7 +136,7 @@ export default function EnvironmentDetails({
                 sideOffset={4}
                 className="max-w-56 bg-background-4 text-wrap text-content-muted"
               >
-                Switch into this environment.
+                切换到这个环境。
               </TooltipContent>
             </Tooltip>
           )}
@@ -144,12 +144,12 @@ export default function EnvironmentDetails({
       </div>
 
       <div className="m-4 mt-0">
-        <CollapsibleCard title="Attributes">
+        <CollapsibleCard title="属性">
           <div className="flex flex-col space-y-4 md:flex-row md:space-y-0">
             <div className="flex-1 space-y-4">
               <Attribute.Field
                 variant="none"
-                label="Code"
+                label="代码"
                 value={
                   <Attribute.Value
                     type="raw"
@@ -160,7 +160,7 @@ export default function EnvironmentDetails({
               />
               <Attribute.Field
                 variant="none"
-                label="Isolation Strategy"
+                label="隔离策略"
                 value={
                   <Attribute.Value
                     type="enum"
@@ -176,7 +176,7 @@ export default function EnvironmentDetails({
             <div className="flex-1 space-y-4">
               <Attribute.Field
                 variant="none"
-                label="Created"
+                label="创建时间"
                 value={
                   <Attribute.Value
                     type="date"
@@ -187,7 +187,7 @@ export default function EnvironmentDetails({
               />
               <Attribute.Field
                 variant="none"
-                label="Updated"
+                label="更新时间"
                 value={
                   <Attribute.Value
                     type="date"
@@ -202,15 +202,15 @@ export default function EnvironmentDetails({
       </div>
 
       <ConfirmationModal
-        title={`Delete ${environment.attributes.name}`}
-        description="This will remove the environment and queue all resources for removal. This action cannot be undone."
+        title={`删除 ${environment.attributes.name}`}
+        description="这将删除环境并将所有资源排队等待删除。此操作无法撤消。"
         open={deleteOpen}
         disabled={loading}
         onClose={() => setDeleteOpen(false)}
         onConfirm={onDeleteEnvironment}
-        label="Delete"
+        label="删除"
         variant="destructive"
-        confirmText={environment.attributes.name || "delete environment"}
+        confirmText={environment.attributes.name || "删除环境"}
       />
     </>
   )

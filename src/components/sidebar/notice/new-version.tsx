@@ -11,11 +11,11 @@ export default function SidebarNoticeNewVersion({
 }: SidebarNoticeNewVersionProps) {
   return (
     <SidebarNoticeCard
-      title="A new version is available"
-      description="Refresh the page for the latest Portal updates."
+      title="有新版本可用"
+      description="刷新页面以获取最新的 Portal 更新。"
     >
       <Button size="sm" onClick={onReload}>
-        Refresh
+        刷新
       </Button>
     </SidebarNoticeCard>
   )

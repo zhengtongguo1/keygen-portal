@@ -27,7 +27,7 @@ export default function Pagination({
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm text-muted-foreground">Page {page}</span>
+      <span className="text-sm text-muted-foreground">页面 {page}</span>
 
       <Button
         variant="outline"

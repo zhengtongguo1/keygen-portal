@@ -92,11 +92,11 @@ export default function TokenDetails() {
       { id },
       {
         onSuccess: async () => {
-          toast({ message: "Token revoked", variant: "success" })
+          toast({ message: "令牌已撤销", variant: "success" })
           await back()
         },
         onError: () => {
-          toast({ message: "Failed to revoke token", variant: "error" })
+          toast({ message: "撤销令牌失败", variant: "error" })
         },
       },
     )
@@ -107,12 +107,12 @@ export default function TokenDetails() {
       { id },
       {
         onSuccess: (regenerated) => {
-          toast({ message: "Token regenerated", variant: "success" })
+          toast({ message: "令牌重新生成", variant: "success" })
           setOpen((prev) => ({ ...prev, regenerate: false }))
           setSecret(regenerated.attributes.token ?? null)
         },
         onError: () => {
-          toast({ message: "Failed to regenerate token", variant: "error" })
+          toast({ message: "重新生成令牌失败", variant: "error" })
         },
       },
     )
@@ -122,13 +122,13 @@ export default function TokenDetails() {
     <>
       <Property.Field
         icon={SquarePlus}
-        label="Created at"
+        label="创建于"
         type="date"
         value={token.attributes.created}
       />
       <Property.Field
         icon={SquarePen}
-        label="Updated at"
+        label="更新于"
         type="date"
         value={token.attributes.updated}
       />
@@ -143,7 +143,7 @@ export default function TokenDetails() {
   return (
     <section className="flex h-screen w-full">
       <DocumentTitle
-        title={`Token: ${token?.attributes.name || truncateId(id)}`}
+        title={`代币：${token?.attributes.name || truncateId(id)}`}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
@@ -154,7 +154,7 @@ export default function TokenDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Tokens
+                  令牌
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -179,7 +179,7 @@ export default function TokenDetails() {
                   setOpen((prev) => ({ ...prev, regenerate: true }))
                 }
               >
-                Regenerate
+                再生
               </Button>
             </Can>
             <Can permission="token.revoke">
@@ -188,7 +188,7 @@ export default function TokenDetails() {
                 disabled={isLoading}
                 onClick={() => setOpen((prev) => ({ ...prev, revoke: true }))}
               >
-                Revoke
+                撤销
               </Button>
             </Can>
           </div>
@@ -201,16 +201,11 @@ export default function TokenDetails() {
 
               {token.attributes.kind === "admin-token" && (
                 <Notice variant="warning" className="mb-8">
-                  <Notice.Title>
-                    Admin tokens should be used sparingly for API integrations.
-                  </Notice.Title>
+                  <Notice.Title>管理令牌应谨慎用于 API 集成。</Notice.Title>
                   <Notice.Description>
-                    Admin tokens are automatically revoked when the admin's
-                    password is changed, when its second factors are changed, or
-                    when the admin's role or permissions are changed. As such,
-                    we <strong>DO NOT</strong> recommend using admin tokens for
-                    API integrations. Doing so could cause your API integration
-                    to break unexpectedly.
+                    当管理员的密码更改、第二个因素更改或者管理员的角色或权限更改时，管理令牌将自动撤销。因此，我们{" "}
+                    <strong>不要</strong> 建议使用管理令牌进行 API
+                    集成。这样做可能会导致您的 API 集成意外中断。
                   </Notice.Description>
                 </Notice>
               )}
@@ -226,7 +221,7 @@ export default function TokenDetails() {
                   <TooltipBadge
                     variant="success"
                     value="Current"
-                    tooltip="This token authenticates your current Portal session."
+                    tooltip="该令牌验证您当前的门户会话。"
                     className="px-1 text-xs"
                   />
                 )}
@@ -235,7 +230,7 @@ export default function TokenDetails() {
                 <h1 className="font-owners-wide text-2xl font-medium">
                   {token.attributes.name || (
                     <span className="flex items-center text-lg font-normal text-content-disabled">
-                      {"(name not set)"}
+                      {"（未设置名称）"}
                     </span>
                   )}
                 </h1>
@@ -251,17 +246,17 @@ export default function TokenDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Attributes">
+                <CollapsibleCard title="属性">
                   <div className="flex flex-col space-y-4 md:flex-row md:space-y-0">
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
                         variant="none"
-                        label="Subtype"
+                        label="亚型"
                         value={
                           <Attribute.Value
                             type="raw"
                             value={token.attributes.kind}
-                            tooltip="The kind of token, derived from its bearer (e.g. admin-token, user-token)."
+                            tooltip="令牌的类型，源自其持有者（例如管理令牌、用户令牌）。"
                           />
                         }
                       />
@@ -269,7 +264,7 @@ export default function TokenDetails() {
                         <>
                           <Attribute.Field
                             variant="none"
-                            label="Activations"
+                            label="激活"
                             value={
                               <Attribute.Value
                                 type="raw"
@@ -280,7 +275,7 @@ export default function TokenDetails() {
                           />
                           <Attribute.Field
                             variant="none"
-                            label="Deactivations"
+                            label="停用"
                             value={
                               <Attribute.Value
                                 type="raw"
@@ -302,12 +297,12 @@ export default function TokenDetails() {
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
                         variant="none"
-                        label="Expiry"
+                        label="到期时间"
                         value={
                           <Attribute.Value
                             type="date"
                             value={token.attributes.expiry ?? null}
-                            emptyLabel="Never"
+                            emptyLabel="从未"
                             tooltip={TokenAttributeDescriptions.expiry}
                           />
                         }
@@ -316,7 +311,7 @@ export default function TokenDetails() {
                         <>
                           <Attribute.Field
                             variant="none"
-                            label="Max activations"
+                            label="最大激活次数"
                             value={
                               <Attribute.Value
                                 type="raw"
@@ -325,7 +320,7 @@ export default function TokenDetails() {
                                     ? String(token.attributes.maxActivations)
                                     : null
                                 }
-                                emptyLabel="Unlimited"
+                                emptyLabel="无限制"
                                 tooltip={
                                   TokenAttributeDescriptions.maxActivations
                                 }
@@ -334,7 +329,7 @@ export default function TokenDetails() {
                           />
                           <Attribute.Field
                             variant="none"
-                            label="Max deactivations"
+                            label="最大停用次数"
                             value={
                               <Attribute.Value
                                 type="raw"
@@ -343,7 +338,7 @@ export default function TokenDetails() {
                                     ? String(token.attributes.maxDeactivations)
                                     : null
                                 }
-                                emptyLabel="Unlimited"
+                                emptyLabel="无限制"
                                 tooltip={
                                   TokenAttributeDescriptions.maxDeactivations
                                 }
@@ -355,7 +350,7 @@ export default function TokenDetails() {
                     </div>
                   </div>
                   {!keygen.config.isCE && (
-                    <CollapsibleMenu title="Permissions" defaultOpen={false}>
+                    <CollapsibleMenu title="权限" defaultOpen={false}>
                       {token.attributes.permissions != null &&
                       token.attributes.permissions.length > 0 ? (
                         <div className="flex max-w-full flex-wrap gap-2">
@@ -372,14 +367,14 @@ export default function TokenDetails() {
                         </div>
                       ) : (
                         <p className="text-sm text-content-muted">
-                          No permissions defined.
+                          没有定义权限。
                         </p>
                       )}
                     </CollapsibleMenu>
                   )}
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
@@ -392,11 +387,11 @@ export default function TokenDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={token.relationships.environment?.data}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                         />
                       }
                     />
@@ -404,13 +399,13 @@ export default function TokenDetails() {
                 </CollapsibleCard>
 
                 {isMobile && (
-                  <CollapsibleCard title="Properties" contentClass="space-y-2">
+                  <CollapsibleCard title="属性" contentClass="space-y-2">
                     {properties}
                   </CollapsibleCard>
                 )}
 
                 {isMobile && (
-                  <CollapsibleCard title="Events">
+                  <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
                       filters={{ resource: { type: "token", id } }}
@@ -427,7 +422,7 @@ export default function TokenDetails() {
                     className="w-full text-content-muted"
                   >
                     <Logs className="mt-0.5 size-4 text-content-normal" />
-                    View All Attributes
+                    查看所有属性
                   </Button>
                 )}
               </div>
@@ -454,16 +449,14 @@ export default function TokenDetails() {
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
                 options={[
-                  { value: "overview", label: "Overview", icon: Menu },
-                  { value: "events", label: "Events", icon: GitFork },
+                  { value: "overview", label: "概述", icon: Menu },
+                  { value: "events", label: "事件", icon: GitFork },
                 ]}
               />
             </SidebarHeader>
             <SidebarContent>
               <TabsContent value="overview" className="space-y-4 p-4">
-                <Property.Section title="Properties">
-                  {properties}
-                </Property.Section>
+                <Property.Section title="属性">{properties}</Property.Section>
               </TabsContent>
 
               <TabsContent
@@ -485,7 +478,7 @@ export default function TokenDetails() {
                 className="w-full text-content-muted"
               >
                 <Logs className="mt-0.5 size-4 text-content-normal" />
-                View All Attributes
+                查看所有属性
               </Button>
             </SidebarFooter>
           </Sidebar>
@@ -494,9 +487,9 @@ export default function TokenDetails() {
 
       <ConfirmationModal
         open={open.revoke}
-        title="Revoke token"
+        title="撤销令牌"
         description={revokeTokenDescription(token)}
-        label="Revoke"
+        label="撤销"
         variant="destructive"
         disabled={revokeToken.isPending}
         onClose={() => setOpen((prev) => ({ ...prev, revoke: false }))}
@@ -505,9 +498,9 @@ export default function TokenDetails() {
 
       <ConfirmationModal
         open={open.regenerate}
-        title="Regenerate token"
-        description="This generates a new token value and immediately invalidates the current one. Any integration using the current value will stop working until it's updated."
-        label="Regenerate"
+        title="重新生成令牌"
+        description="这会生成一个新的令牌值并立即使当前令牌值失效。任何使用当前值的集成都将停止工作，直到更新为止。"
+        label="再生"
         variant="destructive"
         disabled={regenerateToken.isPending}
         onClose={() => setOpen((prev) => ({ ...prev, regenerate: false }))}

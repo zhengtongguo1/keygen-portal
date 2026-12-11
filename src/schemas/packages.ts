@@ -6,8 +6,8 @@ import { PackageEngine } from "@/types/packages"
 import { MetadataPairsSchema } from "@/schemas/metadata"
 
 const BaseShape = z.object({
-  name: z.string().trim().min(1, "Package name is required"),
-  key: z.string().trim().min(1, "Key is required"),
+  name: z.string().trim().min(1, "包名称为必填项"),
+  key: z.string().trim().min(1, "需要键名"),
   engine: z
     .enum([
       PackageEngine.PyPI,
@@ -23,7 +23,7 @@ const BaseShape = z.object({
 })
 
 const ProductShape = z.object({
-  productId: z.string().min(1, "Product is required"),
+  productId: z.string().min(1, "产品为必填项"),
 })
 
 const CreateShape = BaseShape.merge(ProductShape)

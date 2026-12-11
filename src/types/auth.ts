@@ -27,14 +27,13 @@ export enum OtpMethod {
 }
 
 export const OtpMethodToggleLabels: Readonly<Record<OtpMethod, string>> = {
-  [OtpMethod.Totp]: "Need to use a backup code?",
-  [OtpMethod.BackupCode]: "Use your authenticator app instead",
+  [OtpMethod.Totp]: "需要使用备份代码吗？",
+  [OtpMethod.BackupCode]: "请改用您的身份验证器应用程序",
 }
 
 export const OtpMethodInvalidMessages: Readonly<Record<OtpMethod, string>> = {
-  [OtpMethod.Totp]: "The code you entered is incorrect. Please try again.",
-  [OtpMethod.BackupCode]:
-    "The backup code you entered is incorrect or has already been used.",
+  [OtpMethod.Totp]: "您输入的代码不正确。请再试一次。",
+  [OtpMethod.BackupCode]: "您输入的备份代码不正确或已被使用。",
 }
 
 export interface AuthAttributes {
@@ -90,17 +89,14 @@ export interface AuthData {
 export type AuthResponse = APIResponse<AuthData>
 
 export const AuthFormFieldDescriptions: Readonly<Record<FieldNames, string>> = {
-  email: "The email address associated with your account.",
-  password: "The password for your account.",
-  newPassword: "Choose a new password. Must be at least 8 characters.",
-  confirmPassword: "Re-enter your new password to confirm it.",
-  slug: 'This can either be your Keygen account\'s "slug" or its unique ID.',
-  newSlug:
-    "A unique identifier for your account, used in URLs and API requests.",
-  remember: "Keep your session active on this device.",
-  otp: "The 6-digit code from your two-factor authentication app.",
-  backupCode:
-    "A single-use backup code you saved when you enabled two-factor authentication.",
-  environment:
-    'This can either be your environment\'s "code" or its unique ID.',
+  email: "与您的账户关联的电子邮箱地址。",
+  password: "您账户的密码。",
+  newPassword: "选择一个新密码。必须至少 8 个字符。",
+  confirmPassword: "重新输入您的新密码进行确认。",
+  slug: "这可以是您的 Keygen 账户的“slug”或其唯一 ID。",
+  newSlug: "您账户的唯一标识符，用于 URL 和 API 请求。",
+  remember: "在此设备上保持会话处于活动状态。",
+  otp: "来自双重身份验证应用程序的 6 位代码。",
+  backupCode: "您在启用双重身份验证时保存的一次性备份代码。",
+  environment: "这可以是您环境的“代码”或其唯一 ID。",
 } as const

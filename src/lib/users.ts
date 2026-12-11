@@ -67,7 +67,7 @@ export async function settleInviteUsers<
   )
 
   if (errors.length > 0) {
-    let message = "Field is invalid"
+    let message = "字段值无效"
     errors.forEach((error, index) => {
       message =
         error.reason.code === UserErrorCode.EmailTaken
@@ -81,7 +81,7 @@ export async function settleInviteUsers<
     })
 
     toast({
-      message: "Failed to invite teammate(s)",
+      message: "邀请团队成员失败",
       description: message,
       variant: "error",
     })
@@ -152,7 +152,7 @@ export async function settleCreateUsers<
   )
 
   if (errors.length > 0) {
-    let message = "Field is invalid"
+    let message = "字段值无效"
     errors.forEach((error, index) => {
       message =
         error.reason.code === UserErrorCode.EmailTaken
@@ -166,7 +166,7 @@ export async function settleCreateUsers<
     })
 
     toast({
-      message: "Failed to create user(s)",
+      message: "创建用户失败",
       description: message,
       variant: "error",
     })

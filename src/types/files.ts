@@ -33,8 +33,8 @@ export enum TtlMode {
 }
 
 export const TtlModeLabels: Readonly<Record<TtlMode, string>> = {
-  [TtlMode.Default]: "Default",
-  [TtlMode.Expiry]: "Match TTL with Expiry",
-  [TtlMode.None]: "No TTL",
-  [TtlMode.Custom]: "Custom Duration",
+  [TtlMode.Default]: "默认",
+  [TtlMode.Expiry]: "将 TTL 与到期时间匹配",
+  [TtlMode.None]: "无TTL",
+  [TtlMode.Custom]: "自定义时长",
 } as const

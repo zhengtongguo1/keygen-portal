@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 
 import { copyToClipboard } from "@/lib/clipboard"
-import { secondsLabel, formatFullDurationLabel } from "@/lib/temporal"
+import { formatFullDurationLabel } from "@/lib/temporal"
 
 export function DurationPopover({
   value,
@@ -25,12 +25,12 @@ export function DurationPopover({
       )}
       <div className="flex items-center justify-between">
         <span className="min-w-0 flex-1 truncate text-content-muted">
-          <span className="font-mono">{raw}</span> {secondsLabel(value)}
+          <span className="font-mono">{raw}</span> 秒
         </span>
         <Button
           variant="ghost"
           size="icon"
-          title="Copy duration in seconds"
+          title="复制持续时间（以秒为单位）"
           onClick={async (e) => {
             e.stopPropagation() // prevent click from propagating, e.g. selecting a table row
             await copyToClipboard(raw)

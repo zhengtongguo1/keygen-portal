@@ -64,7 +64,7 @@ export default function RequestLogDetails() {
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle title={`Request Log: ${id}`} />
+      <DocumentTitle title={`请求日志：${id}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">
@@ -74,7 +74,7 @@ export default function RequestLogDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Request Logs
+                  请求日志
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -105,7 +105,7 @@ export default function RequestLogDetails() {
                     variant={httpMethodBadgeVariant(
                       requestLog.attributes.method,
                     )}
-                    tooltip="The HTTP method of the request."
+                    tooltip="请求的HTTP方法。"
                     className="gap-0 px-1 font-mono text-xs hover:gap-1"
                   />
                   <TooltipBadge
@@ -116,7 +116,7 @@ export default function RequestLogDetails() {
                     tooltip={
                       HTTPStatusCodeDescriptions[
                         requestLog.attributes.status as HTTPStatusCode
-                      ] ?? "The HTTP response status code."
+                      ] ?? "HTTP 响应状态代码。"
                     }
                     className="gap-0 px-1 font-mono text-xs hover:gap-1"
                   />
@@ -134,52 +134,49 @@ export default function RequestLogDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Request" contentClass="p-0">
+                <CollapsibleCard title="请求" contentClass="p-0">
                   <Code
                     value={formatRequestLogRequest(requestLog.attributes)}
                   />
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Response" contentClass="p-0">
+                <CollapsibleCard title="回应" contentClass="p-0">
                   <Code
                     value={formatRequestLogResponse(requestLog.attributes)}
                   />
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={environment}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                           truncate
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Requestor"
+                      label="请求者"
                       value={<ResourceLink linkage={requestor} truncate />}
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Resource"
+                      label="资源"
                       value={<ResourceLink linkage={resource} truncate />}
                     />
                   </div>
                 </CollapsibleCard>
 
                 {isMobile && (
-                  <CollapsibleCard
-                    title="Other attributes"
-                    contentClass="space-y-2"
-                  >
-                    <CollapsibleMenu title="Properties" className="space-y-2">
+                  <CollapsibleCard title="其他属性" contentClass="space-y-2">
+                    <CollapsibleMenu title="属性" className="space-y-2">
                       <Attribute.Field
-                        label="Created at"
+                        label="创建于"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -190,7 +187,7 @@ export default function RequestLogDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="Updated at"
+                        label="更新于"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -221,23 +218,23 @@ export default function RequestLogDetails() {
           <Sidebar className="w-64 shrink-0" side="right">
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
-                options={[{ value: "overview", label: "Overview", icon: Menu }]}
+                options={[{ value: "overview", label: "概述", icon: Menu }]}
               />
             </SidebarHeader>
             <SidebarContent>
               <TabsContent value="overview">
                 {requestLog ? (
                   <>
-                    <Property.Section title="Properties" className="p-4">
+                    <Property.Section title="属性" className="p-4">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建于"
                         type="date"
                         value={requestLog.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新于"
                         type="date"
                         value={requestLog.attributes.updated}
                       />

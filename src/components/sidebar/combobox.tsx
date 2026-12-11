@@ -41,7 +41,7 @@ interface EnvironmentOption {
 const GLOBAL_ENVIRONMENT: EnvironmentOption = {
   id: "__global",
   code: null,
-  name: "Global",
+  name: "全局",
 }
 
 function CeCombobox(): React.ReactElement {
@@ -165,7 +165,7 @@ function EeCombobox(): React.ReactElement {
         <PopoverContent align="start" className="w-48 p-0">
           <Command>
             <CommandList>
-              <CommandGroup heading="Environments">
+              <CommandGroup heading="环境">
                 {environmentOptions.map((environment) => {
                   const selected = environment.id === currentEnvironment.id
 
@@ -194,7 +194,7 @@ function EeCombobox(): React.ReactElement {
                     }}
                     className="m-1 text-content-normal"
                   >
-                    Manage Environments
+                    管理环境
                   </CommandItem>
                 </div>
               )}
@@ -213,14 +213,13 @@ function EeCombobox(): React.ReactElement {
           open={openReauthenticate}
           onOpenChange={setOpenReauthenticate}
           environment={pendingEnvironment.code}
-          description="Switch environment"
+          description="切换环境"
           notice={
             <Notice>
               <p>
-                You're currently authenticated in the{" "}
-                <strong>{currentEnvironment.name}</strong> environment. To
-                switch to <strong>{pendingEnvironment.name}</strong>, re-enter
-                your password.
+                您目前已在以下位置通过身份验证{" "}
+                <strong>{currentEnvironment.name}</strong> 环境。要切换到{" "}
+                <strong>{pendingEnvironment.name}</strong>，重新输入您的密码。
               </p>
             </Notice>
           }

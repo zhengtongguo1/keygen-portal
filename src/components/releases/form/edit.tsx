@@ -123,7 +123,7 @@ export default function EditReleaseForm({
         })
 
       await updateRelease.mutateAsync(changes)
-      toast({ message: "Release updated", variant: "success" })
+      toast({ message: "发布已更新", variant: "success" })
     },
     [
       form,
@@ -141,19 +141,19 @@ export default function EditReleaseForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing release"
+          title="编辑现有版本"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update release"
+          errorMessage="更新版本失败"
           isPending={
             updateRelease.isPending ||
             attachConstraints.isPending ||
             detachConstraints.isPending ||
             changePackage.isPending
           }
-          submitLabel="Update"
+          submitLabel="更新"
           className="md:h-[74vh]!"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Releases.Form.Fields
                 schema="edit"
@@ -180,7 +180,7 @@ export default function EditReleaseForm({
 
           <Separator className="my-8" />
 
-          <Forms.Section.Columns title="Relationships">
+          <Forms.Section.Columns title="关联">
             <Forms.Section.Column>
               <Releases.Form.Fields
                 schema="edit"

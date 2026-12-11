@@ -5,7 +5,7 @@ import { titleHead } from "@/lib/document-title"
 import { requirePermission } from "@/lib/permissions"
 
 export const Route = createFileRoute("/$accountId/app/developers")({
-  head: titleHead("Developers"),
+  head: titleHead("开发者"),
   component: () => <Page.App.Settings.Developers />,
   beforeLoad: ({ context }) =>
     requirePermission(context.queryClient, "token.read"),

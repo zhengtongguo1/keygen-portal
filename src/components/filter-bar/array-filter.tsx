@@ -215,7 +215,7 @@ export default function ArrayFilter({
                   })
                 ) : (
                   <div className="px-2 py-1 text-xs text-content-subdued">
-                    No results found
+                    没有找到结果
                   </div>
                 )}
               </div>

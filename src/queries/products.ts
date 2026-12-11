@@ -18,7 +18,7 @@ export function useGetProduct(productId: string) {
       const response = await keygen.products.get({ id: productId })
 
       if (!response.data) {
-        throw new Error("Product not found")
+        throw new Error("未找到产品")
       }
 
       return response.data

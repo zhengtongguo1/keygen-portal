@@ -51,7 +51,7 @@ export default function EditArtifactForm({
       if (!artifact) return
 
       await updateArtifact.mutateAsync(pickDirtyValues(form, values))
-      toast({ message: "Artifact updated", variant: "success" })
+      toast({ message: "神器更新", variant: "success" })
     },
     [form, artifact, updateArtifact],
   )
@@ -60,11 +60,11 @@ export default function EditArtifactForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing artifact"
+          title="编辑现有构件"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update artifact"
+          errorMessage="更新构件失败"
           isPending={updateArtifact.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
           className="md:h-[48vh]!"
         >
           <Artifacts.Form.Fields
@@ -75,7 +75,7 @@ export default function EditArtifactForm({
 
           <Separator className="my-8" />
 
-          <Forms.Section.Columns title="Verification">
+          <Forms.Section.Columns title="验证">
             <Forms.Section.Column>
               <Artifacts.Form.Fields
                 schema="edit"

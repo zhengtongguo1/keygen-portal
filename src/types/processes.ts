@@ -54,23 +54,20 @@ export type ProcessListResponse = APIResponse<Process[]>
 export const ProcessAttributeDescriptions: Readonly<
   Record<keyof Writable<ProcessAttributes>, string>
 > = {
-  pid: "The unique pid of the process within the scope of the machine it belongs to.",
-  status: "The status of the process.",
-  lastHeartbeat: "The time at which the process last sent a heartbeat ping.",
-  nextHeartbeat:
-    "The time at which the process must send a heartbeat ping by to remain active.",
-  interval:
-    "The process must send heartbeat pings within this timeframe to remain alive.",
-  metadata:
-    "Store arbitrary key/value data on the process, e.g. hostname, IP, args, etc.",
+  pid: "进程在其所属设备范围内的唯一pid。",
+  status: "进程的状态。",
+  lastHeartbeat: "进程上次发送心跳 ping 的时间。",
+  nextHeartbeat: "进程必须发送心跳 ping 才能保持活动状态的时间。",
+  interval: "该进程必须在此时间范围内发送心跳 ping 才能保持活动状态。",
+  metadata: "在进程上存储任意键/值数据，例如主机名、IP、参数等",
 } as const
 
 export const ProcessFormFieldDescriptions: Readonly<
   typeof ProcessAttributeDescriptions & { machine: string }
 > = {
   ...ProcessAttributeDescriptions,
-  pid: "This can be an arbitrary string, but must be unique within the scope of the machine it belongs to.",
-  machine: "The machine that the process belongs to.",
+  pid: "这可以是任意字符串，但在其所属设备的范围内必须是唯一的。",
+  machine: "该进程所属的设备。",
 } as const
 
 export const ProcessCreateFormFieldDescriptions: typeof ProcessFormFieldDescriptions =
@@ -87,17 +84,16 @@ export const ProcessStatusDescriptions: Readonly<
   Record<ProcessStatus, string>
 > = {
   [ProcessStatus.Alive]:
-    "Process is alive and has sent a heartbeat ping within the required window.",
-  [ProcessStatus.Dead]:
-    "Process has not sent a heartbeat ping within the required window and is considered dead.",
+    "进程处于活动状态，并且已在所需的窗口内发送了心跳 ping。",
+  [ProcessStatus.Dead]: "进程未在所需的窗口内发送心跳 ping，因此被视为已死亡。",
   [ProcessStatus.Resurrected]:
-    "Process was previously dead but has sent a new heartbeat ping and is now alive again.",
+    "进程之前已死亡，但已发送新的心跳 ping，现在又恢复活动。",
 } as const
 
 export const ProcessStatusLabels: Readonly<Record<ProcessStatus, string>> = {
-  [ProcessStatus.Alive]: "Alive",
-  [ProcessStatus.Dead]: "Dead",
-  [ProcessStatus.Resurrected]: "Resurrected",
+  [ProcessStatus.Alive]: "活着",
+  [ProcessStatus.Dead]: "死了",
+  [ProcessStatus.Resurrected]: "复活",
 } as const
 
 export const ProcessStatusVariants: Readonly<

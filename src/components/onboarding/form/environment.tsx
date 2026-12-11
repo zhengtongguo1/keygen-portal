@@ -45,7 +45,7 @@ export default function EnvironmentOnboardingForm({
       await createEnvironment.mutateAsync(values)
 
       toast({
-        message: "Environment created",
+        message: "已创建环境",
         variant: "success",
       })
       fathom.track("onboarding: environment completed")
@@ -60,28 +60,23 @@ export default function EnvironmentOnboardingForm({
           onSubmit={handleSubmit}
           isPending={createEnvironment.isPending}
           description={
-            <BadgeGroup prefix="Creating a new" suffix="environment">
+            <BadgeGroup prefix="正在新建" suffix="环境">
               <BadgeGroupItem>
                 <Globe />
-                Shared
+                共享
               </BadgeGroupItem>
             </BadgeGroup>
           }
-          errorMessage="Failed to create environment"
-          submitLabel="Submit"
+          errorMessage="创建环境失败"
+          submitLabel="提交"
         >
-          <Forms.Section.Step
-            crumb="Environment attributes"
-            fields={["name", "code"]}
-          >
+          <Forms.Section.Step crumb="环境属性" fields={["name", "code"]}>
             <Notice className="m-4 mb-0 max-w-3xl">
               <Notice.Title>
-                You can use environments to separate your production data from
-                your integration and testing data.
+                您可以使用环境将生产数据与集成和测试数据分开。
               </Notice.Title>
               <Notice.Description>
-                This is useful for testing new features or integrations without
-                affecting production.
+                这对于测试新功能或集成而不影响生产非常有用。
               </Notice.Description>
             </Notice>
 
@@ -95,7 +90,7 @@ export default function EnvironmentOnboardingForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Environment attributes">
+            <Forms.Section.Card title="环境属性">
               <>
                 <Environments.Form.Fields
                   schema="create"
@@ -104,9 +99,8 @@ export default function EnvironmentOnboardingForm({
                 />
                 <Notice className="mt-4 w-fit">
                   <Notice.Description>
-                    The code is a unique identifier for the environment, and is
-                    typically used in API requests to specify which environment
-                    to use.
+                    该代码是环境的唯一标识符，通常在 API
+                    请求中用于指定要使用的环境。
                   </Notice.Description>
                 </Notice>
               </>
@@ -115,9 +109,9 @@ export default function EnvironmentOnboardingForm({
             <DocumentationLink
               page="environments"
               section="isolation-strategies"
-              message="For more information on isolation strategies and their effects, see"
+              message="有关隔离策略及其效果的更多信息，请参阅"
             >
-              Notes on isolation.
+              隔离注意事项。
             </DocumentationLink>
           </Forms.Section.Step>
         </Forms.Layout.Wizard>

@@ -118,7 +118,7 @@ export function useManageSubscription() {
       const url = response.meta?.url
       if (!url) {
         throw new APIError({
-          title: "Request Error",
+          title: "请求错误",
           detail: "Subscription management session missing URL.",
           code: "CLIENT_ERROR",
         })

@@ -141,12 +141,12 @@ export default function GuardModal({
                       disabled
                       className="w-full"
                     >
-                      Dismiss
+                      关闭
                     </Button>
                   </span>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-64 bg-background-4 text-pretty text-content-muted">
-                  Acknowledge the above before dismissing.
+                  在关闭之前确认上述内容。
                 </TooltipContent>
               </Tooltip>
             ) : (
@@ -156,7 +156,7 @@ export default function GuardModal({
                 onClick={() => handleOpenChange(false)}
                 className="max-w-48 flex-1 basis-1/2"
               >
-                Dismiss
+                关闭
               </Button>
             )}
             {action && (

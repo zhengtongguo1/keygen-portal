@@ -252,11 +252,7 @@ export default function SidebarPanel(): React.ReactElement {
         )}
       >
         <RailHeader className="flex flex-col items-center justify-center space-y-4 pt-6 pb-0">
-          <img
-            src="/logomark.svg"
-            alt="Keygen Logomark"
-            className="h-5 md:h-4"
-          />
+          <img src="/logomark.svg" alt="Keygen 标志" className="h-5 md:h-4" />
           <div
             className={cn(
               "overflow-hidden transition-all duration-200",
@@ -313,7 +309,7 @@ export default function SidebarPanel(): React.ReactElement {
               )}
             </DropdownMenuTrigger>
             <DropdownMenuContent className="ml-8 w-56">
-              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+              <DropdownMenuLabel>我的账户</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 {isCloud && can("account.billing.read") && (
@@ -322,7 +318,7 @@ export default function SidebarPanel(): React.ReactElement {
                       to="/$accountId/app/billing"
                       params={{ accountId: keygen.config.id }}
                     >
-                      Billing
+                      账单
                     </Link>
                   </DropdownMenuItem>
                 )}
@@ -331,24 +327,24 @@ export default function SidebarPanel(): React.ReactElement {
                     to="/$accountId/app/general"
                     params={{ accountId: keygen.config.id }}
                   >
-                    Settings
+                    设置
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSub>
-                  <DropdownMenuSubTrigger>Theme</DropdownMenuSubTrigger>
+                  <DropdownMenuSubTrigger>主题</DropdownMenuSubTrigger>
                   <DropdownMenuSubContent>
                     <DropdownMenuRadioGroup
                       value={theme}
                       onValueChange={setTheme}
                     >
                       <DropdownMenuRadioItem value="light">
-                        Light
+                        浅色
                       </DropdownMenuRadioItem>
                       <DropdownMenuRadioItem value="dark">
-                        Dark
+                        深色
                       </DropdownMenuRadioItem>
                       <DropdownMenuRadioItem value="system">
-                        System
+                        跟随系统
                       </DropdownMenuRadioItem>
                     </DropdownMenuRadioGroup>
                   </DropdownMenuSubContent>
@@ -362,7 +358,7 @@ export default function SidebarPanel(): React.ReactElement {
               </DropdownMenuItem>
               {keygen.config.supportEmail && (
                 <DropdownMenuItem asChild>
-                  <a href={`mailto:${keygen.config.supportEmail}`}>Support</a>
+                  <a href={`mailto:${keygen.config.supportEmail}`}>支持</a>
                 </DropdownMenuItem>
               )}
               <DropdownMenuItem asChild>
@@ -372,7 +368,7 @@ export default function SidebarPanel(): React.ReactElement {
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => logout.mutate()}>
-                Logout
+                退出
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -408,7 +404,7 @@ export default function SidebarPanel(): React.ReactElement {
                 )}
               >
                 {isMobile && <span className="text-lg">⌘</span>}
-                Quick actions / search...
+                快速操作/搜索...
                 {!isMobile && (
                   <kbd className="rounded-[3px] border-t border-content-subdued bg-background-3 px-1 text-xs text-nowrap text-content-subdued">
                     ⌘ K
@@ -462,7 +458,7 @@ export default function SidebarPanel(): React.ReactElement {
           {hasFavorites && (
             <SidebarGroup className="mt-2 pt-0">
               <SidebarMenu>
-                <SidebarGroupLabel>Favorites</SidebarGroupLabel>
+                <SidebarGroupLabel>收藏</SidebarGroupLabel>
                 {favorites.map((favorite) => {
                   const { label, linkProps, onRemove } =
                     favorite.kind === "route"

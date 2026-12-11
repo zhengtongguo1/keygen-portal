@@ -1,3 +1,30 @@
+# Keygen Portal 简体中文版
+
+Keygen Portal 是 Keygen 软件许可与分发 API 的 Web 管理后台，可用于管理产品、策略、许可证、设备、用户和发布版本。此仓库基于 [zhengtongguo1/keygen-portal](https://github.com/zhengtongguo1/keygen-portal)，默认使用简体中文。外部文档、Keygen API 返回的原始详情和用户数据仍按来源显示。
+
+## 本地体验
+
+安装 Node.js 22 或更高版本及 pnpm 10，然后运行：
+
+```sh
+git clone https://github.com/zhengtongguo1/keygen-portal-cn.git
+cd keygen-portal-cn
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+打开 [本地演示](http://localhost:5173/demo)。演示使用浏览器内的模拟数据，无需 Keygen 账户或 API 凭据。
+
+## 连接自己的 Keygen 实例
+
+将 `.env.sample` 复制为 `.env`，配置 API 主机、API 版本、部署模式和 Keygen 版本。单租户模式还需要配置账户 ID。Portal 与 Keygen API 通过 HTTPS 通信，本地 API 也需要浏览器信任的证书。
+
+运行 `pnpm build` 生成 `dist/`。如使用自己的 Web 服务器，配置单页应用路由回退和安全标头。具体变量与 Caddy、Nginx、Docker、Cloudflare Workers 的部署示例见下方[上游配置说明](#configuration)和[部署说明](#serve-portal)。
+
+项目采用 [Apache 2.0 许可证](LICENSE.md)。下文保留上游英文文档。
+
+---
+
 <a href="https://keygen.sh?ref=keygen-portal">
   <div>
     <img src="https://keygen.sh/images/logo-pill.png" width="200" alt="Keygen">

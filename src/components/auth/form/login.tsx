@@ -177,7 +177,7 @@ function EmailStep({
       const { errors } = await keygen.authenticate({ email, environment: env })
 
       if (!errors?.length) {
-        throw new Error("Service is unavailable.")
+        throw new Error("服务不可用。")
       }
 
       const err = errors[0] as {
@@ -195,7 +195,7 @@ function EmailStep({
             onSsoRequired(email, err.links.redirect)
           } else {
             toast({
-              message: "Single sign-on is unavailable.",
+              message: "单点登录不可用。",
               variant: "error",
             })
           }
@@ -203,18 +203,18 @@ function EmailStep({
         case AuthErrorCode.EmailInvalid:
           form.setError("email", {
             type: "manual",
-            message: "Invalid email. Please try again.",
+            message: "电子邮箱地址无效。请再试一次。",
           })
           break
         case AuthErrorCode.EnvironmentInvalid:
           toast({
-            message: "Environment not found.",
+            message: "未找到环境。",
             variant: "error",
           })
           break
         case AuthErrorCode.EnvironmentNotSupported:
           toast({
-            message: "Environments are unavailable.",
+            message: "环境不可用。",
             variant: "error",
           })
           break
@@ -228,7 +228,7 @@ function EmailStep({
         case AuthErrorCode.SsoStateInvalid:
         case AuthErrorCode.SsoSessionInvalid:
           toast({
-            message: "Single sign-on is unavailable.",
+            message: "单点登录不可用。",
             variant: "error",
           })
           break
@@ -238,7 +238,7 @@ function EmailStep({
     } catch (error) {
       console.error(error)
       toast({
-        message: "Service is unavailable. Please try again later.",
+        message: "服务不可用。请稍后重试。",
         variant: "error",
       })
     }
@@ -260,14 +260,14 @@ function EmailStep({
           >
             {!keygen.config.hasFixedAccount && <BackButton onClick={onBack} />}
             <Forms.Section.Header variant="auth" className="mb-1">
-              Sign in to your account
+              登录您的账户
             </Forms.Section.Header>
 
             {(!keygen.config.hasFixedAccount || !keygen.config.isCE) && (
               <div className="space-x-1 text-sm text-content-subdued select-none">
                 {!keygen.config.hasFixedAccount && (
                   <>
-                    Signing in to{" "}
+                    正在登录{" "}
                     {isMobile ? (
                       <Popover>
                         <PopoverTrigger onClick={(e) => e.stopPropagation()}>
@@ -280,14 +280,14 @@ function EmailStep({
                           sideOffset={4}
                           className="max-w-56 bg-background-4 text-content-muted"
                         >
-                          <strong>Not the right account?</strong>
+                          <strong>账户不正确？</strong>
                           <br />
                           <Link
                             to="/auth"
                             search={{ redirect, env }}
                             className="text-primary"
                           >
-                            Switch to a different one.
+                            切换其他选项。
                           </Link>
                         </PopoverContent>
                       </Popover>
@@ -309,8 +309,7 @@ function EmailStep({
                           sideOffset={4}
                           className="max-w-56 bg-background-4 text-wrap text-content-muted"
                         >
-                          <strong>Not the right account?</strong> Switch to a
-                          different one.
+                          <strong>账户不正确？</strong> 切换其他选项。
                         </TooltipContent>
                       </Tooltip>
                     )}
@@ -321,7 +320,7 @@ function EmailStep({
                     <TooltipTrigger asChild>
                       <button
                         type="button"
-                        aria-label="Switch environment"
+                        aria-label="切换环境"
                         onClick={() => setEnvironmentOpen(true)}
                         className={cn(
                           "inline-flex h-6 cursor-pointer items-center rounded-sm px-1.5 py-0.5 align-bottom",
@@ -347,11 +346,10 @@ function EmailStep({
                       {env ? (
                         <span className="font-mono">{truncate(env)}</span>
                       ) : (
-                        "Global"
+                        "全局"
                       )}
                       <br />
-                      <strong>Not the right environment?</strong> Switch to a
-                      different one.
+                      <strong>环境不对？</strong> 切换其他选项。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -369,7 +367,7 @@ function EmailStep({
               {isSubmitting ? (
                 <Loading.Dots className="bg-background" />
               ) : (
-                "Continue"
+                "继续"
               )}
             </Button>
           </form>
@@ -422,7 +420,7 @@ function PasswordStep({
           case AuthErrorCode.PasswordInvalid:
             form.setError("password", {
               type: "manual",
-              message: "Invalid password. Please try again.",
+              message: "密码无效。请再试一次。",
             })
             break
           case AuthErrorCode.OtpRequired:
@@ -439,7 +437,7 @@ function PasswordStep({
     } catch (error) {
       console.error(error)
       toast({
-        message: "Service is unavailable. Please try again later.",
+        message: "服务不可用。请稍后重试。",
         variant: "error",
       })
       onBack()
@@ -462,11 +460,11 @@ function PasswordStep({
           >
             <BackButton onClick={onBack} />
             <Forms.Section.Header variant="auth" className="mb-1">
-              Enter your password
+              输入您的密码
             </Forms.Section.Header>
 
             <div className="space-x-1 text-sm text-content-subdued select-none">
-              Signing in as{" "}
+              登录邮箱{" "}
               {isMobile ? (
                 <Popover>
                   <PopoverTrigger onClick={(e) => e.stopPropagation()}>
@@ -479,14 +477,14 @@ function PasswordStep({
                     sideOffset={4}
                     className="max-w-56 bg-background-4 text-content-muted"
                   >
-                    <strong>Not the right email?</strong>
+                    <strong>电子邮箱地址不正确？</strong>
                     <br />
                     <button
                       className="cursor-pointer text-primary"
                       type="button"
                       onClick={onBack}
                     >
-                      Switch to a different one.
+                      切换其他选项。
                     </button>
                   </PopoverContent>
                 </Popover>
@@ -508,8 +506,7 @@ function PasswordStep({
                     sideOffset={4}
                     className="max-w-56 bg-background-4 text-wrap text-content-muted"
                   >
-                    <strong>Not the right email?</strong> Switch to a different
-                    one.
+                    <strong>电子邮箱地址不正确？</strong> 切换其他选项。
                   </TooltipContent>
                 </Tooltip>
               )}
@@ -533,7 +530,7 @@ function PasswordStep({
                   params={{ accountId: keygen.config.id }}
                   search={{ email, env }}
                 >
-                  Forgot password?
+                  忘记密码？
                 </Link>
               </Button>
             </div>
@@ -549,7 +546,7 @@ function PasswordStep({
               {isSubmitting ? (
                 <Loading.Dots className="bg-background" />
               ) : (
-                "Sign in"
+                "登录"
               )}
             </Button>
           </form>
@@ -616,7 +613,7 @@ function VerifyStep({
             break
           case AuthErrorCode.PasswordInvalid:
             toast({
-              message: "Invalid password. Please try again.",
+              message: "密码无效。请再试一次。",
               variant: "error",
             })
             onPasswordInvalid()
@@ -632,7 +629,7 @@ function VerifyStep({
     } catch (error) {
       console.error(error)
       toast({
-        message: "Service is unavailable. Please try again later.",
+        message: "服务不可用。请稍后重试。",
         variant: "error",
       })
       onBack()
@@ -653,16 +650,16 @@ function VerifyStep({
             noValidate
             className="my-3 space-y-7"
           >
-            <BackButton label="Return to Login" onClick={onBack} />
+            <BackButton label="返回登录" onClick={onBack} />
             <Forms.Section.Header variant="auth">
               {otpMethod === OtpMethod.BackupCode
-                ? "Enter a backup code"
-                : "Enter your authentication code"}
+                ? "输入备份代码"
+                : "输入您的验证码"}
             </Forms.Section.Header>
             <p className="text-sm text-content-muted">
               {otpMethod === OtpMethod.BackupCode
-                ? "Enter one of the backup codes you saved when you enabled 2FA."
-                : "Check your 2FA app and enter the code to log in."}
+                ? "输入启用 2FA 时保存的备份代码之一。"
+                : "请输入双重身份验证应用中显示的验证码。"}
             </p>
 
             <div className="space-y-2">
@@ -703,7 +700,7 @@ function VerifyStep({
                 {isSubmitting ? (
                   <Loading.Dots className="bg-background" />
                 ) : (
-                  "Sign in"
+                  "登录"
                 )}
               </Button>
             )}
@@ -736,13 +733,10 @@ function SsoStep({
     <section className="flex w-80 flex-col justify-center">
       <div className="space-y-4">
         <BackButton onClick={onCancel} />
-        <Forms.Section.Header variant="auth">
-          Single sign-on required
-        </Forms.Section.Header>
+        <Forms.Section.Header variant="auth">需要单点登录</Forms.Section.Header>
         <p className="text-sm text-content-muted">
-          <b>Your organization requires single sign-on.</b> You will be
-          redirected to your organization's identity provider for
-          authentication.
+          <b>您的组织需要单点登录。</b>{" "}
+          您将被重定向到您组织的身份提供商进行身份验证。
         </p>
 
         <div className="mt-8 flex gap-2">
@@ -754,7 +748,7 @@ function SsoStep({
             disabled={loading}
             onClick={onCancel}
           >
-            Cancel
+            取消
           </Button>
           <Button
             type="button"
@@ -767,7 +761,7 @@ function SsoStep({
             {loading ? (
               <Loading.Dots className="bg-background" />
             ) : (
-              "Continue to IdP"
+              "继续使用 IdP"
             )}
           </Button>
         </div>

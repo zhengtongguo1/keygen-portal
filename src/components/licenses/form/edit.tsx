@@ -130,7 +130,7 @@ export default function EditLicenseForm({
         values: values.entitlements,
       })
       if (!entitlementIds) {
-        throw new Error("Failed to create entitlement(s)")
+        throw new Error("无法创建权利")
       }
 
       const settledUserIds = await settleCreateUsers({
@@ -139,7 +139,7 @@ export default function EditLicenseForm({
         values: values.users,
       })
       if (!settledUserIds) {
-        throw new Error("Failed to create user(s)")
+        throw new Error("创建用户失败")
       }
 
       const selectedEntitlementIds = entitlementIds.filter(
@@ -211,7 +211,7 @@ export default function EditLicenseForm({
           entitlementIds: attachEntitlementIds,
         })
 
-      toast({ message: "License updated", variant: "success" })
+      toast({ message: "许可证已更新", variant: "success" })
     },
     [
       form,
@@ -243,9 +243,9 @@ export default function EditLicenseForm({
         size="fullscreen"
       >
         <Forms.Layout.Sheet
-          title="Editing an existing license"
+          title="编辑现有许可证"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update license"
+          errorMessage="更新许可证失败"
           isPending={
             updateLicense.isPending ||
             changePolicy.isPending ||
@@ -258,10 +258,10 @@ export default function EditLicenseForm({
             attachUsers.isPending ||
             detachUsers.isPending
           }
-          submitLabel="Update"
+          submitLabel="更新"
           size="fullscreen"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Licenses.Form.Fields
                 schema="edit"
@@ -322,7 +322,7 @@ export default function EditLicenseForm({
 
           <Separator className="my-8" />
 
-          <Forms.Section.Columns title="Relationships">
+          <Forms.Section.Columns title="关联">
             <Forms.Section.Column>
               <Licenses.Form.Fields
                 schema="edit"

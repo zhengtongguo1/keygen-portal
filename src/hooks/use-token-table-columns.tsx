@@ -21,21 +21,21 @@ export function useTokenTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("kind", {
-        header: "Type",
+        header: "类型",
         cell: (info) => {
           const kind = info.getValue()
           return (
             <div className="flex items-center gap-2">
               <Badge variant="secondary">{TokenKindLabels[kind] ?? kind}</Badge>
               {isCurrentToken(info.row.original.id) && (
-                <Badge variant="success">Current</Badge>
+                <Badge variant="success">当前</Badge>
               )}
             </div>
           )
         },
       }),
       column.attr("name", {
-        header: "Name",
+        header: "名称",
       }),
       column.rel("bearer", {
         header: "Bearer",
@@ -46,24 +46,24 @@ export function useTokenTableColumns() {
       }),
       column.attr("expiry", {
         sortingFn: "datetime",
-        header: "Expiry",
+        header: "到期时间",
         cell: (info) => {
           const value = info.getValue()
           return value ? (
             <TimestampCell value={value} />
           ) : (
-            <Tables.EmptyCell label="Never" />
+            <Tables.EmptyCell label="从未" />
           )
         },
       }),
       column.attr("created", {
         sortingFn: "datetime",
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
       column.attr("updated", {
         sortingFn: "datetime",
-        header: "Updated",
+        header: "更新时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
     ],

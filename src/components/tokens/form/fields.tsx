@@ -169,7 +169,7 @@ function BearerTypeField() {
   const form = useFormContext<Schemas.Tokens.BaseValues>()
 
   return (
-    <Forms.Field.CardSelector title="Bearer type">
+    <Forms.Field.CardSelector title="令牌持有者类型">
       <FormField
         control={form.control}
         name="bearerKind"
@@ -261,7 +261,7 @@ function AdminBearerField({ fieldVariant }: { fieldVariant?: FieldVariant }) {
           disabled
           readOnly
           value={me ? getUserLabel(me) : ""}
-          disabledTooltip="Cannot be changed. Admin tokens can only be created under the current bearer."
+          disabledTooltip="此项无法更改。只能为当前持有者创建管理员令牌。"
         />
       </Forms.Field.Header>
     </FormItem>
@@ -329,7 +329,7 @@ function EnvironmentBearerSelect({ value, onChange }: BearerSelectProps) {
   return (
     <Select value={value ?? ""} onValueChange={onChange}>
       <SelectTrigger className="w-full">
-        <SelectValue placeholder="Select an environment" />
+        <SelectValue placeholder="选择环境" />
       </SelectTrigger>
       <SelectContent>
         {environments.map((environment) => (
@@ -360,7 +360,7 @@ function NameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Name"
+            label="名称"
             variant={fieldVariant}
             optional
             tooltip={TokenFormFieldDescriptions.name}
@@ -371,7 +371,7 @@ function NameField({
                   {...field}
                   value={field.value ?? ""}
                   variant="title"
-                  placeholder="Enter a token name..."
+                  placeholder="输入令牌名称..."
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus}
                   autoComplete="off"
@@ -381,7 +381,7 @@ function NameField({
                 <Input
                   {...field}
                   value={field.value ?? ""}
-                  placeholder="e.g. CI server, Production..."
+                  placeholder="例如CI 服务器、生产..."
                   autoFocus={autoFocus}
                   onChange={(e) => field.onChange(e.target.value || null)}
                 />
@@ -409,7 +409,7 @@ function ExpiryField({ fieldVariant }: { fieldVariant?: FieldVariant }) {
         return (
           <FormItem>
             <Forms.Field.Header
-              label="Expiry date"
+              label="有效期"
               variant={fieldVariant}
               optional
               tooltip={TokenFormFieldDescriptions.expiry}
@@ -428,7 +428,7 @@ function ExpiryField({ fieldVariant }: { fieldVariant?: FieldVariant }) {
                       {selectedDate ? (
                         format(selectedDate, "PPP")
                       ) : (
-                        <span>Select date</span>
+                        <span>选择日期</span>
                       )}
                       {field.value && (
                         <span
@@ -488,13 +488,13 @@ function MaxActivationsField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max activations"
+            label="最大激活次数"
             variant={fieldVariant}
             optional
             tooltip={TokenFormFieldDescriptions.maxActivations}
           >
             <FormControl>
-              <NumberInput {...field} placeholder="Unlimited" />
+              <NumberInput {...field} placeholder="无限制" />
             </FormControl>
           </Forms.Field.Header>
           <FormMessage />
@@ -518,13 +518,13 @@ function MaxDeactivationsField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max deactivations"
+            label="最大停用次数"
             variant={fieldVariant}
             optional
             tooltip={TokenFormFieldDescriptions.maxDeactivations}
           >
             <FormControl>
-              <NumberInput {...field} placeholder="Unlimited" />
+              <NumberInput {...field} placeholder="无限制" />
             </FormControl>
           </Forms.Field.Header>
           <FormMessage />
@@ -549,7 +549,7 @@ function PermissionsField({ fieldVariant }: { fieldVariant?: FieldVariant }) {
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Permissions"
+            label="权限"
             variant={fieldVariant}
             optional
             tooltip={TokenFormFieldDescriptions.permissions}
@@ -558,8 +558,8 @@ function PermissionsField({ fieldVariant }: { fieldVariant?: FieldVariant }) {
               value={field.value}
               onChange={field.onChange}
               options={PERMISSION_OPTIONS}
-              placeholder="Leave blank to inherit the bearer's permissions"
-              emptyDescription="Inheriting bearer permissions"
+              placeholder="留空继承持有者的权限"
+              emptyDescription="继承令牌持有者的权限"
             />
           </Forms.Field.Header>
           <FormMessage />

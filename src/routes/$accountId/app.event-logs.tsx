@@ -61,7 +61,7 @@ function validateSearch(
 }
 
 export const Route = createFileRoute("/$accountId/app/event-logs")({
-  head: titleHead("Event Logs"),
+  head: titleHead("事件日志"),
   component: () => <Page.App.EventLogs />,
   validateSearch,
   beforeLoad: ({ context }) =>

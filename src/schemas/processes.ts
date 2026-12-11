@@ -9,11 +9,11 @@ const BaseShape = z.object({
 })
 
 const PidShape = z.object({
-  pid: z.string().trim().min(1, "Pid is required"),
+  pid: z.string().trim().min(1, "PID 为必填项"),
 })
 
 const MachineRelationshipShape = z.object({
-  machineId: z.string().min(1, "Machine is required"),
+  machineId: z.string().min(1, "需要设备"),
 })
 
 const CreateShape = BaseShape.merge(PidShape).merge(MachineRelationshipShape)

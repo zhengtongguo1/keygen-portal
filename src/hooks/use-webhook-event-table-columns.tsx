@@ -26,7 +26,7 @@ export function useWebhookEventTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("endpoint", {
-        header: "Endpoint",
+        header: "端点",
         cell: (info) => (
           <span className="font-mono text-xs text-content-normal">
             {info.getValue()}
@@ -34,7 +34,7 @@ export function useWebhookEventTableColumns() {
         ),
       }),
       column.attr("event", {
-        header: "Event",
+        header: "活动",
         cell: (info) => {
           const event = info.getValue()
 
@@ -46,7 +46,7 @@ export function useWebhookEventTableColumns() {
         },
       }),
       column.attr("status", {
-        header: "Status",
+        header: "状态",
         cell: (info) => {
           const status = info.getValue()
 
@@ -61,11 +61,11 @@ export function useWebhookEventTableColumns() {
         },
       }),
       column.attr("lastResponseCode", {
-        header: "Last Response Code",
+        header: "最后响应代码",
         cell: (info) => {
           const code = info.getValue()
 
-          if (code == null) return <Tables.EmptyCell label="None" />
+          if (code == null) return <Tables.EmptyCell label="无" />
 
           return (
             <Badge variant={httpStatusBadgeVariant(code)} className="font-mono">
@@ -76,12 +76,12 @@ export function useWebhookEventTableColumns() {
       }),
       column.attr("created", {
         sortingFn: "datetime",
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
       column.attr("updated", {
         sortingFn: "datetime",
-        header: "Updated",
+        header: "更新时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
     ],

@@ -12,7 +12,7 @@ import {
 
 const BOOLEAN_OPTIONS = [
   { label: "Is", value: "true" },
-  { label: "Is not", value: "false" },
+  { label: "不是", value: "false" },
 ] as const
 
 export interface BooleanFilterProps {

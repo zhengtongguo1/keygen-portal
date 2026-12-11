@@ -11,6 +11,7 @@ import { type DurationOption, DurationPickerSegment } from "./duration-filter"
 import { type DateOption, DatePickerSegment } from "./date-filter"
 import { parseISODuration } from "@/lib/temporal"
 import { format, formatDuration, formatISO, parseISO } from "date-fns"
+import { zhCN } from "date-fns/locale/zh-CN"
 import { type LucideIcon } from "lucide-react"
 
 export type TemporalDurationOption = DurationOption & {
@@ -53,7 +54,7 @@ export default function TemporalFilter({
       ? currentValue
         ? format(parseISO(currentValue), "PPP")
         : ""
-      : formatDuration(parseISODuration(currentValue))
+      : formatDuration(parseISODuration(currentValue), { locale: zhCN })
 
   function handleOpChange(op: string) {
     const nextSelected = options.find((o) => o.op === op)

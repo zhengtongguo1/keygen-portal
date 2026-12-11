@@ -18,7 +18,7 @@ const BaseShape = z.object({
 const BaseRules = <S extends typeof BaseShape>(schema: S) =>
   schema.refine(
     (data) => data.bearerKind === TokenBearerKind.Admin || !!data.bearerId,
-    { message: "Select a bearer", path: ["bearerId"] },
+    { message: "请选择令牌持有者", path: ["bearerId"] },
   )
 
 export const BaseSchema = BaseRules(BaseShape)

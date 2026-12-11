@@ -87,8 +87,7 @@ function ConfirmStep({
     } catch (error) {
       if (error instanceof APIError && error.code === "TOO_MANY_REQUESTS") {
         toast({
-          message:
-            "You've requested too many reset links. Please wait a while before trying again.",
+          message: "您请求的重置链接过多。请稍等片刻后再重试。",
           variant: "error",
         })
         return
@@ -96,7 +95,7 @@ function ConfirmStep({
 
       console.error(error)
       toast({
-        message: "Service is unavailable. Please try again later.",
+        message: "服务不可用。请稍后重试。",
         variant: "error",
       })
     }
@@ -118,11 +117,10 @@ function ConfirmStep({
           >
             <div className="flex flex-col space-y-4">
               <Forms.Section.Header variant="auth">
-                Reset your password
+                重置您的密码
               </Forms.Section.Header>
               <p className="text-[13px] text-content-muted">
-                Enter the email address associated with your account, and we'll
-                send over a link to set a new one.
+                输入与您的账户关联的电子邮箱地址，我们将通过链接发送以设置新账户。
               </p>
               <Auth.Form.Fields include={["email"]} autoFocus="email" />
             </div>
@@ -137,7 +135,7 @@ function ConfirmStep({
                 {isSubmitting ? (
                   <Loading.Dots className="bg-background" />
                 ) : (
-                  "Continue"
+                  "继续"
                 )}
               </Button>
             </div>
@@ -156,12 +154,11 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
     try {
       await forgotPassword.mutateAsync({ email })
 
-      toast({ message: "We've resent the link.", variant: "success" })
+      toast({ message: "我们已重新发送该链接。", variant: "success" })
     } catch (error) {
       if (error instanceof APIError && error.code === "TOO_MANY_REQUESTS") {
         toast({
-          message:
-            "You've requested too many reset links. Please wait a while before trying again.",
+          message: "您请求的重置链接过多。请稍等片刻后再重试。",
           variant: "error",
         })
         return
@@ -169,7 +166,7 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
 
       console.error(error)
       toast({
-        message: "Service is unavailable. Please try again later.",
+        message: "服务不可用。请稍后重试。",
         variant: "error",
       })
     }
@@ -178,15 +175,12 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
   return (
     <section className="flex w-80 flex-col justify-center">
       <div className="flex flex-col space-y-4">
-        <BackButton
-          label="Return to Login"
-          className="justify-start md:hidden"
-        />
+        <BackButton label="返回登录" className="justify-start md:hidden" />
         <Forms.Section.Header variant="auth">
-          Check your inbox
+          检查您的收件箱
         </Forms.Section.Header>
         <div className="space-x-1 text-sm text-content-muted select-none">
-          <span>We sent a password reset link to</span>
+          <span>我们将密码重置链接发送至</span>
           {isMobile ? (
             <Popover>
               <PopoverTrigger onClick={(e) => e.stopPropagation()}>
@@ -199,14 +193,14 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
                 sideOffset={4}
                 className="max-w-56 bg-background-4 text-content-muted"
               >
-                <strong>Not the right email?</strong>
+                <strong>电子邮箱地址不正确？</strong>
                 <br />
                 <button
                   type="button"
                   onClick={onEdit}
                   className="cursor-pointer text-primary"
                 >
-                  Go back to enter a different one.
+                  返回输入另一项。
                 </button>
               </PopoverContent>
             </Popover>
@@ -228,15 +222,14 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
                 sideOffset={4}
                 className="max-w-56 bg-background-4 text-wrap text-content-muted"
               >
-                <strong>Not the right email?</strong> Go back to enter a
-                different one.
+                <strong>电子邮箱地址不正确？</strong> 返回输入另一项。
               </TooltipContent>
             </Tooltip>
           )}
         </div>
 
         <p className="text-sm text-content-normal">
-          Didn't get anything?{" "}
+          没有得到任何东西？{" "}
           <Button
             type="button"
             variant="link"
@@ -245,7 +238,7 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
             disabled={forgotPassword.isPending}
             onClick={onResend}
           >
-            Send it again
+            再发送一次
           </Button>
           .
         </p>
