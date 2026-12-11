@@ -22,7 +22,6 @@ import { settleCreateUsers } from "@/lib/users"
 import * as keygen from "@/keygen"
 import * as Forms from "@/components/forms"
 import * as Licenses from "@/components/licenses"
-import * as Permissions from "@/components/permissions"
 import DocumentationLink from "@/components/documentation-link"
 
 interface CreateLicenseFormProps {
@@ -314,21 +313,19 @@ export default function CreateLicenseForm({
             <DocumentationLink page="licenses" />
           </Forms.Section.Step>
 
-          <Forms.Section.Step crumb="许可证权限" fields={["permissions"]}>
-            <Forms.Section.Card title="许可权限">
-              {keygen.config.isCE ? (
-                <Permissions.Upgrade />
-              ) : (
+          {!keygen.config.isCE && (
+            <Forms.Section.Step crumb="许可证权限" fields={["permissions"]}>
+              <Forms.Section.Card title="许可权限">
                 <Licenses.Form.Fields
                   schema="create"
                   include={["permissions"]}
                   fieldVariant="stacking"
                 />
-              )}
-            </Forms.Section.Card>
+              </Forms.Section.Card>
 
-            <DocumentationLink page="licenses" />
-          </Forms.Section.Step>
+              <DocumentationLink page="licenses" />
+            </Forms.Section.Step>
+          )}
 
           <Forms.Section.Step
             crumb="其他配置"

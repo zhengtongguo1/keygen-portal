@@ -7,10 +7,7 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
-  CardFooter,
 } from "@/components/ui/card"
-
-import * as Motion from "@/components/motion"
 
 import { cn } from "@/lib/utils"
 
@@ -19,9 +16,7 @@ interface LockedOverlayProps {
   title: string
   description?: string
   icon?: ReactNode
-  action?: ReactNode
   className?: string
-  sticky?: boolean
 }
 
 export default function LockedOverlay({
@@ -29,29 +24,8 @@ export default function LockedOverlay({
   title,
   description,
   icon,
-  action,
   className,
-  sticky = false,
 }: LockedOverlayProps) {
-  if (sticky) {
-    return (
-      <Motion.Rise
-        className={cn(
-          "pointer-events-none sticky top-[calc(100dvh-min(75dvh,42rem))] z-20 -mb-[min(75dvh,42rem)] flex h-[min(75dvh,42rem)] w-full items-end justify-center bg-gradient-to-t from-background via-background/75 to-transparent px-4 pb-6",
-          className,
-        )}
-      >
-        <LockedOverlayCard
-          title={title}
-          description={description}
-          icon={icon}
-          action={action}
-          className="pointer-events-auto shadow-sm"
-        />
-      </Motion.Rise>
-    )
-  }
-
   return (
     <div className={cn("relative overflow-hidden", className)}>
       <div aria-hidden className="pointer-events-none h-full select-none">
@@ -65,7 +39,6 @@ export default function LockedOverlay({
           title={title}
           description={description}
           icon={icon}
-          action={action}
         />
       </div>
     </div>
@@ -76,18 +49,9 @@ function LockedOverlayCard({
   title,
   description,
   icon,
-  action,
-  className,
-}: Pick<LockedOverlayProps, "title" | "description" | "icon" | "action"> & {
-  className?: string
-}) {
+}: Pick<LockedOverlayProps, "title" | "description" | "icon">) {
   return (
-    <Card
-      className={cn(
-        "relative z-10 w-full max-w-sm items-start gap-4 rounded border-none p-4 text-left",
-        className,
-      )}
-    >
+    <Card className="relative z-10 w-full max-w-sm items-start gap-4 rounded border-none p-4 text-left">
       <CardHeader className="w-full px-0">
         <CardTitle className="flex items-start gap-2 text-sm">
           <span className="mt-0.5 text-content-muted">
@@ -99,8 +63,6 @@ function LockedOverlayCard({
           <CardDescription className="text-xs">{description}</CardDescription>
         )}
       </CardHeader>
-
-      {action && <CardFooter className="w-full px-0">{action}</CardFooter>}
     </Card>
   )
 }

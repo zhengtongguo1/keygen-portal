@@ -15,7 +15,6 @@ import {
 } from "@/queries/request-logs"
 
 import * as keygen from "@/keygen"
-import * as Skeletons from "@/components/skeletons"
 import * as RequestLogs from "@/components/request-logs"
 import DataTable from "@/components/data-table"
 import PageFooter from "@/components/page-footer"
@@ -70,23 +69,24 @@ export default function RequestLogList() {
     </ScrollArea>
   )
 
+  if (!isEE) {
+    return (
+      <section>
+        <PageHeader title="请求日志" />
+        <p className="px-4 py-6 text-sm text-content-muted md:px-6">
+          当前版本不提供请求日志。
+        </p>
+      </section>
+    )
+  }
+
   const content = (
     <>
       <div className="min-w-0 overflow-hidden border-b border-accent px-2 pt-2 pb-2.5 md:px-4">
         <RequestLogs.FilterBar filters={filters} onChange={setFilters} />
       </div>
 
-      <div className="min-h-0 flex-1 overflow-hidden">
-        {isEE ? (
-          requestLogList
-        ) : (
-          <RequestLogs.Upgrade className="h-full">
-            <ScrollArea className="h-full overflow-auto">
-              <Skeletons.RequestLogs />
-            </ScrollArea>
-          </RequestLogs.Upgrade>
-        )}
-      </div>
+      <div className="min-h-0 flex-1 overflow-hidden">{requestLogList}</div>
 
       <PageFooter>
         <Pagination

@@ -11,30 +11,20 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-import { ChevronRight, EllipsisVertical, RotateCcw } from "lucide-react"
-
-import { useMobile } from "@/hooks/use-mobile"
+import { EllipsisVertical, RotateCcw } from "lucide-react"
 
 import * as fathom from "@/fathom"
 
 import { toast } from "@/lib/toast"
-import { PRICING_URL } from "@/lib/url"
 
 import { resetMockData } from "@/demo"
 import { onDemoEngagement, recordDemoSection } from "@/demo/engagement"
 
-type BannerMode = "info" | "cta"
-
 const OFFSET = "1.75rem"
 
-let mode: BannerMode = "info"
-
 export default function DemoBanner() {
-  const isMobile = useMobile()
-
   const router = useRouter()
   const queryClient = useQueryClient()
-  const [message, setMessage] = useState<BannerMode>(() => mode)
   const [working, setWorking] = useState(false)
 
   useEffect(() => {
@@ -57,9 +47,6 @@ export default function DemoBanner() {
 
   useEffect(() => {
     return onDemoEngagement(() => {
-      mode = "cta"
-      setMessage("cta")
-
       fathom.track("engaged")
     })
   }, [])
@@ -89,23 +76,7 @@ export default function DemoBanner() {
       transition={{ duration: 0.25, ease: "easeOut" }}
       className="fixed inset-x-0 top-0 z-50 flex h-(--demo-offset) items-center justify-center gap-2 bg-primary px-10 text-white dark:text-background"
     >
-      <p className="text-center text-xs font-semibold">
-        {isMobile
-          ? "您正在体验演示。"
-          : message === "cta"
-            ? "可以免费开始使用 Keygen。"
-            : "您正在体验演示。准备好使用 Keygen 了吗？"}
-      </p>
-      <a
-        href={PRICING_URL}
-        target="_blank"
-        rel="noreferrer"
-        onClick={() => fathom.track(`cta clicked (${message})`)}
-        className="group flex items-center gap-1 text-xs font-semibold underline underline-offset-2"
-      >
-        创建账户
-        <ChevronRight className="size-3 transition-transform group-hover:translate-x-2" />
-      </a>
+      <p className="text-center text-xs font-semibold">您正在体验演示。</p>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button

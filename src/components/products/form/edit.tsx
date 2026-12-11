@@ -16,7 +16,6 @@ import { recordToMetadataPairs } from "@/schemas/metadata"
 
 import * as keygen from "@/keygen"
 import * as Forms from "@/components/forms"
-import * as Permissions from "@/components/permissions"
 import * as Products from "@/components/products"
 
 interface EditProductFormProps {
@@ -97,17 +96,15 @@ export default function EditProductForm({
           <Separator className="my-8" />
 
           <Forms.Section.Columns>
-            <Forms.Section.Column>
-              {keygen.config.isCE ? (
-                <Permissions.Upgrade />
-              ) : (
+            {!keygen.config.isCE && (
+              <Forms.Section.Column>
                 <Products.Form.Fields
                   schema="edit"
                   include={["permissions"]}
                   fieldVariant="stacking"
                 />
-              )}
-            </Forms.Section.Column>
+              </Forms.Section.Column>
+            )}
             <Forms.Section.Column>
               <Products.Form.Fields
                 schema="edit"

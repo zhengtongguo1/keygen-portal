@@ -18,7 +18,6 @@ import * as Schemas from "@/schemas"
 import * as keygen from "@/keygen"
 import * as Users from "@/components/users"
 import * as Forms from "@/components/forms"
-import * as Permissions from "@/components/permissions"
 import { Notice } from "@/components/notice"
 
 interface InviteUserFormProps {
@@ -77,12 +76,10 @@ export default function InviteUserForm({
             </Forms.Section.Column>
           </Forms.Section.Columns>
 
-          <Separator dashed className="my-8" />
-
-          {keygen.config.isCE ? (
-            <Permissions.Upgrade />
-          ) : (
+          {!keygen.config.isCE && (
             <>
+              <Separator dashed className="my-8" />
+
               <Users.Form.Fields
                 schema="invite"
                 include={["internalPermissions"]}

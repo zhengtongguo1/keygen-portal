@@ -12,7 +12,6 @@ import { settleRelationships } from "@/lib/relationships"
 
 import * as keygen from "@/keygen"
 import * as Forms from "@/components/forms"
-import * as Permissions from "@/components/permissions"
 import * as Users from "@/components/users"
 import DocumentationLink from "@/components/documentation-link"
 
@@ -126,21 +125,19 @@ export default function CreateUserForm({
             <DocumentationLink page="users" />
           </Forms.Section.Step>
 
-          <Forms.Section.Step crumb="用户权限" fields={["permissions"]}>
-            <Forms.Section.Card title="用户权限">
-              {keygen.config.isCE ? (
-                <Permissions.Upgrade />
-              ) : (
+          {!keygen.config.isCE && (
+            <Forms.Section.Step crumb="用户权限" fields={["permissions"]}>
+              <Forms.Section.Card title="用户权限">
                 <Users.Form.Fields
                   schema="create"
                   include={["permissions"]}
                   fieldVariant="stacking"
                 />
-              )}
-            </Forms.Section.Card>
+              </Forms.Section.Card>
 
-            <DocumentationLink page="users" />
-          </Forms.Section.Step>
+              <DocumentationLink page="users" />
+            </Forms.Section.Step>
+          )}
 
           <Forms.Section.Step crumb="其他配置" fields={["groupId", "metadata"]}>
             <Forms.Section.Card title="附加配置">

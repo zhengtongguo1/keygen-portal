@@ -1,6 +1,5 @@
 import { useState } from "react"
 
-import { Button } from "@/components/ui/button"
 import {
   Tooltip,
   TooltipContent,
@@ -37,7 +36,6 @@ import {
   HEATMAP_RANGE_OPTIONS,
   LEADERBOARD_RANGE_OPTIONS,
 } from "@/lib/analytics"
-import { PRICING_URL } from "@/lib/url"
 
 import GaugeCard from "./gauge-card"
 import EventCharts from "./event-charts"
@@ -53,16 +51,6 @@ const requestUsagePercentFormatter = new Intl.NumberFormat(undefined, {
   style: "percent",
 })
 
-function UpgradeButton() {
-  return (
-    <Button size="sm" asChild>
-      <a href={PRICING_URL} target="_blank" rel="noreferrer">
-        查看定价
-      </a>
-    </Button>
-  )
-}
-
 function AnalyticsPermissionLockedOverlay() {
   return (
     <LockedOverlay
@@ -73,23 +61,6 @@ function AnalyticsPermissionLockedOverlay() {
     >
       <Skeletons.AnalyticsCharts.Dashboard static />
     </LockedOverlay>
-  )
-}
-
-function AnalyticsUpgrade({ upgradeRequired }: { upgradeRequired: boolean }) {
-  const title = upgradeRequired ? "分析是一项付费服务" : "分析是 EE 产品"
-  const description = upgradeRequired
-    ? "查看整个账户的历史分析。升级到付费级别以解锁更深入的见解。"
-    : "查看整个账户的历史分析。升级到 Keygen EE 以解锁更深入的见解。"
-
-  return (
-    <LockedOverlay
-      sticky
-      icon={<Lock className="size-4" />}
-      title={title}
-      description={description}
-      action={<UpgradeButton />}
-    />
   )
 }
 
@@ -147,7 +118,7 @@ function RequestUsageSummary({
             ) : (
               "全局"
             )}
-            环境的统数量据。
+            环境的统计数据。
             {hasLimit && "每日限额由所有环境共用。"}
           </TooltipContent>
         </Tooltip>
@@ -161,14 +132,12 @@ function AnalyticsContent({
   canUseActivity,
   canUseEvents,
   canUseLeaderboards,
-  upgradeRequired,
   requestDailyLimit,
 }: {
   canUseGaugeSparks: boolean
   canUseActivity: boolean
   canUseEvents: boolean
   canUseLeaderboards: boolean
-  upgradeRequired: boolean
   requestDailyLimit?: number | null
 }) {
   const isMobile = useMobile()
@@ -212,10 +181,6 @@ function AnalyticsContent({
     0,
   )
   const showRequestUsage = activityCanLoad && !requestGaugeLoading
-  const hasLockedAnalytics =
-    !canUseActivity || !canUseEvents || !canUseLeaderboards
-  const shouldShowAnalyticsUpgrade =
-    hasLockedAnalytics && activityVisibility.hasEntered
 
   return (
     <div className="space-y-6">
@@ -265,85 +230,68 @@ function AnalyticsContent({
         />
       </section>
 
-      <div className="relative">
-        {shouldShowAnalyticsUpgrade && (
-          <AnalyticsUpgrade upgradeRequired={upgradeRequired} />
-        )}
-
-        <div className="space-y-6">
-          <section ref={activityVisibility.ref} className="space-y-3">
-            <SectionHeader
-              title="活动"
-              icon={Activity}
-              rangeDays={activityRangeDays}
-              options={SPARK_RANGE_OPTIONS}
-              onRangeChange={setActivityRangeSelection}
+      {canUseActivity && (
+        <section ref={activityVisibility.ref} className="space-y-3">
+          <SectionHeader
+            title="活动"
+            icon={Activity}
+            rangeDays={activityRangeDays}
+            options={SPARK_RANGE_OPTIONS}
+            onRangeChange={setActivityRangeSelection}
+          />
+          <div className="grid gap-4 xl:grid-cols-2">
+            <ActivityChart
+              title="请求"
+              data={requests}
+              expectedMetrics={REQUEST_METRICS}
+              range={activityRange}
+              isLoading={!activityCanLoad || requestsLoading}
+              action={
+                showRequestUsage ? (
+                  <RequestUsageSummary
+                    count={requestCountToday}
+                    limit={requestDailyLimit}
+                  />
+                ) : null
+              }
+              actionClassName="row-span-1 max-w-[min(30rem,58vw)] self-center"
             />
-            {canUseActivity ? (
-              <div className="grid gap-4 xl:grid-cols-2">
-                <ActivityChart
-                  title="请求"
-                  data={requests}
-                  expectedMetrics={REQUEST_METRICS}
-                  range={activityRange}
-                  isLoading={!activityCanLoad || requestsLoading}
-                  action={
-                    showRequestUsage ? (
-                      <RequestUsageSummary
-                        count={requestCountToday}
-                        limit={requestDailyLimit}
-                      />
-                    ) : null
-                  }
-                  actionClassName="row-span-1 max-w-[min(30rem,58vw)] self-center"
-                />
-                <ActivityChart
-                  title="验证"
-                  data={validations}
-                  expectedMetrics={VALIDATION_METRICS}
-                  range={activityRange}
-                  isLoading={!activityCanLoad || validationsLoading}
-                />
-              </div>
-            ) : (
-              <Skeletons.AnalyticsCharts.Activity />
-            )}
-          </section>
-
-          <section ref={eventVisibility.ref} className="space-y-3">
-            <SectionHeader
-              title="事件"
-              icon={Activity}
-              rangeDays={eventRangeDays}
-              options={SPARK_RANGE_OPTIONS}
-              onRangeChange={setEventRangeDays}
+            <ActivityChart
+              title="验证"
+              data={validations}
+              expectedMetrics={VALIDATION_METRICS}
+              range={activityRange}
+              isLoading={!activityCanLoad || validationsLoading}
             />
-            {canUseEvents ? (
-              <EventCharts range={eventRange} enabled={eventCanLoad} />
-            ) : (
-              <Skeletons.AnalyticsCharts.Events />
-            )}
-          </section>
+          </div>
+        </section>
+      )}
 
-          <section ref={leaderboardVisibility.ref} className="space-y-3">
-            <SectionHeader
-              title="排行榜"
-              icon={BarChart3}
-              rangeDays={leaderboardRangeDays}
-              options={LEADERBOARD_RANGE_OPTIONS}
-              onRangeChange={setLeaderboardRangeDays}
-            />
-            {canUseLeaderboards ? (
-              <Leaderboards
-                range={leaderboardRange}
-                enabled={leaderboardCanLoad}
-              />
-            ) : (
-              <Skeletons.AnalyticsCharts.Leaderboards />
-            )}
-          </section>
-        </div>
-      </div>
+      {canUseEvents && (
+        <section ref={eventVisibility.ref} className="space-y-3">
+          <SectionHeader
+            title="事件"
+            icon={Activity}
+            rangeDays={eventRangeDays}
+            options={SPARK_RANGE_OPTIONS}
+            onRangeChange={setEventRangeDays}
+          />
+          <EventCharts range={eventRange} enabled={eventCanLoad} />
+        </section>
+      )}
+
+      {canUseLeaderboards && (
+        <section ref={leaderboardVisibility.ref} className="space-y-3">
+          <SectionHeader
+            title="排行榜"
+            icon={BarChart3}
+            rangeDays={leaderboardRangeDays}
+            options={LEADERBOARD_RANGE_OPTIONS}
+            onRangeChange={setLeaderboardRangeDays}
+          />
+          <Leaderboards range={leaderboardRange} enabled={leaderboardCanLoad} />
+        </section>
+      )}
     </div>
   )
 }
@@ -378,7 +326,6 @@ export default function Dashboard() {
       canUseActivity={!isCE}
       canUseEvents={!isCE && !isFreePlan}
       canUseLeaderboards={!isCE && !isFreePlan}
-      upgradeRequired={isFreePlan}
       requestDailyLimit={isCloud ? plan?.attributes.maxReqs : null}
     />
   )
