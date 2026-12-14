@@ -40,7 +40,7 @@ export default function CreateProcessForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Processes.CreateValues) => {
       const process = await createProcess.mutateAsync(values)
-      toast({ message: "进程产生", variant: "success" })
+      toast({ message: "进程已启动", variant: "success" })
       await navigateToResource(process)
     },
     [createProcess, navigateToResource],
@@ -52,9 +52,9 @@ export default function CreateProcessForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createProcess.isPending}
-          submitLabel="生成"
-          description="催生新流程"
-          errorMessage="无法生成进程"
+          submitLabel="启动进程"
+          description="启动新进程"
+          errorMessage="启动进程失败"
         >
           <Forms.Section.Step
             crumb="进程属性"
@@ -70,7 +70,7 @@ export default function CreateProcessForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="流程属性">
+            <Forms.Section.Card title="进程属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Processes.Form.Fields

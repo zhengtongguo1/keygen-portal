@@ -293,7 +293,7 @@ export default function PermissionSelect({
           className="flex min-h-0 flex-1 flex-col bg-transparent"
           filter={permissionFilter}
         >
-          <CommandInput placeholder="搜索权限..." />
+          <CommandInput placeholder="搜索权限…" />
 
           <div ref={listRef} className="relative min-h-0 flex-1">
             <CommandList className="h-full max-h-none overflow-hidden [&_[cmdk-list-sizer]]:h-full">

@@ -149,7 +149,7 @@ export default function CreatePolicyForm({
         values: values.entitlements,
       })
       if (!createdEntitlementIds) {
-        throw new Error("无法创建权利")
+        throw new Error("无法创建授权项")
       }
 
       const policy = await createPolicy.mutateAsync({
@@ -364,7 +364,7 @@ function TemplatesSelectionForm({
       >
         <Forms.Section.Header>
           <Forms.Section.Title className="text-base">
-            新策略
+            新建策略
           </Forms.Section.Title>
           <Forms.Section.Description className="text-sm">
             选择适用于该策略的所有参数
@@ -374,7 +374,7 @@ function TemplatesSelectionForm({
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <ScrollArea className="h-[calc(100vh-15rem)] md:w-3xl">
             <div className="space-y-8">
-              <Forms.Field.CardSelector title="时机">
+              <Forms.Field.CardSelector title="有效期类型">
                 <FormField
                   control={form.control}
                   name="timing"
@@ -570,7 +570,7 @@ function TemplatesForm({
               {selection.timing === TimingTemplates.Perpetual && (
                 <BadgeGroupItem>
                   <InfinityIcon />
-                  永久的
+                  永久
                 </BadgeGroupItem>
               )}
               {selection.timing === TimingTemplates.Timed && (
@@ -635,7 +635,7 @@ function TemplatesForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="一般属性">
+            <Forms.Section.Card title="常规属性">
               <Policies.Form.Fields
                 schema="create"
                 include={["product"]}
@@ -663,7 +663,7 @@ function TemplatesForm({
                 "transferStrategy",
               ]}
             >
-              <Forms.Section.Card title="时机">
+              <Forms.Section.Card title="有效期类型">
                 <Policies.Form.Fields schema="create" include={["duration"]} />
                 <Forms.Section.Toggled>
                   <Forms.Section.Columns>
@@ -774,7 +774,7 @@ function TemplatesForm({
                 "processLeasingStrategy",
               ]}
             >
-              <Forms.Section.Card title="基于流程的配置">
+              <Forms.Section.Card title="基于进程的配置">
                 <Policies.Form.Fields
                   schema="create"
                   include={["maxProcesses"]}

@@ -59,7 +59,7 @@ export default function CreateMachineForm({
       const { ownerId, groupId } = values
 
       await settleRelationships({
-        message: "设备启动",
+        message: "设备已激活",
         steps: [
           ownerId && {
             failure: "未能分配所有者",
@@ -91,7 +91,7 @@ export default function CreateMachineForm({
           }
           submitLabel="激活"
           description="激活新设备"
-          errorMessage="设备启动失败"
+          errorMessage="激活设备失败"
         >
           <Forms.Section.Step
             crumb="常规属性"
@@ -107,7 +107,7 @@ export default function CreateMachineForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="一般属性">
+            <Forms.Section.Card title="常规属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Machines.Form.Fields

@@ -53,10 +53,10 @@ export type PackageFilters = {
 export const PackageAttributeDescriptions: Readonly<
   Record<keyof Writable<PackageAttributes>, string>
 > = {
-  name: "便于识别的包名称。",
-  key: "包的设备可读密钥。",
+  name: "便于识别的软件包名称。",
+  key: "供程序识别软件包的标识符。",
   engine: "包分发引擎。其中之一：pypi、tauri、rubygems、npm、oci 或 raw。",
-  metadata: "这可用于存储包的任意键值数据，例如用于簿记或展示目的。",
+  metadata: "以键值对形式保存软件包的自定义信息。",
 } as const
 
 export const PackageFormFieldDescriptions: Readonly<
@@ -65,7 +65,7 @@ export const PackageFormFieldDescriptions: Readonly<
   }
 > = {
   ...PackageAttributeDescriptions,
-  key: "包的设备可读密钥。每个产品必须是唯一的。",
+  key: "供程序识别软件包的标识符。同一产品下的标识符必须唯一。",
   product: "该包所属的产品。",
 }
 
@@ -96,7 +96,7 @@ export const PackageEngineDescriptions: Readonly<
 
 export const PackageEngineLabels: Readonly<Record<PackageEngine, string>> = {
   [PackageEngine.PyPI]: "PyPI",
-  [PackageEngine.Tauri]: "金牛座",
+  [PackageEngine.Tauri]: "Tauri",
   [PackageEngine.RubyGems]: "RubyGems",
   [PackageEngine.Npm]: "npm",
   [PackageEngine.OCI]: "OCI",

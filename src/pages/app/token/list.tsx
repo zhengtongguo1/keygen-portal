@@ -47,7 +47,7 @@ export default function TokensList() {
             disabled={isLoading}
             onClick={() => setCreateOpen(true)}
           >
-            新代币
+            新建令牌
           </Button>
         </Can>
       </PageHeader>

@@ -404,7 +404,7 @@ export default function LicenseExpirationHeatmap({
             {!isMobile && !expanded && (
               <div className="group flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm">
                 <span className="min-w-0 flex-1 truncate text-content-muted">
-                  单击加载许可证...
+                  单击加载许可证…
                 </span>
               </div>
             )}
@@ -441,7 +441,7 @@ export default function LicenseExpirationHeatmap({
 function EmptyHeatmap({ isMobile }: { isMobile: boolean }) {
   return (
     <EmptyChart
-      message="没有该范围的热图数据。"
+      message="所选时段暂无热图数据。"
       className={isMobile ? "h-[218px]" : "h-28"}
     />
   )

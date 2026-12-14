@@ -187,7 +187,7 @@ const FILTER_PRESETS: ReadonlyArray<FilterPreset> = [
   },
   {
     id: "machines-dead",
-    label: "死机",
+    label: "心跳超时的设备",
     icon: MonitorOff,
     type: "machines",
     search: { status: HeartbeatStatus.Dead },

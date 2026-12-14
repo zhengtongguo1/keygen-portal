@@ -80,7 +80,7 @@ export default function ArtifactAdvancedDialog({
                   },
                   {
                     value: "inspect",
-                    label: "检查构件",
+                    label: "查看构件详情",
                     icon: CurlyBraces,
                   },
                 ]}

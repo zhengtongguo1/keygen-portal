@@ -142,7 +142,7 @@ export default function SecurityPage() {
               <>
                 <div className="flex flex-col space-y-2">
                   <h2 className="font-owners-wide text-lg text-content-loud">
-                    会议
+                    会话
                   </h2>
                   <p className="font-owners-text text-sm text-content-muted">
                     Review and revoke where you&apos;re signed in.

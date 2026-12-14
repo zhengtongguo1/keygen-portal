@@ -19,7 +19,7 @@ export function useGetEntitlement(entitlementId: string) {
       const response = await keygen.entitlements.get({ id: entitlementId })
 
       if (!response.data) {
-        throw new Error("未找到权利")
+        throw new Error("未找到授权项")
       }
 
       return response.data

@@ -111,10 +111,10 @@ export default function GroupDetails() {
   const handleDeleteGroup = async () => {
     try {
       await removeGroup.mutateAsync()
-      toast({ message: "群组已删除", variant: "success" })
+      toast({ message: "分组已删除", variant: "success" })
       await back()
     } catch {
-      toast({ message: "删除群组失败", variant: "error" })
+      toast({ message: "删除分组失败", variant: "error" })
     }
   }
 
@@ -291,7 +291,7 @@ export default function GroupDetails() {
                 </CollapsibleCard>
 
                 <CollapsibleCard
-                  title="业主"
+                  title="所有者"
                   subtitle={
                     <Badge className="ml-2 min-h-5 min-w-5 text-sm text-content-muted">
                       {owners.length}
@@ -525,14 +525,14 @@ export default function GroupDetails() {
 
       <ConfirmationModal
         title={`删除 ${group?.attributes.name}`}
-        description="您确定要删除该群组吗？此操作无法撤消。"
+        description="您确定要删除该分组吗？此操作无法撤消。"
         open={open.delete}
         disabled={groupLoading}
         onClose={() => toggleOpen("delete", false)}
         onConfirm={handleDeleteGroup}
         label="删除"
         variant="destructive"
-        confirmText={group?.attributes.name || "删除组"}
+        confirmText={group?.attributes.name || "删除分组"}
       />
 
       {group && (

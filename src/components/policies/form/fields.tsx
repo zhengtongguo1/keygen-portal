@@ -668,7 +668,7 @@ function NameField({
                 <Input
                   {...field}
                   variant="title"
-                  placeholder="输入策略名称..."
+                  placeholder="输入策略名称…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? field.value.length === 0}
                   autoComplete="off"
@@ -676,7 +676,7 @@ function NameField({
               ) : (
                 <Input
                   {...field}
-                  placeholder="输入策略名称..."
+                  placeholder="输入策略名称…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -793,7 +793,7 @@ function AuthenticationStrategyField({
                   data-invalid={!!fieldState.error}
                   autoFocus={autoFocus}
                 >
-                  <SelectValue placeholder="选择策略..." />
+                  <SelectValue placeholder="选择策略…" />
                 </SelectTrigger>
               </FormControl>
               <SelectContent>
@@ -1021,7 +1021,7 @@ function ExpirationBasisField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="到期依据"
+            label="有效期起算时间"
             variant={fieldVariant}
             tooltip={descriptions.expirationBasis}
           >
@@ -1089,7 +1089,7 @@ function RenewalBasisField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="续展依据"
+            label="续订起算时间"
             variant={fieldVariant}
             tooltip={descriptions.renewalBasis}
           >
@@ -1217,7 +1217,7 @@ function TransferStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="转会策略"
+            label="转移策略"
             variant={fieldVariant}
             tooltip={descriptions.transferStrategy}
           >
@@ -1296,7 +1296,7 @@ function RequireHeartbeatField({
             >
               <FormControl>
                 <SelectTrigger className="w-full" autoFocus={autoFocus}>
-                  <SelectValue placeholder="选择一个..." />
+                  <SelectValue placeholder="选择一个…" />
                 </SelectTrigger>
               </FormControl>
               <SelectContent>
@@ -1413,7 +1413,7 @@ function HeartbeatBasisField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="心跳基础"
+            label="心跳计时起点"
             variant={fieldVariant}
             tooltip={descriptions.heartbeatBasis}
           >
@@ -1477,7 +1477,7 @@ function HeartbeatCullStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="心跳剔除策略"
+            label="心跳超时处理"
             variant={fieldVariant}
             tooltip={descriptions.heartbeatCullStrategy}
           >
@@ -1541,7 +1541,7 @@ function HeartbeatResurrectionStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="心跳复活攻略"
+            label="心跳恢复策略"
             variant={fieldVariant}
             tooltip={descriptions.heartbeatResurrectionStrategy}
           >
@@ -1650,7 +1650,7 @@ function MachineUniquenessStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="设备独特性策略"
+            label="设备指纹唯一性"
             variant={fieldVariant}
             tooltip={descriptions.machineUniquenessStrategy}
           >
@@ -1762,7 +1762,7 @@ function ComponentUniquenessStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="组件独特性策略"
+            label="组件指纹唯一性"
             variant={fieldVariant}
             tooltip={descriptions.componentUniquenessStrategy}
           >
@@ -1818,7 +1818,7 @@ function ComponentMatchingStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="元件匹配策略"
+            label="组件匹配策略"
             variant={fieldVariant}
             tooltip={descriptions.componentMatchingStrategy}
           >
@@ -2687,7 +2687,7 @@ function CheckInIntervalField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="签到间隔"
+            label="签入间隔单位"
             variant={fieldVariant}
             tooltip={descriptions.checkInInterval}
           >
@@ -2754,7 +2754,7 @@ function CheckInIntervalCountField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="签到间隔数量"
+            label="签入间隔数值"
             variant={fieldVariant}
             tooltip={descriptions.checkInIntervalCount}
           >
@@ -2818,7 +2818,7 @@ function ProcessLeasingStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="流程租赁策略"
+            label="进程租赁策略"
             variant={fieldVariant}
             tooltip={descriptions.processLeasingStrategy}
           >
@@ -3019,7 +3019,7 @@ function UsePoolField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="使用泳池"
+            label="使用密钥池"
             variant="inline"
             tooltip={descriptions.usePool}
           >
@@ -3129,7 +3129,7 @@ function RequireCheckInField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="需要办理入住手续"
+            label="要求定期签入"
             variant="inline"
             tooltip={descriptions.requireCheckIn}
           >
@@ -3184,14 +3184,14 @@ function AttachEntitlementsField({
       name="entitlements.attach"
       render={({ field }) => (
         <FormItem>
-          <FormLabel>附加现有权利</FormLabel>
+          <FormLabel>关联已有授权项</FormLabel>
           <FormControl>
             <Search.MultiSelect
               value={field.value ?? []}
               onChange={field.onChange}
               options={attachableEntitlements}
               resource="entitlements"
-              placeholder="搜索权利"
+              placeholder="搜索授权项"
             />
           </FormControl>
           <FormMessage />
@@ -3226,7 +3226,7 @@ function CreateEntitlementsField({
 
   return (
     <div className="mt-4 space-y-3">
-      <FormLabel>创建权利</FormLabel>
+      <FormLabel>创建授权项</FormLabel>
       {fields.map((f, i) => (
         <div key={f.id} className="flex items-start gap-2">
           <FormField
@@ -3235,7 +3235,7 @@ function CreateEntitlementsField({
             render={({ field }) => (
               <FormItem className="flex-1">
                 <FormControl>
-                  <Input placeholder="输入姓名..." {...field} />
+                  <Input placeholder="输入姓名…" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -3247,7 +3247,7 @@ function CreateEntitlementsField({
             render={({ field }) => (
               <FormItem className="flex-1">
                 <FormControl>
-                  <Input placeholder="输入代码..." {...field} />
+                  <Input placeholder="输入代码…" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -3272,7 +3272,7 @@ function CreateEntitlementsField({
         onClick={() => append({ name: "", code: "" })}
         className="text-content-muted"
       >
-        + 新的权利
+        + 新建授权项
       </Button>
     </div>
   )

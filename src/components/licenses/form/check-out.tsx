@@ -126,7 +126,7 @@ export default function CheckOutLicenseForm({
           },
           onError: () => {
             toast({
-              message: "未能检查许可证",
+              message: "签出许可证失败",
               variant: "error",
             })
           },
@@ -161,8 +161,8 @@ export default function CheckOutLicenseForm({
             onSubmit={handleCheckOut}
             autoClose={false}
             isPending={checkOutLicense.isPending}
-            submitLabel="结帐许可证"
-            description="检查许可证"
+            submitLabel="签出许可证"
+            description="签出许可证"
           >
             <Forms.Section.Step crumb="包含关联资源" fields={["include"]}>
               <Forms.Section.Card title="关联">
@@ -174,14 +174,14 @@ export default function CheckOutLicenseForm({
                       <Forms.Field.Header
                         label="关联"
                         variant="stacking"
-                        tooltip="选择要包含在许可证文件中的资源关系（如果有）。"
+                        tooltip="选择要写入许可证文件的关联资源。"
                       >
                         <FormControl>
                           <MultiSelect
                             value={field.value ?? []}
                             onChange={(value) => field.onChange(value ?? [])}
                             options={INCLUDE_OPTIONS}
-                            placeholder="选择关系..."
+                            placeholder="选择关联资源…"
                           />
                         </FormControl>
                       </Forms.Field.Header>
@@ -193,7 +193,7 @@ export default function CheckOutLicenseForm({
             </Forms.Section.Step>
 
             <Forms.Section.Step crumb="有效期" fields={["ttlMode", "ttl"]}>
-              <Forms.Section.Card title="生存时间">
+              <Forms.Section.Card title="文件有效期">
                 <FormField
                   control={form.control}
                   name="ttlMode"
@@ -202,7 +202,7 @@ export default function CheckOutLicenseForm({
                       <Forms.Field.Header
                         label="TTL"
                         variant="stacking"
-                        tooltip="生存时间 (TTL) 定义许可证文件过期之前的时间。如果未设置 TTL，许可证文件的 TTL 将默认为 30 天。"
+                        tooltip="许可证文件的有效期（TTL），默认为 30 天。"
                       >
                         <Select
                           value={field.value}
@@ -321,7 +321,7 @@ export default function CheckOutLicenseForm({
 
               <div className="space-y-2 px-8 text-sm text-content-subdued">
                 <p>
-                  签出许可证将生成一个许可证文件，该文件可以在离线/气隙环境中解码和使用。
+                  签出后会生成许可证文件，可在离线或物理隔离的环境中解码和使用。
                 </p>
                 <ul className="list-inside list-disc space-y-2">
                   <li>
@@ -354,11 +354,11 @@ export default function CheckOutLicenseForm({
         <GuardModal
           open={open}
           onOpenChange={handleOpenChange}
-          title="结账总结"
+          title="签出摘要"
           warning={
             "Once this modal is closed, the license file cannot be read again.\nPlease download the file and store it in a safe location before continuing."
           }
-          acknowledgment="我已了解，或已下载或复制许可证文件。"
+          acknowledgment="我已了解以上信息，或已保存许可证文件。"
           action={{
             label: "下载文件",
             onClick: () => downloadBlob(certificate, `license-${id}.lic`),

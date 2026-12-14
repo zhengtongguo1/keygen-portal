@@ -50,7 +50,7 @@ export default function MachinesList() {
             disabled={machinesLoading}
             onClick={() => setOpen(true)}
           >
-            新机
+            激活设备
           </Button>
         </Can>
       </PageHeader>

@@ -106,7 +106,7 @@ export default function DisableSecondFactorForm({
                           autoCapitalize="none"
                           autoCorrect="off"
                           spellCheck={false}
-                          placeholder="输入备份代码..."
+                          placeholder="输入备份代码…"
                           className="font-mono"
                         />
                       ) : (

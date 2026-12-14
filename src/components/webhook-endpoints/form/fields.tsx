@@ -213,7 +213,7 @@ function SubscriptionsField({
                   value: event,
                 }))}
                 includeWildcard
-                placeholder="选择活动..."
+                placeholder="选择活动…"
                 autoFocus={autoFocus}
               />
             </FormControl>
@@ -257,7 +257,7 @@ function SignatureAlgorithmField({
                   data-invalid={!!fieldState.error}
                   autoFocus={autoFocus}
                 >
-                  <SelectValue placeholder="选择算法..." />
+                  <SelectValue placeholder="选择算法…" />
                 </SelectTrigger>
               </FormControl>
               <SelectContent>
@@ -304,7 +304,7 @@ function ApiVersionField({
                   data-invalid={!!fieldState.error}
                   autoFocus={autoFocus}
                 >
-                  <SelectValue placeholder="选择版本..." />
+                  <SelectValue placeholder="选择版本…" />
                 </SelectTrigger>
               </FormControl>
               <SelectContent>

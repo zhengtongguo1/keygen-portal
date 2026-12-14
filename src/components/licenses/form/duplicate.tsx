@@ -144,7 +144,7 @@ export default function DuplicateLicenseForm({
         values: values.entitlements,
       })
       if (!entitlementIds) {
-        throw new Error("无法创建权利")
+        throw new Error("无法创建授权项")
       }
 
       const settledUserIds = await settleCreateUsers({

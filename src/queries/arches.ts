@@ -15,7 +15,7 @@ export function useGetArch(archId: string) {
       const response = await keygen.arches.get({ id: archId })
 
       if (!response.data) {
-        throw new Error("未找到拱门")
+        throw new Error("未找到架构")
       }
 
       return response.data

@@ -113,7 +113,7 @@ export default function ArtifactUploadDialog({
               {error
                 ? error
                 : progress < 100
-                  ? `正在上传...${progress}%`
+                  ? `正在上传…${progress}%`
                   : "上传完成"}
             </span>
           </div>

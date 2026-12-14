@@ -50,7 +50,7 @@ export default function ReleasesList() {
             disabled={releasesLoading}
             onClick={() => setOpen(true)}
           >
-            新发布
+            新建版本
           </Button>
         </Can>
         <Releases.Form.Create open={open} onOpenChange={setOpen} />

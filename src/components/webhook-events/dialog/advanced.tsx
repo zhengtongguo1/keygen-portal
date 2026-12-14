@@ -78,7 +78,7 @@ export default function AdvancedDialog({
                   },
                   {
                     value: "inspect",
-                    label: "检查事件",
+                    label: "查看事件详情",
                     icon: CurlyBraces,
                   },
                 ]}

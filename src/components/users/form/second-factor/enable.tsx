@@ -166,7 +166,7 @@ function PasswordStep({
                         {...field}
                         type="password"
                         toggle={true}
-                        placeholder="输入您的密码..."
+                        placeholder="输入您的密码…"
                         autoFocus
                         autoComplete="current-password"
                       />
@@ -245,7 +245,7 @@ function SetupStep({
                 下载身份验证器应用程序
               </h3>
               <p className="text-sm text-content-muted">
-                下载并安装身份验证器应用程序，例如 <b>奥蒂</b>
+                下载并安装身份验证器应用程序，例如 <b>Authy</b>
                 ，在您的手机或平板电脑上。
               </p>
             </div>

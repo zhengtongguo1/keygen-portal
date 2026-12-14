@@ -30,7 +30,7 @@ interface TagInputProps {
 export default function TagInput({
   name,
   options,
-  placeholder = "添加项目...",
+  placeholder = "添加项目…",
   delimiters = ["Enter", "Tab", ","],
   disabled,
   autoFocus,
@@ -156,7 +156,7 @@ export default function TagInput({
 
             {filtered.length === 0 && (
               <CommandEmpty className="flex px-2 py-3 text-xs text-nowrap">
-                <span>没有匹配项。新闻 </span>
+                <span>没有匹配项。按 </span>
                 <kbd className="mx-2 rounded-[3px] border-t border-content-subdued bg-background-5 px-1 text-xs text-nowrap text-content-muted">
                   输入
                 </kbd>{" "}

@@ -223,7 +223,7 @@ function NameField({
                   {...field}
                   value={field.value || ""}
                   variant="title"
-                  placeholder="输入设备名称..."
+                  placeholder="输入设备名称…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus}
                   autoComplete="off"
@@ -232,7 +232,7 @@ function NameField({
                 <Input
                   {...field}
                   value={field.value || ""}
-                  placeholder="输入设备名称..."
+                  placeholder="输入设备名称…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -272,7 +272,7 @@ function FingerprintField({
               <Input
                 {...field}
                 value={field.value || ""}
-                placeholder="输入设备指纹..."
+                placeholder="输入设备指纹…"
                 autoFocus={autoFocus}
                 autoComplete="off"
               />
@@ -353,7 +353,7 @@ function PlatformField({
               <Input
                 {...field}
                 value={field.value || ""}
-                placeholder="进入平台..."
+                placeholder="进入平台…"
                 autoFocus={autoFocus}
               />
             </FormControl>
@@ -392,7 +392,7 @@ function HostnameField({
               <Input
                 {...field}
                 value={field.value || ""}
-                placeholder="输入主机名..."
+                placeholder="输入主机名…"
                 autoFocus={autoFocus}
               />
             </FormControl>
@@ -431,7 +431,7 @@ function IpField({
               <Input
                 {...field}
                 value={field.value || ""}
-                placeholder="输入IP地址..."
+                placeholder="输入IP地址…"
                 autoFocus={autoFocus}
               />
             </FormControl>

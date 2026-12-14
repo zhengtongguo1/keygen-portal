@@ -138,7 +138,7 @@ function NameField({
                   {...field}
                   value={field.value || ""}
                   variant="title"
-                  placeholder="输入组件名称..."
+                  placeholder="输入组件名称…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus}
                   autoComplete="off"
@@ -147,7 +147,7 @@ function NameField({
                 <Input
                   {...field}
                   value={field.value || ""}
-                  placeholder="输入组件名称..."
+                  placeholder="输入组件名称…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -187,7 +187,7 @@ function FingerprintField({
               <Input
                 {...field}
                 value={field.value || ""}
-                placeholder="输入组件指纹..."
+                placeholder="输入组件指纹…"
                 autoFocus={autoFocus}
                 autoComplete="off"
               />

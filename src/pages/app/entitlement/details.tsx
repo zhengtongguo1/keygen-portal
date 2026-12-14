@@ -100,7 +100,7 @@ export default function EntitlementDetails() {
     deleteEntitlement.mutate(undefined, {
       onSuccess: async () => {
         toast({
-          message: "权利已删除",
+          message: "授权项已删除",
           variant: "success",
         })
         await back()
@@ -110,7 +110,7 @@ export default function EntitlementDetails() {
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle title={`权利：${entitlement?.attributes.name || id}`} />
+      <DocumentTitle title={`授权项：${entitlement?.attributes.name || id}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">
@@ -351,14 +351,14 @@ export default function EntitlementDetails() {
 
       <ConfirmationModal
         title={`删除 ${entitlement?.attributes.name}`}
-        description="您确定要删除此权利吗？"
+        description="您确定要删除此授权项吗？"
         open={open.delete}
         disabled={entitlementLoading}
         onClose={() => toggleOpen("delete", false)}
         onConfirm={handleDeleteEntitlement}
         label="删除"
         variant="destructive"
-        confirmText={entitlement?.attributes.name || "删除权利"}
+        confirmText={entitlement?.attributes.name || "删除授权项"}
       />
 
       {entitlement && (

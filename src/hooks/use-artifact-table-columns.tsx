@@ -42,7 +42,7 @@ export function useArtifactTableColumns() {
         header: "平台",
       }),
       column.attr("arch", {
-        header: "拱门",
+        header: "架构",
       }),
       column.attr("status", {
         header: "状态",

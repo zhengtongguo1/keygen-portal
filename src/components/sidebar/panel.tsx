@@ -404,7 +404,7 @@ export default function SidebarPanel(): React.ReactElement {
                 )}
               >
                 {isMobile && <span className="text-lg">⌘</span>}
-                快速操作/搜索...
+                搜索或执行命令…
                 {!isMobile && (
                   <kbd className="rounded-[3px] border-t border-content-subdued bg-background-3 px-1 text-xs text-nowrap text-content-subdued">
                     ⌘ K

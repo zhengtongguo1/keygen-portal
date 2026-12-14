@@ -123,7 +123,7 @@ export default function EditReleaseForm({
         })
 
       await updateRelease.mutateAsync(changes)
-      toast({ message: "发布已更新", variant: "success" })
+      toast({ message: "版本已更新", variant: "success" })
     },
     [
       form,
@@ -141,7 +141,7 @@ export default function EditReleaseForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="编辑现有版本"
+          title="编辑版本"
           onSubmit={handleSubmit}
           errorMessage="更新版本失败"
           isPending={

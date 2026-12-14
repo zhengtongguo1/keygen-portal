@@ -86,7 +86,7 @@ export default function DuplicatePolicyForm({
         values: values.entitlements,
       })
       if (!createdEntitlementIds) {
-        throw new Error("无法创建权利")
+        throw new Error("无法创建授权项")
       }
 
       const created = await createPolicy.mutateAsync({

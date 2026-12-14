@@ -28,20 +28,22 @@ export default function NotFound() {
       <DocumentTitle title="找不到页面" />
       <div className="flex flex-col">
         <div className="w-full border-b border-accent p-4">
-          <h1 className="font-owners-wide text-xl">错误404</h1>
+          <h1 className="font-owners-wide text-xl">404 未找到页面</h1>
         </div>
         <div className="flex flex-col gap-2 p-4">
-          <p className="text-content-muted">找不到您要查找的页面或资源。</p>
+          <p className="text-content-muted">您访问的页面或资源不存在。</p>
           {keygen.config.supportEmail && (
             <p className="text-xs text-content-subdued">
-              如果此错误是意外的，并且问题仍然存在，请{" "}
+              如果问题持续出现，请
               <a
                 href={`mailto:${keygen.config.supportEmail}`}
                 className="text-secondary underline transition-colors duration-200 hover:text-content-loud"
               >
-                伸出手
+                联系我们
               </a>
-              {keygen.config.isCloud ? " 联系 Keygen 工程师。" : " 获取支持。"}
+              {keygen.config.isCloud
+                ? "，由 Keygen 工程师协助处理。"
+                : "获取支持。"}
             </p>
           )}
         </div>
@@ -52,12 +54,12 @@ export default function NotFound() {
                 to="/$accountId/app/dashboard"
                 params={{ accountId: dashboardAccountId }}
               >
-                转到仪表板
+                前往控制台
               </Link>
             </Button>
           ) : (
             <Button asChild size="lg" className="w-full md:w-48">
-              <Link to="/">回家吧</Link>
+              <Link to="/">返回首页</Link>
             </Button>
           )}
         </div>

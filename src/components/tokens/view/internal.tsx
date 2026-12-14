@@ -49,7 +49,7 @@ export default function InternalTokensPage() {
             onClick={() => setCreateOpen(true)}
             className="border-none bg-background-4 dark:bg-background-2"
           >
-            新代币
+            新建令牌
           </Button>
         </div>
       </Can>
@@ -82,7 +82,7 @@ export default function InternalTokensPage() {
                 onClick={() => setViewAllOpen(true)}
                 className="h-12 rounded-t-none border-t border-accent text-sm text-primary transition-colors hover:bg-background-2"
               >
-                查看所有代币
+                查看所有令牌
               </Button>
             )}
           </>

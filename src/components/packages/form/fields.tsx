@@ -148,7 +148,7 @@ function NameField({
                   {...field}
                   value={field.value ?? ""}
                   variant="title"
-                  placeholder="输入包名..."
+                  placeholder="输入软件包名…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? (field.value ?? "").length === 0}
                   autoComplete="off"
@@ -157,7 +157,7 @@ function NameField({
                 <Input
                   {...field}
                   value={field.value ?? ""}
-                  placeholder="输入包名..."
+                  placeholder="输入软件包名…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />

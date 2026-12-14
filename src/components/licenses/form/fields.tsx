@@ -401,7 +401,7 @@ function NameField({
                   {...field}
                   value={field.value ?? ""}
                   variant="title"
-                  placeholder="输入许可证名称..."
+                  placeholder="输入许可证名称…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? !field.value}
                   autoComplete="off"
@@ -410,7 +410,7 @@ function NameField({
                 <Input
                   {...field}
                   value={field.value ?? ""}
-                  placeholder="输入许可证名称..."
+                  placeholder="输入许可证名称…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -1241,7 +1241,7 @@ function PermissionsField({
               includeNone={schema === "edit"}
               includeWildcard
               placeholder={
-                schema === "create" ? "留空以使用默认值" : "选择权限..."
+                schema === "create" ? "留空以使用默认值" : "选择权限…"
               }
               autoFocus={autoFocus}
             />
@@ -1342,7 +1342,7 @@ function AttachEntitlementsField({
       name="entitlements.attach"
       render={({ field }) => (
         <FormItem>
-          <FormLabel>附加现有权利</FormLabel>
+          <FormLabel>关联已有授权项</FormLabel>
           <FormControl>
             <Search.MultiSelect
               value={field.value ?? []}
@@ -1351,7 +1351,7 @@ function AttachEntitlementsField({
               locked={policyEntitlements}
               lockedDescription="所选策略已自动关联此授权项。"
               resource="entitlements"
-              placeholder="搜索权利"
+              placeholder="搜索授权项"
             />
           </FormControl>
           <FormMessage />
@@ -1387,7 +1387,7 @@ function CreateEntitlementsField({
 
   return (
     <div className="mt-4 space-y-3">
-      <FormLabel>创建权利</FormLabel>
+      <FormLabel>创建授权项</FormLabel>
       {fields.map((f, i) => (
         <div key={f.id} className="flex items-start gap-2">
           <FormField
@@ -1396,7 +1396,7 @@ function CreateEntitlementsField({
             render={({ field }) => (
               <FormItem className="flex-1">
                 <FormControl>
-                  <Input placeholder="输入姓名..." {...field} />
+                  <Input placeholder="输入姓名…" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -1408,7 +1408,7 @@ function CreateEntitlementsField({
             render={({ field }) => (
               <FormItem className="flex-1">
                 <FormControl>
-                  <Input placeholder="输入代码..." {...field} />
+                  <Input placeholder="输入代码…" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -1433,7 +1433,7 @@ function CreateEntitlementsField({
         onClick={() => append({ name: "", code: "" })}
         className="text-content-muted"
       >
-        + 新的权利
+        + 新建授权项
       </Button>
     </div>
   )
@@ -1482,7 +1482,7 @@ function AttachUsersField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="附加用户"
+            label="关联用户"
             tooltip={descriptions.users}
             variant={fieldVariant}
             optional
@@ -1548,7 +1548,7 @@ function CreateUsersField({
                       <FormControl>
                         <Input
                           type="email"
-                          placeholder="输入电子邮件..."
+                          placeholder="输入邮箱地址…"
                           autoComplete="off"
                           {...field}
                         />
@@ -1564,7 +1564,7 @@ function CreateUsersField({
                     <FormItem>
                       <FormControl>
                         <Input
-                          placeholder="输入名字..."
+                          placeholder="输入名字…"
                           autoComplete="off"
                           {...field}
                           value={field.value ?? ""}
@@ -1584,7 +1584,7 @@ function CreateUsersField({
                     <FormItem>
                       <FormControl>
                         <Input
-                          placeholder="输入姓氏..."
+                          placeholder="输入姓氏…"
                           autoComplete="off"
                           {...field}
                           value={field.value ?? ""}
@@ -1619,7 +1619,7 @@ function CreateUsersField({
             }
             className="text-content-muted"
           >
-            + 新用户
+            + 新建用户
           </Button>
         </div>
       </Forms.Field.Header>

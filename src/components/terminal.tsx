@@ -71,7 +71,7 @@ interface TerminalProps {
 }
 
 export default function Terminal({
-  title = "巴什",
+  title = "Bash",
   placeholder,
   onCommand,
   className,

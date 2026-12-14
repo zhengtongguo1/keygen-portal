@@ -57,7 +57,7 @@ export default function EditEnvironmentForm({
         disableOverlay
       >
         <Forms.Layout.Sheet
-          title="编辑现有环境"
+          title="编辑环境"
           onSubmit={handleSubmit}
           errorMessage="更新环境失败"
           isPending={updateEnvironment.isPending}

@@ -67,7 +67,7 @@ export default function AdvancedDialog({
                   { value: "attributes", label: "属性", icon: Text },
                   {
                     value: "inspect",
-                    label: "检查令牌",
+                    label: "查看令牌详情",
                     icon: CurlyBraces,
                   },
                 ]}

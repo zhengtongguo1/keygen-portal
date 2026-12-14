@@ -69,7 +69,7 @@ export default function EditUserForm({
       }
 
       await updateUser.mutateAsync(changes)
-      toast({ message: "用户更新", variant: "success" })
+      toast({ message: "用户已更新", variant: "success" })
     },
     [form, updateUser, changeGroup, user],
   )
@@ -82,7 +82,7 @@ export default function EditUserForm({
         size="fullscreen"
       >
         <Forms.Layout.Sheet
-          title="编辑现有用户"
+          title="编辑用户"
           onSubmit={handleSubmit}
           errorMessage="更新用户失败"
           isPending={updateUser.isPending}

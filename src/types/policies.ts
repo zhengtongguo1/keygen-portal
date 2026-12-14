@@ -271,71 +271,55 @@ export const PolicyAttributeDescriptions: Readonly<
   Record<keyof Writable<PolicyAttributes>, string>
 > = {
   name: "便于识别的策略名称。",
-  duration:
-    "持续时间（以秒为单位）。当此项为空时，实施此策略的许可证不会过期。",
+  duration: "许可证有效期（秒）。留空表示永不过期。",
   strict:
     "启用后，如果超出许可证的设备、核心、内存、磁盘或进程限制，许可证将失效。",
-  floating:
-    "启用后，许可证在多台计算机上有效。除非策略很严格，否则不会强制执行。",
-  scheme: "许可证密钥上使用的加密/签名方案。可用于实施离线许可。",
-  requireProductScope:
-    "启用后，验证实施该策略的许可证将需要一个通过其标识符 (UUID) 与许可证的产品关系相匹配的产品 ID 范围。",
-  requirePolicyScope:
-    "启用后，验证实施策略的许可证将需要一个策略 ID 范围，该范围通过其标识符 (UUID) 与许可证的策略关系相匹配。",
-  requireMachineScope:
-    "启用后，验证实施该策略的许可证将需要一个计算机 ID 范围，该范围通过其标识符 (UUID) 与至少 1 个许可证的计算机关系相匹配。",
-  requireFingerprintScope:
-    "启用后，验证实施该策略的许可证将需要一个指纹 ID 范围，该范围通过其标识符 (UUID) 与至少 1 个许可证的指纹关系相匹配。",
-  requireComponentsScope:
-    "启用后，验证实施该策略的许可证将需要一个组件 ID 范围，该范围通过其标识符 (UUID) 与至少 1 个许可证的组件关系相匹配。",
-  requireUserScope:
-    "启用后，验证实施该策略的许可证将需要与许可证的用户关系匹配的用户范围。",
-  requireChecksumScope:
-    "启用后，验证实施该策略的许可证将需要与可访问构件匹配的校验和范围。",
-  requireVersionScope:
-    "启用后，验证实施该策略的许可证将需要与可访问版本匹配的版本范围。",
-  requireCheckIn:
-    "启用后，实施该策略的许可证将需要按预定义的时间间隔签入才能继续通过验证，即如果许可证错过签入，它将失效。",
-  checkInInterval: "一天、一周、一月或一年之一。许可证应签入的频率。",
+  floating: "允许同一许可证在多台设备上使用。仅在严格模式下强制执行此限制。",
+  scheme: "用于离线授权的许可证密钥加密或签名方案。",
+  requireProductScope: "验证许可证时，必须提供许可证所属的产品 ID。",
+  requirePolicyScope: "验证许可证时，必须提供许可证所用的策略 ID。",
+  requireMachineScope: "验证许可证时，必须提供已关联的设备 ID。",
+  requireFingerprintScope: "验证许可证时，必须提供已关联的设备指纹。",
+  requireComponentsScope: "验证许可证时，必须提供已关联的组件 ID。",
+  requireUserScope: "验证许可证时，必须提供已关联的用户信息。",
+  requireChecksumScope: "验证许可证时，必须提供有权访问的构件的校验和。",
+  requireVersionScope: "验证许可证时，必须提供有权访问的版本号。",
+  requireCheckIn: "启用后，许可证必须定期签入。逾期未签入将无法通过验证。",
+  checkInInterval: "签入间隔的单位，可选天、周、月或年。",
   checkInIntervalCount:
-    "每次所需签到之间的间隔数（在签到间隔属性中指定）。例如，checkInInterval=week 和 checkInIntervalCount=2 要求每 2 周签入一次。必须是 1 到 365 之间的数字（含 1 和 365）。",
-  usePool:
-    "是否从有限的预先确定的密钥池中提取许可证密钥。键通过“Key”资源填充。",
-  maxMachines: "实施该策略的许可证可以激活的最大设备数量。",
-  maxProcesses: "实施该策略的许可证可以产生的最大设备进程数。",
-  maxUsers: "实施策略的许可证可以附加的最大用户数。",
-  maxCores: "实施该策略的许可证可以激活的最大设备 CPU 核心数。",
-  maxMemory: "实施该策略的许可证可以激活的最大设备内存量（以字节为单位）。",
-  maxDisk: "实施该策略的许可证可以激活的最大设备磁盘量（以字节为单位）。",
-  maxUses:
-    "实施该策略的许可证可以拥有的记录使用的最大数量（“使用”的构成由您决定）。",
+    "请输入 1 到 365 之间的整数。例如，单位选“周”、间隔填 2，表示每两周签入一次。",
+  usePool: "从预先设置的密钥池中分配许可证密钥。可通过 Key 资源添加密钥。",
+  maxMachines: "每份许可证最多可激活的设备数。",
+  maxProcesses: "每份许可证允许同时运行的进程数上限。",
+  maxUsers: "每份许可证最多可关联的用户数。",
+  maxCores: "每份许可证允许使用的 CPU 核心数上限。",
+  maxMemory: "每份许可证允许使用的内存上限（字节）。",
+  maxDisk: "每份许可证允许使用的磁盘容量上限（字节）。",
+  maxUses: "每份许可证的使用次数上限。您可以自行定义哪些操作计为一次使用。",
   encrypted: "--",
   protected:
-    "受保护的策略不允许用户创建和管理自己的许可证和关联的计算机。当受到保护时，所有资源管理都必须由管理员在服务器端完成。",
-  requireHeartbeat:
-    "启用后，设备将需要启动并保持心跳，否则它们将无法通过验证。",
+    "启用后，用户无法自行创建或管理许可证及关联设备。这些操作须由管理员在服务端完成。",
+  requireHeartbeat: "启用后，设备必须持续发送心跳才能通过验证。",
   heartbeatDuration:
-    "当设备心跳监视器处于活动状态时，设备必须在此时间范围内发送心跳 ping 才能保持激活状态。",
-  heartbeatCullStrategy: "如何处理心跳停止的设备，即保持或自动激活。",
-  heartbeatResurrectionStrategy: "死亡的设备是否可以在死亡后不久复活。",
-  heartbeatBasis: "导致设备心跳被设置的事件，例如关于创作。",
-  machineUniquenessStrategy:
-    "设备指纹的唯一性验证策略。利用这一点可以防止在各种范围内重复指纹。",
+    "开启心跳监测后，设备必须在此时间内发送心跳才能保持激活状态。",
+  heartbeatCullStrategy: "设备心跳超时后，是保留设备还是自动停用设备。",
+  heartbeatResurrectionStrategy:
+    "设备心跳超时后，是否允许通过重新发送心跳恢复在线状态。",
+  heartbeatBasis: "从创建设备或首次收到心跳时开始计时。",
+  machineUniquenessStrategy: "设置设备指纹不得重复的范围。",
   machineMatchingStrategy: "许可证验证期间提供的设备指纹的匹配策略。",
-  componentUniquenessStrategy:
-    "组件指纹的唯一性验证策略。利用这一点可以防止在各种范围内重复指纹。",
+  componentUniquenessStrategy: "设置组件指纹不得重复的范围。",
   componentMatchingStrategy: "许可证验证期间提供的组件指纹的匹配策略。",
-  expirationStrategy: "许可证验证和释放访问期间过期许可证的策略。",
-  expirationBasis: "导致许可证过期的事件，例如关于创作。",
-  renewalBasis: "导致许可证初始到期的事件，例如关于创作。",
-  renewalStrategy:
-    "实施策略的许可证续订策略，即许可证是否可以手动续订或根本无法续订。",
-  transferStrategy: "将许可证转移到此策略时使用的策略。",
+  expirationStrategy: "设置许可证过期后能否通过验证，以及可以访问哪些版本。",
+  expirationBasis: "选择从何时开始计算许可证有效期。",
+  renewalBasis: "选择从何时开始计算续订后的有效期。",
+  renewalStrategy: "是否允许手动续订许可证。",
+  transferStrategy: "将许可证转入此策略时，保留还是重置到期时间。",
   authenticationStrategy: "如何允许许可证通过 API 进行身份验证。",
-  machineLeasingStrategy: "该策略用于租赁和数量机。",
-  processLeasingStrategy: "该策略用于租赁和数量设备流程。",
+  machineLeasingStrategy: "按许可证或用户分配和统计设备名额。",
+  processLeasingStrategy: "按设备、许可证或用户分配和统计进程名额。",
   overageStrategy:
-    "用于许可证超额限额的策略，影响最大设备数、最大核心数、最大内存、最大磁盘和最大进程数。",
+    "设置设备数、CPU 核心数、内存、磁盘容量和进程数允许超出限额的幅度。",
   metadata: "在策略上存储任意键值数据，用于记录用途、附加规则等。",
 } as const
 
@@ -372,7 +356,7 @@ export const PolicyOptionLabels = {
   expirationStrategy: {
     [ExpirationStrategy.RestrictAccess]: "限制访问",
     [ExpirationStrategy.RevokeAccess]: "撤销访问权限",
-    [ExpirationStrategy.MaintainAccess]: "维护访问权限",
+    [ExpirationStrategy.MaintainAccess]: "保留访问权限",
     [ExpirationStrategy.AllowAccess]: "允许访问",
   },
   overageStrategy: {
@@ -383,46 +367,46 @@ export const PolicyOptionLabels = {
     [OverageStrategy.Allow2xOverage]: "允许 2 倍超额",
   },
   machineUniquenessStrategy: {
-    [MachineUniquenessStrategy.UniquePerAccount]: "每个账户唯一",
-    [MachineUniquenessStrategy.UniquePerProduct]: "每个产品都是独一无二的",
-    [MachineUniquenessStrategy.UniquePerPolicy]: "每份策略独特",
-    [MachineUniquenessStrategy.UniquePerLicense]: "每个许可证都是唯一的",
+    [MachineUniquenessStrategy.UniquePerAccount]: "同一账户内唯一",
+    [MachineUniquenessStrategy.UniquePerProduct]: "同一产品内唯一",
+    [MachineUniquenessStrategy.UniquePerPolicy]: "同一策略内唯一",
+    [MachineUniquenessStrategy.UniquePerLicense]: "同一许可证内唯一",
   },
   machineMatchingStrategy: {
-    [MachineMatchingStrategy.MatchAny]: "匹配任意",
-    [MachineMatchingStrategy.MatchTwo]: "比赛二",
-    [MachineMatchingStrategy.MatchMost]: "最匹配",
+    [MachineMatchingStrategy.MatchAny]: "匹配任意一项",
+    [MachineMatchingStrategy.MatchTwo]: "匹配两项",
+    [MachineMatchingStrategy.MatchMost]: "匹配多数项",
     [MachineMatchingStrategy.MatchAll]: "全部匹配",
   },
   componentUniquenessStrategy: {
-    [ComponentUniquenessStrategy.UniquePerAccount]: "每个账户唯一",
-    [ComponentUniquenessStrategy.UniquePerProduct]: "每个产品都是独一无二的",
-    [ComponentUniquenessStrategy.UniquePerPolicy]: "每份策略独特",
-    [ComponentUniquenessStrategy.UniquePerLicense]: "每个许可证都是唯一的",
-    [ComponentUniquenessStrategy.UniquePerMachine]: "每台设备独特",
+    [ComponentUniquenessStrategy.UniquePerAccount]: "同一账户内唯一",
+    [ComponentUniquenessStrategy.UniquePerProduct]: "同一产品内唯一",
+    [ComponentUniquenessStrategy.UniquePerPolicy]: "同一策略内唯一",
+    [ComponentUniquenessStrategy.UniquePerLicense]: "同一许可证内唯一",
+    [ComponentUniquenessStrategy.UniquePerMachine]: "同一设备内唯一",
   },
   componentMatchingStrategy: {
-    [ComponentMatchingStrategy.MatchAny]: "匹配任意",
-    [ComponentMatchingStrategy.MatchTwo]: "比赛二",
-    [ComponentMatchingStrategy.MatchMost]: "最匹配",
+    [ComponentMatchingStrategy.MatchAny]: "匹配任意一项",
+    [ComponentMatchingStrategy.MatchTwo]: "匹配两项",
+    [ComponentMatchingStrategy.MatchMost]: "匹配多数项",
     [ComponentMatchingStrategy.MatchAll]: "全部匹配",
   },
   heartbeatBasis: {
-    [HeartbeatBasis.FromCreation]: "从创造",
-    [HeartbeatBasis.FromFirstPing]: "从第一次平",
+    [HeartbeatBasis.FromCreation]: "从创建时起",
+    [HeartbeatBasis.FromFirstPing]: "从首次心跳起",
   },
   heartbeatCullStrategy: {
-    [HeartbeatCullStrategy.DeactivateDead]: "停用死亡",
-    [HeartbeatCullStrategy.KeepDead]: "保持死亡",
+    [HeartbeatCullStrategy.DeactivateDead]: "停用离线设备",
+    [HeartbeatCullStrategy.KeepDead]: "保留离线设备",
   },
   heartbeatResurrectionStrategy: {
-    [HeartbeatResurrectionStrategy.NoRevive]: "没有复活",
-    [HeartbeatResurrectionStrategy.OneMinuteRevive]: "1 分钟复活",
-    [HeartbeatResurrectionStrategy.TwoMinuteRevive]: "2 分钟复活",
-    [HeartbeatResurrectionStrategy.FiveMinuteRevive]: "5 分钟恢复活力",
-    [HeartbeatResurrectionStrategy.TenMinuteRevive]: "10 分钟恢复活力",
-    [HeartbeatResurrectionStrategy.FifteenMinuteRevive]: "15 分钟恢复活力",
-    [HeartbeatResurrectionStrategy.AlwaysRevive]: "永远复活",
+    [HeartbeatResurrectionStrategy.NoRevive]: "不允许恢复",
+    [HeartbeatResurrectionStrategy.OneMinuteRevive]: "允许在 1 分钟内恢复",
+    [HeartbeatResurrectionStrategy.TwoMinuteRevive]: "允许在 2 分钟内恢复",
+    [HeartbeatResurrectionStrategy.FiveMinuteRevive]: "允许在 5 分钟内恢复",
+    [HeartbeatResurrectionStrategy.TenMinuteRevive]: "允许在 10 分钟内恢复",
+    [HeartbeatResurrectionStrategy.FifteenMinuteRevive]: "允许在 15 分钟内恢复",
+    [HeartbeatResurrectionStrategy.AlwaysRevive]: "始终允许恢复",
   },
   machineLeasingStrategy: {
     [MachineLeasingStrategy.PerLicense]: "每个许可证",
@@ -434,16 +418,16 @@ export const PolicyOptionLabels = {
     [ProcessLeasingStrategy.PerUser]: "每个用户",
   },
   expirationBasis: {
-    [ExpirationBasis.FromCreation]: "从创造",
-    [ExpirationBasis.FromFirstValidation]: "从第一次验证开始",
-    [ExpirationBasis.FromFirstActivation]: "从第一次激活开始",
-    [ExpirationBasis.FromFirstDownload]: "从第一次下载开始",
-    [ExpirationBasis.FromFirstUse]: "从第一次使用开始",
+    [ExpirationBasis.FromCreation]: "从创建时起",
+    [ExpirationBasis.FromFirstValidation]: "从首次验证开始",
+    [ExpirationBasis.FromFirstActivation]: "从首次激活开始",
+    [ExpirationBasis.FromFirstDownload]: "从首次下载开始",
+    [ExpirationBasis.FromFirstUse]: "从首次使用开始",
   },
   renewalBasis: {
     [RenewalBasis.FromExpiry]: "自到期日起",
     [RenewalBasis.FromNow]: "从现在开始",
-    [RenewalBasis.FromNowIfExpired]: "从现在开始如果过期",
+    [RenewalBasis.FromNowIfExpired]: "已过期时从当前时间算起",
   },
   renewalStrategy: {
     [RenewalStrategy.ManualRenew]: "手动续订",
@@ -487,7 +471,7 @@ export type PolicyTemplate =
   | MeteredTemplates
 
 export const PolicyTemplateLabels: Readonly<Record<PolicyTemplate, string>> = {
-  [TimingTemplates.Perpetual]: "永久的",
+  [TimingTemplates.Perpetual]: "永久",
   [TimingTemplates.Timed]: "定时",
   [TimingTemplates.PerpetualFallback]: "Perpetual-fallback",
   [AccessTemplates.NodeLocked]: "Node-locked",
@@ -502,16 +486,13 @@ export const PolicyTemplateDescriptions: Readonly<
   Record<PolicyTemplate, string>
 > = {
   [TimingTemplates.Perpetual]: "实施此策略的许可证永不过期。",
-  [TimingTemplates.Timed]: "实施此策略的许可证将在其有效期结束后过期。",
+  [TimingTemplates.Timed]: "许可证在指定期限后到期。",
   [TimingTemplates.PerpetualFallback]:
-    "一种定时策略，其许可证在过期后继续通过验证，但只能访问过期前发布的版本。",
-  [AccessTemplates.NodeLocked]: "实施此策略的许可证被锁定到有限数量的计算机。",
-  [AccessTemplates.UserLocked]: "实施此策略的许可证仅限于有限数量的用户。",
-  [MeteredTemplates.ProcessBased]:
-    "实施此策略的许可证跟踪有限数量的并发设备进程。",
-  [MeteredTemplates.LeaseBased]:
-    "设备必须启动并保持心跳才能在此策略下保持有效。",
-  [MeteredTemplates.FeatureBased]: "本策略下的访问受到所附权利的限制。",
-  [MeteredTemplates.UsageBased]:
-    "实施此策略的许可证受到最大记录使用次数的限制。",
+    "许可证到期后仍能通过验证，但只能访问到期前版本号。",
+  [AccessTemplates.NodeLocked]: "限制每份许可证可激活的设备数量。",
+  [AccessTemplates.UserLocked]: "限制每份许可证可关联的用户数量。",
+  [MeteredTemplates.ProcessBased]: "限制每份许可证可同时运行的进程数。",
+  [MeteredTemplates.LeaseBased]: "设备必须持续发送心跳才能保持激活状态。",
+  [MeteredTemplates.FeatureBased]: "根据许可证关联的授权项控制功能访问权限。",
+  [MeteredTemplates.UsageBased]: "限制每份许可证的使用次数。",
 } as const

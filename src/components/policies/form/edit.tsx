@@ -77,7 +77,7 @@ export default function EditPolicyForm({
         values: values.entitlements,
       })
       if (!createdEntitlementIds) {
-        throw new Error("无法创建权利")
+        throw new Error("无法创建授权项")
       }
 
       const attachEntitlementIds = createdEntitlementIds.filter(
@@ -120,7 +120,7 @@ export default function EditPolicyForm({
         size="fullscreen"
       >
         <Forms.Layout.Sheet
-          title="编辑现有策略"
+          title="编辑策略"
           onSubmit={handleSubmit}
           errorMessage="更新策略失败"
           isPending={

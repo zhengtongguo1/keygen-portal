@@ -39,7 +39,7 @@ export default function WebhookEndpointsList() {
       <PageHeader title="Webhook 端点">
         <Can permission="webhook-endpoint.create">
           <Button size="sm" disabled={isLoading} onClick={() => setOpen(true)}>
-            新端点
+            新建端点
           </Button>
         </Can>
         <WebhookEndpoints.Form.Create open={open} onOpenChange={setOpen} />

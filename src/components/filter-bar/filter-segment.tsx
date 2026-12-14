@@ -94,7 +94,7 @@ export function FilterSegmentGroup({
                   type="button"
                   onClick={onDeactivate}
                   className="inline-flex h-full cursor-pointer items-center bg-background-2/60 pr-0.5 pl-1 text-content-subdued transition-colors outline-none hover:text-destructive"
-                  aria-label="丢弃过滤器"
+                  aria-label="放弃筛选"
                 >
                   <X className="size-3" />
                 </button>
@@ -108,7 +108,7 @@ export function FilterSegmentGroup({
                       ? "cursor-not-allowed text-content-disabled"
                       : "cursor-pointer text-content-subdued hover:text-primary",
                   )}
-                  aria-label="应用过滤器"
+                  aria-label="应用筛选条件"
                 >
                   <Check className="size-3" />
                 </button>
@@ -118,7 +118,7 @@ export function FilterSegmentGroup({
                 type="button"
                 onClick={onDeactivate}
                 className="inline-flex h-full cursor-pointer items-center bg-secondary pr-1.5 pl-1 text-white/70 transition-colors outline-none hover:text-white dark:bg-secondary/20 dark:text-secondary/70 dark:hover:text-secondary"
-                aria-label="移除过滤器"
+                aria-label="移除筛选条件"
               >
                 <X className="size-3" />
               </button>

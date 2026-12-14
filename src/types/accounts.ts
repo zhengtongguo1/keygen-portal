@@ -31,7 +31,7 @@ export const AccountAttributeDescriptions: Readonly<
   Record<keyof Writable<AccountAttributes>, string>
 > = {
   name: "账户名称。",
-  slug: "我们建议您在产品中集成 Keygen 时使用您的账户 ID，而不是账户别名。",
+  slug: "在产品中集成 Keygen 时，建议使用固定的账户 ID。",
   apiVersion:
     "您账户的固定 API 版本。在更改此设置之前，我们建议首先通过 Keygen -Version 标头测试新的 API 版本。",
   signatureAlgorithm:
@@ -47,7 +47,7 @@ export const AccountFormFieldDescriptions: Readonly<
   }
 > = {
   ...AccountAttributeDescriptions,
-  slug: "请注意：更改您的账户别名可能会破坏使用它的现有集成。",
+  slug: "更改账户别名可能导致使用旧别名的集成无法正常工作。",
   apiVersion: "管理您账户的固定 API 版本。",
   signatureAlgorithm:
     "请注意：更改账户的默认签名算法可能会破坏使用当前算法验证签名的现有集成。",

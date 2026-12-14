@@ -79,7 +79,7 @@ export default function AdvancedDialog({
                   },
                   {
                     value: "inspect",
-                    label: "检查产品",
+                    label: "查看产品详情",
                     icon: CurlyBraces,
                   },
                 ]}

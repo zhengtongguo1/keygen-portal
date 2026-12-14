@@ -378,7 +378,7 @@ export default function PolicyDetails() {
                       onClick={() => toggleOpen("entitlements", true)}
                       className="h-12 w-full rounded-t-none rounded-b-sm border-t border-accent text-sm text-primary transition-colors hover:bg-background-2"
                     >
-                      查看所有策略权利
+                      查看全部授权项
                     </Button>
                   }
                 >
@@ -694,7 +694,7 @@ export default function PolicyDetails() {
                         icon={HardDrive}
                         variant="reverse"
                         label="最大磁盘"
-                        emptyLabel="无最大磁盘集"
+                        emptyLabel="未设置磁盘容量上限"
                         value={
                           policy.attributes.maxDisk == null
                             ? null
@@ -782,7 +782,7 @@ export default function PolicyDetails() {
           id={policy.id}
           open={open.entitlements}
           onOpenChange={(value) => toggleOpen("entitlements", value)}
-          title={`${policy.attributes.name} 权利`}
+          title={`${policy.attributes.name} 授权项`}
         />
       )}
 

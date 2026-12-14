@@ -102,7 +102,7 @@ export default function PackageDetails() {
     deletePackage.mutate(undefined, {
       onSuccess: async () => {
         toast({
-          message: "包裹已删除",
+          message: "软件包已删除",
           variant: "success",
         })
         await back()
@@ -112,7 +112,7 @@ export default function PackageDetails() {
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle title={`封装：${pkg?.attributes.name}`} />
+      <DocumentTitle title={`软件包：${pkg?.attributes.name}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">
@@ -443,7 +443,7 @@ export default function PackageDetails() {
         onConfirm={handleDeletePackage}
         label="删除"
         variant="destructive"
-        confirmText={pkg?.attributes.name || "删除包"}
+        confirmText={pkg?.attributes.name || "删除软件包"}
       />
 
       {pkg && (

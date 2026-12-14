@@ -80,7 +80,7 @@ export default function AdvancedDialog({
                   },
                   {
                     value: "inspect",
-                    label: "检查包裹",
+                    label: "查看软件包详情",
                     icon: CurlyBraces,
                   },
                 ]}

@@ -151,7 +151,7 @@ export default function Testimonial({
               <button
                 key={t.name}
                 type="button"
-                aria-label={`显示推荐书 ${i + 1}`}
+                aria-label={`查看用户评价 ${i + 1}`}
                 onClick={() => goTo(i)}
                 className={cn(
                   "h-1.5 rounded-full transition-all duration-300",

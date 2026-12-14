@@ -99,7 +99,7 @@ export default function Home({
     <div>
       <CommandEmpty>没有匹配的命令。</CommandEmpty>
 
-      <CommandGroup heading="快速行动">
+      <CommandGroup heading="快捷操作">
         <CommandItem
           value="action:find"
           keywords={["find", "search"]}

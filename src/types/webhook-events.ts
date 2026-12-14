@@ -54,27 +54,25 @@ export const WebhookEventAttributeDescriptions: Readonly<
   event: "事件类型。",
   status: "事件的当前状态。",
   apiVersion: "webhook 事件负载格式化的 API 版本。",
-  lastResponseCode:
-    "您的 webhook 端点响应 webhook 发送的最后一个 HTTP 响应代码。",
-  lastResponseBody:
-    "您的 webhook 端点响应 webhook 发送的最后一个 HTTP 响应正文。",
+  lastResponseCode: "Webhook 端点最近一次返回的 HTTP 响应代码。",
+  lastResponseBody: "Webhook 端点最近一次返回的 HTTP 响应正文。",
 } as const
 
 export const WebhookEventStatusDescriptions: Readonly<
   Record<WebhookEventStatus, string>
 > = {
-  [WebhookEventStatus.Delivering]: "目前该活动正在交付中。",
-  [WebhookEventStatus.Delivered]: "活动已成功举办。",
-  [WebhookEventStatus.Failing]: "事件无法交付。",
-  [WebhookEventStatus.Failed]: "事件未能交付。",
+  [WebhookEventStatus.Delivering]: "正在向端点发送事件。",
+  [WebhookEventStatus.Delivered]: "事件已成功送达。",
+  [WebhookEventStatus.Failing]: "事件暂未送达。",
+  [WebhookEventStatus.Failed]: "事件发送失败。",
 } as const
 
 export const WebhookEventStatusLabels: Readonly<
   Record<WebhookEventStatus, string>
 > = {
-  [WebhookEventStatus.Delivering]: "交付",
-  [WebhookEventStatus.Delivered]: "已交付",
-  [WebhookEventStatus.Failing]: "失败",
+  [WebhookEventStatus.Delivering]: "发送中",
+  [WebhookEventStatus.Delivered]: "已送达",
+  [WebhookEventStatus.Failing]: "暂未送达",
   [WebhookEventStatus.Failed]: "失败",
 } as const
 

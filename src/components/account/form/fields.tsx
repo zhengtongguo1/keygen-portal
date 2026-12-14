@@ -165,7 +165,7 @@ function AccountSlugField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="账户流"
+            label="账户别名"
             variant={fieldVariant}
             tooltip={AccountFormFieldDescriptions.slug}
             tooltipVariant="destructive"
@@ -253,7 +253,7 @@ function SignatureAlgorithmField({
                   data-invalid={!!fieldState.error}
                   autoFocus={autoFocus}
                 >
-                  <SelectValue placeholder="选择算法..." />
+                  <SelectValue placeholder="选择算法…" />
                 </SelectTrigger>
               </FormControl>
               <SelectContent>

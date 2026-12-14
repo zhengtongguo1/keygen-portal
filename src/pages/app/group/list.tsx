@@ -46,7 +46,7 @@ export default function GroupsList() {
             disabled={groupsLoading}
             onClick={() => setOpen(true)}
           >
-            新集团
+            新建分组
           </Button>
         </Can>
         <Groups.Form.Create open={open} onOpenChange={setOpen} />

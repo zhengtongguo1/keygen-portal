@@ -152,20 +152,20 @@ export default function UserDetails() {
   const handleBanUser = async () => {
     try {
       await banUser.mutateAsync()
-      toast({ message: "用户被禁止", variant: "success" })
+      toast({ message: "用户已封禁", variant: "success" })
       toggleOpen("ban", false)
     } catch {
-      toast({ message: "禁止用户失败", variant: "error" })
+      toast({ message: "封禁用户失败", variant: "error" })
     }
   }
 
   const handleUnbanUser = async () => {
     try {
       await unbanUser.mutateAsync()
-      toast({ message: "用户被解禁", variant: "success" })
+      toast({ message: "用户已解禁", variant: "success" })
       toggleOpen("unban", false)
     } catch {
-      toast({ message: "取消禁止用户失败", variant: "error" })
+      toast({ message: "解禁用户失败", variant: "error" })
     }
   }
 

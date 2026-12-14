@@ -123,7 +123,7 @@ export default function ProcessDetails() {
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle title={`工艺：${id}`} />
+      <DocumentTitle title={`进程：${id}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">

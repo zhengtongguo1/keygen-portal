@@ -185,7 +185,7 @@ export default function EnvironmentsViewModal({
             onClick={() => onChangeMode(EnvironmentMode.Create)}
             disabled={switching}
           >
-            新环境
+            新建环境
           </Button>
         )}
         {view === EnvironmentView.Details && viewEnvironment && (

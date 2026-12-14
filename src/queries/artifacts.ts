@@ -25,7 +25,7 @@ export function useGetArtifact(artifactId: string) {
       const response = await keygen.artifacts.get({ id: artifactId })
 
       if (!response.data) {
-        throw new Error("未找到文物")
+        throw new Error("未找到构件")
       }
 
       return response.data

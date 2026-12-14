@@ -72,7 +72,7 @@ export default function CreateTokenForm({
   const handleSubmit = async (values: Schemas.Tokens.CreateValues) => {
     const token = await createToken.mutateAsync(values)
 
-    toast({ message: "代币已创建", variant: "success" })
+    toast({ message: "令牌已创建", variant: "success" })
     form.reset(defaultValues)
     setSecret(token.attributes.token ?? null)
   }

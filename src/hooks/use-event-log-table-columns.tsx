@@ -28,7 +28,7 @@ export function useEventLogTableColumns() {
         cell: (info) => <TimestampCell value={info.getValue()} display="raw" />,
       }),
       column.attr("event", {
-        header: "活动",
+        header: "事件",
         cell: (info) => {
           const event = info.getValue()
 
@@ -46,7 +46,7 @@ export function useEventLogTableColumns() {
       }),
       column.rel("whodunnit", {
         sortingFn: "alphanumeric",
-        header: "侦探小说",
+        header: "操作人",
         cell: (info) => (
           <Tables.PolymorphicBearerCell linkage={info.getValue()?.data} />
         ),

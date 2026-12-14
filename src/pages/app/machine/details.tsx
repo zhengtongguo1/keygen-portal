@@ -108,7 +108,7 @@ export default function MachineDetails() {
   const handleResetHeartbeat = async () => {
     try {
       await resetHeartbeat.mutateAsync()
-      toast({ message: "设备心跳复位", variant: "success" })
+      toast({ message: "设备心跳已重置", variant: "success" })
       toggleOpen("resetHeartbeat", false)
     } catch {
       toast({ message: "重置设备心跳失败", variant: "error" })
@@ -189,7 +189,7 @@ export default function MachineDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    结帐
+                    签出
                   </DropdownMenuItem>
                   <Separator />
                 </Can>
@@ -237,7 +237,7 @@ export default function MachineDetails() {
                   disabled={machineLoading}
                   onClick={() => toggleOpen("checkOut", true)}
                 >
-                  结帐
+                  签出
                 </Button>
               </Can>
               <Can permission="machine.update">

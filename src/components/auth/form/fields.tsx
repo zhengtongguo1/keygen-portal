@@ -117,7 +117,7 @@ function EmailField({ autoFocus }: FieldProps) {
                 type="email"
                 autoComplete="username"
                 autoFocus={autoFocus}
-                placeholder="输入电子邮件..."
+                placeholder="输入邮箱地址…"
               />
             </FormControl>
           </Forms.Field.Header>
@@ -157,7 +157,7 @@ function PasswordField({
                 toggle={true}
                 autoComplete={isNew ? "new-password" : "current-password"}
                 autoFocus={autoFocus}
-                placeholder="输入密码..."
+                placeholder="输入密码…"
               />
             </FormControl>
           </Forms.Field.Header>
@@ -189,7 +189,7 @@ function ConfirmPasswordField({ autoFocus }: FieldProps) {
                 toggle={true}
                 autoComplete="new-password"
                 autoFocus={autoFocus}
-                placeholder="确认密码..."
+                placeholder="确认密码…"
               />
             </FormControl>
           </Forms.Field.Header>
@@ -229,7 +229,7 @@ function SlugField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label={isCreate ? "账户流" : "账户"}
+            label={isCreate ? "账户别名" : "账户"}
             tooltip={
               isCreate
                 ? AuthFormFieldDescriptions.newSlug
@@ -253,7 +253,7 @@ function SlugField({
                 onChange={field.onChange}
                 options={options}
                 emptyMessage="没有最近的账户"
-                placeholder="输入账户 ID 或 slug..."
+                placeholder="输入账户 ID 或别名…"
                 invalid={Boolean(fieldState.error)}
                 autoFocus={autoFocus}
               />
@@ -286,7 +286,7 @@ function EnvironmentField({ autoFocus }: FieldProps) {
                 autoComplete="off"
                 spellCheck={false}
                 autoFocus={autoFocus}
-                placeholder="全局留空"
+                placeholder="留空使用全局环境"
               />
             </FormControl>
           </Forms.Field.Header>
@@ -345,7 +345,7 @@ function OtpField({
                 autoCorrect="off"
                 spellCheck={false}
                 autoFocus
-                placeholder="输入备份代码..."
+                placeholder="输入备份代码…"
                 className="font-mono"
               />
             ) : (

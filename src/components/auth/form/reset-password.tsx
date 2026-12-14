@@ -173,7 +173,7 @@ export default function ResetPasswordForm() {
                         "全局"
                       )}
                       <br />
-                      <strong>环境不对？</strong> 切换其他选项。
+                      <strong>环境有误？</strong> 切换环境
                     </TooltipContent>
                   </Tooltip>
                 )}

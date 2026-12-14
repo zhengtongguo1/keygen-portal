@@ -261,7 +261,7 @@ function PublicKeyField({
                   { value: "base64", label: "Base64 DER" },
                 ]
               : [
-                  { value: "base64", label: "Base64质子交换膜" },
+                  { value: "base64", label: "Base64 编码的 PEM" },
                   { value: "decoded", label: "PEM" },
                 ]
           }

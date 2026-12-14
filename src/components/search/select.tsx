@@ -67,10 +67,9 @@ export default function SearchSelect<T extends SearchOption>({
   const getLabel = config?.getLabel ?? getDefaultLabel
   const renderOption = config?.renderOption ?? null
 
-  const resolvedPlaceholder =
-    placeholder ?? config?.placeholder ?? "选择一个..."
+  const resolvedPlaceholder = placeholder ?? config?.placeholder ?? "选择一个…"
   const resolvedSearchPlaceholder =
-    searchPlaceholder ?? config?.searchPlaceholder ?? "按 ID 或姓名搜索..."
+    searchPlaceholder ?? config?.searchPlaceholder ?? "按 ID 或姓名搜索…"
   const resolvedEmptyMessage =
     emptyMessage ?? config?.emptyMessage ?? "没有找到结果"
 

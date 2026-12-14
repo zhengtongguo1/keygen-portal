@@ -297,7 +297,7 @@ export default function Learn() {
 
               {isEE && (
                 <OnboardingCard
-                  title="创造环境"
+                  title="创建环境"
                   description="使用环境将生产数据与集成和测试数据分开。"
                   state={stepState("environment")}
                   actionLabel="新建环境"

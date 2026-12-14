@@ -48,7 +48,7 @@ export const ComponentAttributeDescriptions: Readonly<
 > = {
   fingerprint: "组件的唯一指纹。",
   name: "便于识别的组件名称。",
-  metadata: "在组件上存储任意键/值数据，用于记录用途、权利等。",
+  metadata: "以键值对形式保存组件的自定义信息。",
 } as const
 
 export const ComponentFormFieldDescriptions: Readonly<

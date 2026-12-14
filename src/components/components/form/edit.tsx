@@ -55,7 +55,7 @@ export default function EditComponentForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="编辑现有组件"
+          title="编辑组件"
           onSubmit={handleSubmit}
           errorMessage="更新组件失败"
           isPending={updateComponent.isPending}

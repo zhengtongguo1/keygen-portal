@@ -104,7 +104,7 @@ export default function ArtifactFilterBar({
         onChange={(platform) => onChange({ ...filters, platform })}
       />
       <Filters.ResourceFilter
-        label="拱门"
+        label="架构"
         icon={Cpu}
         resource="arches"
         options={arches}

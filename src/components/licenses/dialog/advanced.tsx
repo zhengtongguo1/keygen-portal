@@ -80,7 +80,7 @@ export default function AdvancedDialog({
                   },
                   {
                     value: "inspect",
-                    label: "检查许可证",
+                    label: "查看许可证详情",
                     icon: CurlyBraces,
                   },
                 ]}

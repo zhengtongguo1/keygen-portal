@@ -215,7 +215,7 @@ export default function ReleaseDetails() {
     deleteRelease.mutate(undefined, {
       onSuccess: async () => {
         toast({
-          message: "发布已删除",
+          message: "版本已删除",
           variant: "success",
         })
         await back()
@@ -226,7 +226,7 @@ export default function ReleaseDetails() {
   const handlePublishRelease = async () => {
     try {
       await publishRelease.mutateAsync()
-      toast({ message: "发布已发布", variant: "success" })
+      toast({ message: "版本已发布", variant: "success" })
       toggleOpen("publish", false)
     } catch {
       toast({ message: "发布失败", variant: "error" })
@@ -236,17 +236,17 @@ export default function ReleaseDetails() {
   const handleYankRelease = async () => {
     try {
       await yankRelease.mutateAsync()
-      toast({ message: "释放猛拉", variant: "success" })
+      toast({ message: "版本已撤回", variant: "success" })
       toggleOpen("yank", false)
     } catch {
-      toast({ message: "无法拉动释放", variant: "error" })
+      toast({ message: "撤回版本失败", variant: "error" })
     }
   }
 
   return (
     <section className="flex h-screen w-full">
       <DocumentTitle
-        title={`发布：${release?.attributes.name || truncateId(id)}`}
+        title={`版本：${release?.attributes.name || truncateId(id)}`}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
@@ -308,7 +308,7 @@ export default function ReleaseDetails() {
                       }}
                       className="pb-2 text-base"
                     >
-                      扬克
+                      撤回
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                   </Can>
@@ -358,7 +358,7 @@ export default function ReleaseDetails() {
                     disabled={isLoading}
                     onClick={() => toggleOpen("yank", true)}
                   >
-                    扬克
+                    撤回
                   </Button>
                 </Can>
               )}
@@ -760,7 +760,7 @@ export default function ReleaseDetails() {
         onConfirm={handleDeleteRelease}
         label="删除"
         variant="destructive"
-        confirmText={release?.attributes.name || "删除发布"}
+        confirmText={release?.attributes.name || "删除版本"}
       />
 
       <ConfirmationModal
@@ -775,13 +775,13 @@ export default function ReleaseDetails() {
       />
 
       <ConfirmationModal
-        title={`猛拉${release?.attributes.name || truncateId(id)}`}
-        description="您确定要撤回此版本吗？撤回的版本已被除名，用户无法再访问。"
+        title={`撤回版本 ${release?.attributes.name || truncateId(id)}`}
+        description="您确定要撤回此版本吗？撤回后，该版本将从列表中移除，用户将无法再访问。"
         open={open.yank}
         disabled={yankRelease.isPending}
         onClose={() => toggleOpen("yank", false)}
         onConfirm={handleYankRelease}
-        label="扬克"
+        label="撤回"
         variant="destructive"
       />
 

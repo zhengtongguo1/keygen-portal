@@ -54,11 +54,11 @@ export type ProcessListResponse = APIResponse<Process[]>
 export const ProcessAttributeDescriptions: Readonly<
   Record<keyof Writable<ProcessAttributes>, string>
 > = {
-  pid: "进程在其所属设备范围内的唯一pid。",
+  pid: "进程 ID（PID），在同一设备上必须唯一。",
   status: "进程的状态。",
-  lastHeartbeat: "进程上次发送心跳 ping 的时间。",
-  nextHeartbeat: "进程必须发送心跳 ping 才能保持活动状态的时间。",
-  interval: "该进程必须在此时间范围内发送心跳 ping 才能保持活动状态。",
+  lastHeartbeat: "进程上次发送心跳的时间。",
+  nextHeartbeat: "进程下次发送心跳的截止时间。",
+  interval: "该进程必须在此时间范围内发送心跳才能保持活动状态。",
   metadata: "在进程上存储任意键/值数据，例如主机名、IP、参数等",
 } as const
 
@@ -83,17 +83,15 @@ export const ProcessEditFormFieldDescriptions: typeof ProcessFormFieldDescriptio
 export const ProcessStatusDescriptions: Readonly<
   Record<ProcessStatus, string>
 > = {
-  [ProcessStatus.Alive]:
-    "进程处于活动状态，并且已在所需的窗口内发送了心跳 ping。",
-  [ProcessStatus.Dead]: "进程未在所需的窗口内发送心跳 ping，因此被视为已死亡。",
-  [ProcessStatus.Resurrected]:
-    "进程之前已死亡，但已发送新的心跳 ping，现在又恢复活动。",
+  [ProcessStatus.Alive]: "进程在线，已按时发送心跳。",
+  [ProcessStatus.Dead]: "进程未在规定时间内发送心跳。",
+  [ProcessStatus.Resurrected]: "进程在超时后重新发送了心跳，现已恢复在线。",
 } as const
 
 export const ProcessStatusLabels: Readonly<Record<ProcessStatus, string>> = {
-  [ProcessStatus.Alive]: "活着",
-  [ProcessStatus.Dead]: "死了",
-  [ProcessStatus.Resurrected]: "复活",
+  [ProcessStatus.Alive]: "在线",
+  [ProcessStatus.Dead]: "心跳超时",
+  [ProcessStatus.Resurrected]: "已恢复",
 } as const
 
 export const ProcessStatusVariants: Readonly<

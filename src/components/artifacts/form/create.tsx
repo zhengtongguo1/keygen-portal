@@ -56,7 +56,7 @@ export default function CreateArtifactForm({
     async (values: Schemas.Artifacts.CreateValues) => {
       const artifact = await createArtifact.mutateAsync(values)
 
-      toast({ message: "神器已创建", variant: "success" })
+      toast({ message: "构件已创建", variant: "success" })
 
       const redirect = artifact.links?.redirect
       if (redirect) {
@@ -102,7 +102,7 @@ export default function CreateArtifactForm({
                 />
               </Forms.Field.Title>
 
-              <Forms.Section.Card title="神器属性">
+              <Forms.Section.Card title="构件属性">
                 <Artifacts.Form.Fields
                   schema="create"
                   include={["releaseId"]}

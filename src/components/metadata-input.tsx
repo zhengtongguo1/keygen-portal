@@ -157,7 +157,7 @@ const MODE_OPTIONS: {
   icon: React.ComponentType<{ className?: string }>
 }[] = [
   { value: "fields", label: "领域", icon: Text },
-  { value: "raw", label: "原料", icon: CurlyBraces },
+  { value: "raw", label: "原始数据", icon: CurlyBraces },
 ]
 
 function ModeToggle({

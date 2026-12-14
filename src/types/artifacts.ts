@@ -63,7 +63,7 @@ export const ArtifactAttributeDescriptions: Readonly<
   filename: "构件的文件名。",
   filetype: "构件的文件类型。",
   filesize: "构件的文件大小（以字节为单位）。",
-  platform: "神器的平台。",
+  platform: "构件的平台。",
   arch: "构件的架构。",
   status: "构件的状态，指示文件是否已上传。",
   signature: "构件的签名。",

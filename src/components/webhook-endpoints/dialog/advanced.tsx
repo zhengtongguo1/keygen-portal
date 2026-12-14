@@ -78,7 +78,7 @@ export default function AdvancedDialog({
                   },
                   {
                     value: "inspect",
-                    label: "检查端点",
+                    label: "查看端点详情",
                     icon: CurlyBraces,
                   },
                 ]}

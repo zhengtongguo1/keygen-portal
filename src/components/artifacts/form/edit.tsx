@@ -51,7 +51,7 @@ export default function EditArtifactForm({
       if (!artifact) return
 
       await updateArtifact.mutateAsync(pickDirtyValues(form, values))
-      toast({ message: "神器更新", variant: "success" })
+      toast({ message: "构件已更新", variant: "success" })
     },
     [form, artifact, updateArtifact],
   )
@@ -60,7 +60,7 @@ export default function EditArtifactForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="编辑现有构件"
+          title="编辑构件"
           onSubmit={handleSubmit}
           errorMessage="更新构件失败"
           isPending={updateArtifact.isPending}

@@ -85,7 +85,7 @@ export async function settleCreateEntitlements<
     })
 
     toast({
-      message: "无法创建权利",
+      message: "无法创建授权项",
       description: message,
       variant: "error",
     })

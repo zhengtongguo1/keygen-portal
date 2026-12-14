@@ -25,8 +25,8 @@ import { type MachineFilters } from "@/queries/machines"
 import { HeartbeatStatus } from "@/types/machines"
 
 const STATUS_OPTIONS = [
-  { label: "活着", value: HeartbeatStatus.Alive },
-  { label: "死了", value: HeartbeatStatus.Dead },
+  { label: "在线", value: HeartbeatStatus.Alive },
+  { label: "心跳超时", value: HeartbeatStatus.Dead },
 ]
 
 interface MachineFilterBarProps {

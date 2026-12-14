@@ -200,7 +200,7 @@ function FilenameField({
                       {...field}
                       value={field.value ?? ""}
                       variant="title"
-                      placeholder="输入文件名..."
+                      placeholder="输入文件名…"
                       className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                       autoFocus={autoFocus ?? (field.value ?? "").length === 0}
                       autoComplete="off"

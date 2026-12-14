@@ -576,11 +576,11 @@ export const ProcessBasedRules = <TInput, TOutput extends BaseValues>(
   schema
     .refine((values: BaseValues) => values.machineLeasingStrategy != null, {
       path: ["machineLeasingStrategy"],
-      message: "基于流程的策略所需",
+      message: "基于进程的策略所需",
     })
     .refine((values: BaseValues) => values.processLeasingStrategy != null, {
       path: ["processLeasingStrategy"],
-      message: "基于流程的策略所需",
+      message: "基于进程的策略所需",
     }) as AnySchema<TInput, TOutput>
 
 export const LeaseBasedShape = z.object({

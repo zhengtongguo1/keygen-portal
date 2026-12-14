@@ -50,7 +50,7 @@ export default function ProcessesList() {
             disabled={processesLoading}
             onClick={() => setOpen(true)}
           >
-            生成过程
+            启动进程
           </Button>
         </Can>
       </PageHeader>

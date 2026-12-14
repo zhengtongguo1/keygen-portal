@@ -285,7 +285,7 @@ export function useExportExpiringLicenses() {
       }
 
       toast({
-        message: `出口 ${licenses.length} ${licenses.length === 1 ? "license" : "licenses"}`,
+        message: `已导出 ${licenses.length} 份许可证`,
         variant: "success",
       })
     },

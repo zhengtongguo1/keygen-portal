@@ -203,7 +203,7 @@ function EmailStep({
         case AuthErrorCode.EmailInvalid:
           form.setError("email", {
             type: "manual",
-            message: "电子邮箱地址无效。请再试一次。",
+            message: "邮箱地址无效，请重新输入。",
           })
           break
         case AuthErrorCode.EnvironmentInvalid:
@@ -280,14 +280,14 @@ function EmailStep({
                           sideOffset={4}
                           className="max-w-56 bg-background-4 text-content-muted"
                         >
-                          <strong>账户不正确？</strong>
+                          <strong>账户有误？</strong>
                           <br />
                           <Link
                             to="/auth"
                             search={{ redirect, env }}
                             className="text-primary"
                           >
-                            切换其他选项。
+                            切换账户
                           </Link>
                         </PopoverContent>
                       </Popover>
@@ -309,7 +309,7 @@ function EmailStep({
                           sideOffset={4}
                           className="max-w-56 bg-background-4 text-wrap text-content-muted"
                         >
-                          <strong>账户不正确？</strong> 切换其他选项。
+                          <strong>账户有误？</strong> 切换账户
                         </TooltipContent>
                       </Tooltip>
                     )}
@@ -349,7 +349,7 @@ function EmailStep({
                         "全局"
                       )}
                       <br />
-                      <strong>环境不对？</strong> 切换其他选项。
+                      <strong>环境有误？</strong> 切换环境
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -420,7 +420,7 @@ function PasswordStep({
           case AuthErrorCode.PasswordInvalid:
             form.setError("password", {
               type: "manual",
-              message: "密码无效。请再试一次。",
+              message: "密码有误，请重新输入。",
             })
             break
           case AuthErrorCode.OtpRequired:
@@ -477,14 +477,14 @@ function PasswordStep({
                     sideOffset={4}
                     className="max-w-56 bg-background-4 text-content-muted"
                   >
-                    <strong>电子邮箱地址不正确？</strong>
+                    <strong>邮箱有误？</strong>
                     <br />
                     <button
                       className="cursor-pointer text-primary"
                       type="button"
                       onClick={onBack}
                     >
-                      切换其他选项。
+                      更换邮箱
                     </button>
                   </PopoverContent>
                 </Popover>
@@ -506,7 +506,7 @@ function PasswordStep({
                     sideOffset={4}
                     className="max-w-56 bg-background-4 text-wrap text-content-muted"
                   >
-                    <strong>电子邮箱地址不正确？</strong> 切换其他选项。
+                    <strong>邮箱有误？</strong> 更换邮箱
                   </TooltipContent>
                 </Tooltip>
               )}
@@ -613,7 +613,7 @@ function VerifyStep({
             break
           case AuthErrorCode.PasswordInvalid:
             toast({
-              message: "密码无效。请再试一次。",
+              message: "密码有误，请重新输入。",
               variant: "error",
             })
             onPasswordInvalid()
@@ -735,8 +735,7 @@ function SsoStep({
         <BackButton onClick={onCancel} />
         <Forms.Section.Header variant="auth">需要单点登录</Forms.Section.Header>
         <p className="text-sm text-content-muted">
-          <b>您的组织需要单点登录。</b>{" "}
-          您将被重定向到您组织的身份提供商进行身份验证。
+          <b>您的组织要求使用单点登录。</b> 即将跳转到您所在组织的身份验证页面。
         </p>
 
         <div className="mt-8 flex gap-2">

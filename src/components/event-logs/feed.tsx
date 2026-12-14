@@ -105,7 +105,7 @@ function EventLogRow({
             onClick={(e) => e.stopPropagation()}
             className="mt-3 cursor-default space-y-0.5 text-xs"
           >
-            <EventLogLinkRow label="侦探小说">
+            <EventLogLinkRow label="操作人">
               <ResourceLink linkage={whodunnit} buttonClassName="text-xs" />
             </EventLogLinkRow>
             <Can permission="request-log.read">

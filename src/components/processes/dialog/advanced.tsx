@@ -80,7 +80,7 @@ export default function AdvancedDialog({
                   },
                   {
                     value: "inspect",
-                    label: "检查流程",
+                    label: "查看进程详情",
                     icon: CurlyBraces,
                   },
                 ]}

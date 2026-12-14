@@ -176,9 +176,7 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
     <section className="flex w-80 flex-col justify-center">
       <div className="flex flex-col space-y-4">
         <BackButton label="返回登录" className="justify-start md:hidden" />
-        <Forms.Section.Header variant="auth">
-          检查您的收件箱
-        </Forms.Section.Header>
+        <Forms.Section.Header variant="auth">请查收邮件</Forms.Section.Header>
         <div className="space-x-1 text-sm text-content-muted select-none">
           <span>我们将密码重置链接发送至</span>
           {isMobile ? (
@@ -193,7 +191,7 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
                 sideOffset={4}
                 className="max-w-56 bg-background-4 text-content-muted"
               >
-                <strong>电子邮箱地址不正确？</strong>
+                <strong>邮箱有误？</strong>
                 <br />
                 <button
                   type="button"
@@ -222,7 +220,7 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
                 sideOffset={4}
                 className="max-w-56 bg-background-4 text-wrap text-content-muted"
               >
-                <strong>电子邮箱地址不正确？</strong> 返回输入另一项。
+                <strong>邮箱有误？</strong> 返回输入另一项。
               </TooltipContent>
             </Tooltip>
           )}

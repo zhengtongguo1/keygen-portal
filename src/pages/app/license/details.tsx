@@ -203,10 +203,10 @@ export default function LicenseDetails() {
   const handleSuspendLicense = async () => {
     try {
       await suspendLicense.mutateAsync()
-      toast({ message: "执照被吊销", variant: "success" })
+      toast({ message: "许可证已暂停", variant: "success" })
       toggleOpen("suspend", false)
     } catch {
-      toast({ message: "吊销牌照失败", variant: "error" })
+      toast({ message: "暂停许可证失败", variant: "error" })
     }
   }
 
@@ -237,11 +237,11 @@ export default function LicenseDetails() {
   const handleCheckInLicense = async () => {
     try {
       await checkInLicense.mutateAsync()
-      toast({ message: "已签入许可证", variant: "success" })
+      toast({ message: "许可证已签入", variant: "success" })
       toggleOpen("checkIn", false)
     } catch (e) {
       toast({
-        message: "未能签入许可证",
+        message: "签入许可证失败",
         description: e instanceof Error ? e.message : undefined,
         variant: "error",
       })
@@ -411,7 +411,7 @@ export default function LicenseDetails() {
                       }}
                       className="pb-2 text-base"
                     >
-                      结帐
+                      签出
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                   </Can>
@@ -499,7 +499,7 @@ export default function LicenseDetails() {
                           e.currentTarget.blur()
                         }}
                       >
-                        结帐
+                        签出
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                     </Can>
@@ -637,7 +637,7 @@ export default function LicenseDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="最后入住时间"
+                        label="上次签入时间"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -663,7 +663,7 @@ export default function LicenseDetails() {
                     </div>
                     <div className="mt-4 space-y-4 md:mt-0 md:pl-3">
                       <Attribute.Field
-                        label="下次入住"
+                        label="下次签入时间"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -722,7 +722,7 @@ export default function LicenseDetails() {
                       onClick={() => toggleOpen("entitlements", true)}
                       className="h-12 w-full rounded-t-none rounded-b-sm border-t border-accent text-sm text-primary transition-colors hover:bg-background-2"
                     >
-                      查看所有许可证权利
+                      查看全部授权项
                     </Button>
                   }
                 >
@@ -1147,7 +1147,7 @@ export default function LicenseDetails() {
                       />
                       <Property.Field
                         icon={MemoryStick}
-                        label="记忆"
+                        label="内存"
                         variant="reverse"
                         value={memoryUsageLimit?.value}
                         hoverValue={memoryUsageLimit?.hoverValue}
@@ -1216,7 +1216,7 @@ export default function LicenseDetails() {
                       />
                       <Property.Field
                         icon={Repeat}
-                        label="流程"
+                        label="进程"
                         variant="reverse"
                         value={getProcessesLimitDisplay(license, policy)}
                         tooltip={LicenseAttributeDescriptions.maxProcesses}
@@ -1324,8 +1324,8 @@ export default function LicenseDetails() {
 
       {license && (
         <ConfirmationModal
-          title={`入住 ${license.attributes.name || truncateId(id)}`}
-          description="您确定要签入此许可证吗？这将重置签入窗口。"
+          title={`签入 ${license.attributes.name || truncateId(id)}`}
+          description="确定要签入此许可证吗？签入后将重新计算下次签入的截止时间。"
           open={open.checkIn}
           disabled={checkInLicense.isPending}
           onClose={() => toggleOpen("checkIn", false)}
@@ -1368,7 +1368,7 @@ export default function LicenseDetails() {
           id={license.id}
           open={open.entitlements}
           onOpenChange={(value) => toggleOpen("entitlements", value)}
-          title={`${license.attributes.name || truncateId(id)} 权利`}
+          title={`${license.attributes.name || truncateId(id)} 授权项`}
         />
       )}
     </section>

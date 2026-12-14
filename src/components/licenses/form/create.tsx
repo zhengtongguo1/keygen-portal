@@ -90,7 +90,7 @@ export default function CreateLicenseForm({
         values: values.entitlements,
       })
       if (!entitlementIds) {
-        throw new Error("无法创建权利")
+        throw new Error("无法创建授权项")
       }
 
       const settledUserIds = await settleCreateUsers({
@@ -190,7 +190,7 @@ export default function CreateLicenseForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="一般属性">
+            <Forms.Section.Card title="常规属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Licenses.Form.Fields

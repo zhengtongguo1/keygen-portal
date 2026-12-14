@@ -63,7 +63,7 @@ export const ProductAttributeDescriptions: Readonly<
   url: "",
   platforms: "",
   permissions: "产品的权限。",
-  metadata: "在产品上存储任意键/值数据，用于记录用途、附加产品信息等。",
+  metadata: "以键值对形式保存产品的自定义信息。",
 } as const
 
 export const ProductFormFieldDescriptions: typeof ProductAttributeDescriptions =

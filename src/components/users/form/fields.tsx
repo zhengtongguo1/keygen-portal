@@ -266,7 +266,7 @@ function EmailField({
                   type="email"
                   value={field.value || ""}
                   variant="title"
-                  placeholder="输入用户电子邮件..."
+                  placeholder="输入用户邮箱…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? field.value.length === 0}
                   autoComplete="off"
@@ -276,7 +276,7 @@ function EmailField({
                   {...field}
                   type="email"
                   value={field.value || ""}
-                  placeholder="输入用户电子邮件..."
+                  placeholder="输入用户邮箱…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -318,7 +318,7 @@ function PasswordField({
               <Input
                 {...field}
                 type="password"
-                placeholder="输入新密码..."
+                placeholder="输入新密码…"
                 value={field.value ?? ""}
                 onChange={(e) => field.onChange(e.target.value || null)}
                 autoFocus={autoFocus}
@@ -358,7 +358,7 @@ function FirstNameField({
           >
             <FormControl>
               <Input
-                placeholder="名字..."
+                placeholder="名字…"
                 {...field}
                 value={field.value ?? ""}
                 onChange={(e) => field.onChange(e.target.value || null)}
@@ -398,7 +398,7 @@ function LastNameField({
           >
             <FormControl>
               <Input
-                placeholder="姓氏..."
+                placeholder="姓氏…"
                 {...field}
                 value={field.value ?? ""}
                 onChange={(e) => field.onChange(e.target.value || null)}
@@ -619,7 +619,7 @@ function PermissionsField({
               placeholder={
                 schema === "create" || schema === "invite"
                   ? "留空以使用默认值"
-                  : "选择权限..."
+                  : "选择权限…"
               }
               autoFocus={autoFocus}
             />
@@ -815,7 +815,7 @@ function OldPasswordField({
                 {...field}
                 type="password"
                 toggle={true}
-                placeholder="输入当前密码..."
+                placeholder="输入当前密码…"
                 autoFocus={autoFocus}
                 autoComplete="current-password"
               />
@@ -855,7 +855,7 @@ function NewPasswordField({
                 {...field}
                 type="password"
                 toggle={true}
-                placeholder="输入新密码..."
+                placeholder="输入新密码…"
                 autoFocus={autoFocus}
                 autoComplete="new-password"
               />
@@ -895,7 +895,7 @@ function ConfirmPasswordField({
                 {...field}
                 type="password"
                 toggle={true}
-                placeholder="确认新密码..."
+                placeholder="确认新密码…"
                 autoFocus={autoFocus}
                 autoComplete="new-password"
               />
@@ -1000,7 +1000,7 @@ function InviteRow({
                   <Input
                     {...field}
                     type="email"
-                    placeholder="输入电子邮件..."
+                    placeholder="输入邮箱地址…"
                     autoComplete="off"
                   />
                 </FormControl>
@@ -1077,7 +1077,7 @@ function InviteRow({
                   <Input
                     {...field}
                     value={field.value ?? ""}
-                    placeholder="输入名字..."
+                    placeholder="输入名字…"
                     autoComplete="off"
                   />
                 </FormControl>
@@ -1102,7 +1102,7 @@ function InviteRow({
                   <Input
                     {...field}
                     value={field.value ?? ""}
-                    placeholder="输入姓氏..."
+                    placeholder="输入姓氏…"
                     autoComplete="off"
                   />
                 </FormControl>

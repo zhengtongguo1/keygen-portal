@@ -121,7 +121,7 @@ function NameField({
                 <Input
                   {...field}
                   variant="title"
-                  placeholder="输入环境名称..."
+                  placeholder="输入环境名称…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? field.value.length === 0}
                   autoComplete="off"
@@ -129,7 +129,7 @@ function NameField({
               ) : (
                 <Input
                   {...field}
-                  placeholder="输入环境名称..."
+                  placeholder="输入环境名称…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />

@@ -135,7 +135,7 @@ function ReauthenticateForm({
           case AuthErrorCode.PasswordInvalid:
             form.setError("password", {
               type: "manual",
-              message: "密码无效。请再试一次。",
+              message: "密码有误，请重新输入。",
             })
             form.setValue("otp", "")
             break
@@ -253,8 +253,8 @@ function ReauthenticateForm({
               </Notice>
             ) : ssoRequired ? (
               <Notice>
-                <strong>您的组织需要单点登录。</strong>{" "}
-                您将被重定向到您组织的身份提供商进行身份验证。
+                <strong>您的组织要求使用单点登录。</strong>{" "}
+                即将跳转到您所在组织的身份验证页面。
               </Notice>
             ) : (
               <>

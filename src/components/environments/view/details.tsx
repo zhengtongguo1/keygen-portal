@@ -136,7 +136,7 @@ export default function EnvironmentDetails({
                 sideOffset={4}
                 className="max-w-56 bg-background-4 text-wrap text-content-muted"
               >
-                切换到这个环境。
+                切换到此环境
               </TooltipContent>
             </Tooltip>
           )}

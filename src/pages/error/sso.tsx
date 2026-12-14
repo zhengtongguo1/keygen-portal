@@ -24,14 +24,16 @@ export default function SSOError() {
           )}
           {keygen.config.supportEmail && (
             <p className="text-xs text-content-subdued">
-              如果此错误是意外的，并且问题仍然存在，请{" "}
+              如果问题持续出现，请
               <a
                 href={`mailto:${keygen.config.supportEmail}`}
                 className="text-secondary underline transition-colors duration-200 hover:text-content-loud"
               >
-                伸出手
+                联系我们
               </a>
-              {keygen.config.isCloud ? " 联系 Keygen 工程师。" : " 获取支持。"}
+              {keygen.config.isCloud
+                ? "，由 Keygen 工程师协助处理。"
+                : "获取支持。"}
             </p>
           )}
         </div>

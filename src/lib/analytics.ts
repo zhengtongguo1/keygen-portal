@@ -317,8 +317,8 @@ export const EVENT_GROUPS = [
 export const LEADERBOARDS = [
   { metric: "ips", title: "热门 IP" },
   { metric: "urls", title: "热门网址" },
-  { metric: "licenses", title: "顶级许可证" },
-  { metric: "user-agents", title: "顶级用户代理" },
+  { metric: "licenses", title: "热门许可证" },
+  { metric: "user-agents", title: "常用用户代理" },
 ] as const
 
 export type HeatmapRangeDays = 30 | 60 | 90 | 365

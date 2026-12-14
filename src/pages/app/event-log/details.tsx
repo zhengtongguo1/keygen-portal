@@ -138,7 +138,7 @@ export default function EventLogDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="侦探小说"
+                      label="操作人"
                       value={<ResourceLink linkage={whodunnit} truncate />}
                     />
                     <Attribute.Field

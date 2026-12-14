@@ -109,7 +109,7 @@ export default function ComponentDetails() {
   return (
     <section className="flex h-screen w-full">
       <DocumentTitle
-        title={`元件：${component?.attributes.name || truncateId(id)}`}
+        title={`组件：${component?.attributes.name || truncateId(id)}`}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>

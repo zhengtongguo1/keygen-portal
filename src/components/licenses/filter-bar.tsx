@@ -67,13 +67,13 @@ const EXPIRED_OPTIONS = [
 const ACTIVITY_OPTIONS = [
   {
     type: "duration",
-    label: "里面",
+    label: "指定时间内",
     op: "inside",
     options: DURATION_PRESETS,
   },
   {
     type: "duration",
-    label: "外面",
+    label: "指定时间外",
     op: "outside",
     options: DURATION_PRESETS,
   },

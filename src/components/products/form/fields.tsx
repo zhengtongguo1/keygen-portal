@@ -166,7 +166,7 @@ function NameField({
                 <Input
                   {...field}
                   variant="title"
-                  placeholder="输入产品名称..."
+                  placeholder="输入产品名称…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? field.value.length === 0}
                   autoComplete="off"
@@ -174,7 +174,7 @@ function NameField({
               ) : (
                 <Input
                   {...field}
-                  placeholder="输入产品名称..."
+                  placeholder="输入产品名称…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -343,7 +343,7 @@ function PermissionsField({
               includeNone={schema === "edit"}
               includeWildcard
               placeholder={
-                schema === "create" ? "留空以使用默认值" : "选择权限..."
+                schema === "create" ? "留空以使用默认值" : "选择权限…"
               }
               autoFocus={autoFocus}
             />

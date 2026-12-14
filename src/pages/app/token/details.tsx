@@ -107,7 +107,7 @@ export default function TokenDetails() {
       { id },
       {
         onSuccess: (regenerated) => {
-          toast({ message: "令牌重新生成", variant: "success" })
+          toast({ message: "令牌已重新生成", variant: "success" })
           setOpen((prev) => ({ ...prev, regenerate: false }))
           setSecret(regenerated.attributes.token ?? null)
         },
@@ -143,7 +143,7 @@ export default function TokenDetails() {
   return (
     <section className="flex h-screen w-full">
       <DocumentTitle
-        title={`代币：${token?.attributes.name || truncateId(id)}`}
+        title={`令牌：${token?.attributes.name || truncateId(id)}`}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
@@ -179,7 +179,7 @@ export default function TokenDetails() {
                   setOpen((prev) => ({ ...prev, regenerate: true }))
                 }
               >
-                再生
+                重新生成
               </Button>
             </Can>
             <Can permission="token.revoke">
@@ -500,7 +500,7 @@ export default function TokenDetails() {
         open={open.regenerate}
         title="重新生成令牌"
         description="这会生成一个新的令牌值并立即使当前令牌值失效。任何使用当前值的集成都将停止工作，直到更新为止。"
-        label="再生"
+        label="重新生成"
         variant="destructive"
         disabled={regenerateToken.isPending}
         onClose={() => setOpen((prev) => ({ ...prev, regenerate: false }))}

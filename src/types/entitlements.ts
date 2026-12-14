@@ -42,8 +42,8 @@ export const EntitlementAttributeDescriptions: Readonly<
   Record<keyof Writable<EntitlementAttributes>, string>
 > = {
   name: "便于识别的授权项名称。",
-  code: "这可用于通过便于识别的标识符来查找权利。",
-  metadata: "在权利上存储任意键/值数据以用于记录用途、补充权利数据等。",
+  code: "可使用此标识符查找授权项。",
+  metadata: "以键值对形式保存授权项的自定义信息。",
 } as const
 
 export const EntitlementFormFieldDescriptions: typeof EntitlementAttributeDescriptions =

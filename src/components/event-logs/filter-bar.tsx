@@ -97,7 +97,7 @@ export default function EventLogFilterBar({
       }
     >
       <Filters.ArrayFilter
-        label="活动"
+        label="事件"
         icon={GitCommitHorizontal}
         options={EVENT_TYPE_OPTIONS}
         value={filters.events}
@@ -111,7 +111,7 @@ export default function EventLogFilterBar({
         onChange={(resource) => onChange({ ...filters, resource })}
       />
       <Filters.PolymorphicResourceFilter
-        label="侦探小说"
+        label="操作人"
         icon={UserRound}
         types={WHODUNNIT_TYPES}
         value={asPolymorphic(filters.whodunnit)}

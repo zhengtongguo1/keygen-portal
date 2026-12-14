@@ -123,7 +123,7 @@ export default function ArtifactDetails() {
     deleteArtifact.mutate(undefined, {
       onSuccess: async () => {
         toast({
-          message: "神器已删除",
+          message: "构件已删除",
           variant: "success",
         })
         await back()
@@ -150,7 +150,7 @@ export default function ArtifactDetails() {
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle title={`神器：${artifact?.attributes.filename || id}`} />
+      <DocumentTitle title={`构件：${artifact?.attributes.filename || id}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">

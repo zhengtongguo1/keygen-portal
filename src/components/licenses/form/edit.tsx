@@ -129,7 +129,7 @@ export default function EditLicenseForm({
         values: values.entitlements,
       })
       if (!entitlementIds) {
-        throw new Error("无法创建权利")
+        throw new Error("无法创建授权项")
       }
 
       const settledUserIds = await settleCreateUsers({
@@ -242,7 +242,7 @@ export default function EditLicenseForm({
         size="fullscreen"
       >
         <Forms.Layout.Sheet
-          title="编辑现有许可证"
+          title="编辑许可证"
           onSubmit={handleSubmit}
           errorMessage="更新许可证失败"
           isPending={

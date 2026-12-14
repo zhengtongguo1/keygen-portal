@@ -296,7 +296,7 @@ export default function Dashboard({ className }: { className?: string }) {
                     />
                   ) : (
                     <span className="text-[11px] text-content-disabled">
-                      没有该范围的分析数据。
+                      所选时段暂无分析数据。
                     </span>
                   )}
                 </div>

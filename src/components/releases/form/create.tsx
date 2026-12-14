@@ -75,7 +75,7 @@ export default function CreateReleaseForm({
       const packageId = values.packageId
 
       await settleRelationships({
-        message: "发布已创建",
+        message: "版本已创建",
         steps: [
           entitlementIds.length > 0 && {
             failure: "未能关联限制条件",
@@ -124,12 +124,12 @@ export default function CreateReleaseForm({
               ) : selectedChannel === ReleaseChannel.Beta ? (
                 <BadgeGroupItem>
                   <FlaskConical />
-                  贝塔
+                  Beta
                 </BadgeGroupItem>
               ) : selectedChannel === ReleaseChannel.Alpha ? (
                 <BadgeGroupItem>
                   <TestTube />
-                  阿尔法
+                  Alpha
                 </BadgeGroupItem>
               ) : (
                 <BadgeGroupItem>
@@ -139,7 +139,7 @@ export default function CreateReleaseForm({
               )}
             </BadgeGroup>
           }
-          errorMessage="创建发布失败"
+          errorMessage="创建版本失败"
           className="md:h-[52vh]!"
         >
           <Forms.Section.Step crumb="发布渠道" fields={["channel"]}>
@@ -164,7 +164,7 @@ export default function CreateReleaseForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="发布属性">
+            <Forms.Section.Card title="版本属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Releases.Form.Fields
@@ -215,7 +215,7 @@ export default function CreateReleaseForm({
             crumb="其他配置"
             fields={["description", "metadata"]}
           >
-            <Forms.Section.Card title="发布属性">
+            <Forms.Section.Card title="版本属性">
               <Releases.Form.Fields
                 schema="create"
                 include={["description"]}

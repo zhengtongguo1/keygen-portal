@@ -50,7 +50,7 @@ export default function PoliciesList() {
             disabled={policiesLoading}
             onClick={() => setOpen(true)}
           >
-            新策略
+            新建策略
           </Button>
         </Can>
 
